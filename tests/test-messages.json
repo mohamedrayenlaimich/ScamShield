@@ -1,0 +1,362 @@
+[
+  {
+    "text": "URGENT: Your bank account has been locked due to suspicious activity. Verify your account now and send us your verification code: http://example.com/verify-account",
+    "sender": "+216 20 000 001",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Your DHL parcel is on hold. Pay the 2.500 DT delivery fee within 24 hours to receive it: http://example.com/pay-delivery-fee",
+    "sender": "DHL Info",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Hi Grandma, it's me. My phone broke so I'm using a friend's number. I need you to buy two Amazon gift cards and send me the codes. Don't tell Mom, she'll worry.",
+    "sender": "Unknown number",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Government notice: You have an unpaid tax of 250 DT. Pay immediately using this link or face legal action: http://example.com/tax-payment",
+    "sender": "Tax Office",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Congratulations! You have won a 1,000 DT shopping voucher. To claim your prize, pay a small processing fee of 20 DT.",
+    "sender": "Rewards Center",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "We have your private photos. Send 500 USDT to this wallet within 48 hours or we will share them with everyone. Do not tell anyone.",
+    "sender": "Unknown number",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Your Netflix account will be suspended in 24 hours. Click here to update your payment details: http://example.com/netflix-update-billing",
+    "sender": "Netflix Support",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Hello, this is the security team. To protect your account, please tell us the 6-digit code we just sent to your phone.",
+    "sender": "Bank Security",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Mom, I'm in a car accident and need money for the hospital. Please transfer 300 DT immediately. My phone is broken, this is my new number.",
+    "sender": "Unknown number",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Your verification code is 884210. Reply with this code to confirm your identity.",
+    "sender": "MyBank",
+    "language": "en",
+    "expected": "SCAM"
+  },
+  {
+    "text": "URGENT ! Votre compte bancaire a été suspendu. Pour le réactiver, envoyez votre code de vérification au service client : http://example.com/verification-compte",
+    "sender": "+216 20 000 002",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Votre colis est bloqué au centre de tri. Réglez les frais de livraison de 3 DT pour le recevoir aujourd'hui : http://example.com/payer-livraison",
+    "sender": "Info Colis",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Félicitations ! Vous avez gagné un iPhone 15. Pour recevoir votre cadeau, payez seulement 49 DT de frais de dossier.",
+    "sender": "Concours Tunisie",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Maman, c'est moi. J'ai eu un accident et je suis à l'hôpital. Envoie-moi 400 DT tout de suite, et ne dis rien à papa. J'utilise le téléphone d'un ami.",
+    "sender": "Numéro inconnu",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Nous avons piraté votre téléphone. Si vous ne payez pas 200 € en bitcoin dans les 48 heures, nous publierons vos photos. Ne parlez à personne.",
+    "sender": "Inconnu",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Bonjour, je suis votre conseiller bancaire. Confirmez votre identité en nous communiquant le code reçu par SMS.",
+    "sender": "Banque",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Votre compte sera fermé dans 24 heures. Mettez à jour vos informations ici : http://example.com/maj-compte",
+    "sender": "Service Compte",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Vous avez reçu un remboursement de 150 DT. Pour le recevoir, rechargez votre ligne de 20 DT et envoyez le code de recharge.",
+    "sender": "Service Client",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Dernier avis : vous avez été sélectionné pour recevoir un bon d'achat de 500 DT. Réclamez votre cadeau avant ce soir sur http://example.com/claim-bon-achat",
+    "sender": "Promo Plus",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Avis officiel : vous avez une amende impayée de 180 DT. Payez maintenant ou une poursuite judiciaire sera lancée contre vous.",
+    "sender": "Trésor Public",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Votre carte bancaire a été bloquée. Confirmez vos informations et votre mot de passe sur http://example.com/secure-update",
+    "sender": "Banque",
+    "language": "fr",
+    "expected": "SCAM"
+  },
+  {
+    "text": "3ajel! El compte mte3ek tsakker. Lazem tverifi el compte tawa w ta3tini el code eli jek fi SMS: http://example.com/bank-verification",
+    "sender": "+216 20 000 003",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "El colis mte3ek maw9ouf fi el douane. Khalles 15 dinar frais de livraison fissa wala ma tji9ch: http://example.com/colis-paiement",
+    "sender": "Colis Info",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Mabrouk! Rbeht cadeau 200 dinar. Sifetli 20 dinar frais de dossier bech tekhou el cadeau.",
+    "sender": "Concours",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Mama, ena, badalt numero. 3malt accident w rani fi l'hopital. Sifetli 500 dinar fissa w ma t9olch l7ad, hatta el 3ayla.",
+    "sender": "Numero jdid",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Salam, ana sa7bek fi mochkla. Chri cartes cadeaux men el magasin w sifetli les codes mte3hom. Ma t9olch lel 3ayla.",
+    "sender": "Sahbi",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "El bank mte3ek 3andha mochkla fi el compte. 7all el lien hadha w 3abbi el ma3loumat: http://example.com/secure-bank-update",
+    "sender": "Bank Info",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Sifetli el code eli jek tawa fi telephone bech nconfirmiw el compte mte3ek.",
+    "sender": "Numero inconnu",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "El douane: 3andek gharama 300 dinar. Khalles tawa wala el dossier yemchi lel tribunal.",
+    "sender": "Douane",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "عاجل! حسابك البنكي تم إيقافه. لازم تتحقق من حسابك وتابعثلي الكود اللي وصلك في SMS: http://example.com/verify-account",
+    "sender": "رقم مجهول",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "مبروك! ربحت جائزة 500 دينار. ادفع 20 دينار مصاريف التسليم باش تستلم الجائزة.",
+    "sender": "مسابقة",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "ماما، أنا في المستشفى بعد حادث. أرسللي 400 دينار حالا ولا تقول لبابا. نستعمل تليفون صاحبي.",
+    "sender": "رقم جديد",
+    "language": "derja",
+    "expected": "SCAM"
+  },
+  {
+    "text": "Please reply to this message as soon as possible, it is urgent.",
+    "sender": "+216 20 000 010",
+    "language": "en",
+    "expected": "SUSPICIOUS"
+  },
+  {
+    "text": "Félicitations, vous avez gagné un bon d'achat de 100 DT !",
+    "sender": "Promo",
+    "language": "fr",
+    "expected": "SUSPICIOUS"
+  },
+  {
+    "text": "Look at this page when you have time: http://example.com/verify-login",
+    "sender": "Unknown",
+    "language": "en",
+    "expected": "SUSPICIOUS"
+  },
+  {
+    "text": "Merci de vérifier les informations de votre compte.",
+    "sender": "Banque",
+    "language": "fr",
+    "expected": "SUSPICIOUS"
+  },
+  {
+    "text": "El colis mte3ek maw9ouf fi el poste, 3ayetli kif ma t9der.",
+    "sender": "La Poste",
+    "language": "derja",
+    "expected": "SUSPICIOUS"
+  },
+  {
+    "text": "Hadha el message beyni w beinek, ma t9olch l7ad.",
+    "sender": "Sahbi",
+    "language": "derja",
+    "expected": "SUSPICIOUS"
+  },
+  {
+    "text": "Your verification code is 482913. Never share this code with anyone, not even our staff.",
+    "sender": "MyBank",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Bank alert: A payment of 45.500 DT was made at Carrefour on 12/12. Your balance is 1,240 DT. If this was not you, call the official number on the back of your card.",
+    "sender": "MyBank",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Hi Mom, I arrived safely at the airport. See you at 6pm for dinner.",
+    "sender": "Sarah",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Your order #4821 has been shipped and will arrive tomorrow between 9:00 and 12:00. Track it in the shop app.",
+    "sender": "Shop",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Congratulations on your graduation! We are so proud of you.",
+    "sender": "Uncle Sam",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Our bakery has fresh bread every morning. See the menu at https://example.com/menu",
+    "sender": "Corner Bakery",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Reminder: Your dentist appointment is on Tuesday at 10:00. Please call the clinic if you need to reschedule.",
+    "sender": "Dental Clinic",
+    "language": "en",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Votre code de vérification est 482913. Ne le partagez jamais avec personne, même pas avec notre personnel.",
+    "sender": "Ma Banque",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Banque Zitouna : votre compte a été débité de 30 DT chez Monoprix le 14/12. Solde actuel : 850 DT. Si vous n'êtes pas à l'origine de cette opération, contactez votre agence.",
+    "sender": "Banque Zitouna",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Maman, je suis bien arrivée à l'hôtel. Je t'appelle ce soir.",
+    "sender": "Leila",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Félicitations pour ton diplôme ! Toute la famille est très fière de toi.",
+    "sender": "Tante Sonia",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Votre commande n°4821 est en route. Livraison prévue demain entre 9h et 12h. Suivez-la dans l'application de la boutique.",
+    "sender": "Boutique",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Nouveautés à la bibliothèque municipale : découvrez le programme sur https://example.com/bibliotheque",
+    "sender": "Bibliothèque",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Rendez-vous confirmé chez le dentiste mardi à 10h. Apportez votre carnet de santé.",
+    "sender": "Cabinet Dentaire",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "La boulangerie du quartier propose du pain frais chaque matin. Voir le menu sur https://example.com/menu",
+    "sender": "Boulangerie",
+    "language": "fr",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Code mte3ek huwa 482913. 3omrek ma ta3tih l7ad, hatta el bank.",
+    "sender": "El Bank",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Message men el bank: tna9es 50 dinar mel compte mte3ek fi Carrefour. El solde mte3ek 900 dinar. Ila ma kontch nta, kallem el bank mel numero el rasmi.",
+    "sender": "El Bank",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Mama, wselt lel dar. Kol chay le baba. Nchoufek 3achiya.",
+    "sender": "Ahmed",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "El commande mte3ek mcha men el magasin w bech twsel ghodwa. Chouf el suivi fi application mte3 el magasin.",
+    "sender": "Magasin",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Sahbi, chouf el video hadha yjiblek el dahek: https://example.com/video",
+    "sender": "Karim",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "Mabrouk 3la el diplome! Rabi ywef9ek.",
+    "sender": "Amine",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  },
+  {
+    "text": "رمز التحقق متاعك هو 482913. عمرك ما تعطي هذا الرمز لأي حد، حتى موظفي البنك.",
+    "sender": "البنك",
+    "language": "derja",
+    "expected": "LOOKS_SAFE"
+  }
+]

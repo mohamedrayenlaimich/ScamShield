@@ -1,0 +1,149 @@
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from typing import Union
+
+from .config import settings
+
+DBPath = Union[str, Path, None]
+
+EXPECTED_TABLES = (
+    "users",
+    "family_members",
+    "family_settings",
+    "checks",
+    "alerts",
+    "scam_patterns",
+    "training_progress",
+    "ai_usage",
+)
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'fr',
+    country TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS family_members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    name TEXT NOT NULL,
+    relation TEXT,
+    contact TEXT NOT NULL,
+    is_trusted INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS family_settings (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id),
+    code_word_hash TEXT,
+    alert_on_red INTEGER NOT NULL DEFAULT 1,
+    alert_on_orange INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS checks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER REFERENCES users(id),
+    input_kind TEXT NOT NULL,
+    redacted_text TEXT,
+    sender TEXT,
+    links_json TEXT,
+    risk_score INTEGER,
+    verdict TEXT,
+    scam_type TEXT,
+    signals_json TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS alerts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    check_id INTEGER NOT NULL REFERENCES checks(id),
+    sent_to TEXT,
+    channel TEXT,
+    status TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS scam_patterns (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL,
+    language TEXT NOT NULL,
+    example_redacted TEXT,
+    signals_json TEXT,
+    first_seen TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    reports INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS training_progress (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id),
+    streak INTEGER NOT NULL DEFAULT 0,
+    correct INTEGER NOT NULL DEFAULT 0,
+    total INTEGER NOT NULL DEFAULT 0,
+    last_played TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ai_usage (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    provider TEXT NOT NULL,
+    model TEXT NOT NULL,
+    tokens INTEGER NOT NULL DEFAULT 0,
+    cost REAL NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
+
+def get_connection(db_path: DBPath = None) -> sqlite3.Connection:
+    path = str(db_path or settings.database_path)
+    if path != ":memory:":
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(path)
+    connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection
+
+
+def init_db(db_path: DBPath = None) -> None:
+    with closing(get_connection(db_path)) as connection:
+        connection.executescript(SCHEMA)
+        connection.commit()
+
+
+def save_check(
+    input_kind: str,
+    redacted_text: str,
+    sender,
+    links: list,
+    risk_score: int,
+    verdict: str,
+    scam_type: str,
+    signals: list,
+    user_id=None,
+    db_path: DBPath = None,
+) -> int:
+    init_db(db_path)
+    with closing(get_connection(db_path)) as connection:
+        cursor = connection.execute(
+            """
+            INSERT INTO checks (
+                user_id, input_kind, redacted_text, sender, links_json,
+                risk_score, verdict, scam_type, signals_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                user_id,
+                input_kind,
+                redacted_text,
+                sender,
+                json.dumps(links),
+                risk_score,
+                verdict,
+                scam_type,
+                json.dumps(signals),
+            ),
+        )
+        connection.commit()
+        return cursor.lastrowid
