@@ -19,12 +19,27 @@ EXPECTED_TABLES = (
     "ai_usage",
 )
 
+ALERTS_TABLE_SQL = """
+CREATE TABLE IF NOT EXISTS alerts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    check_id INTEGER REFERENCES checks(id),
+    device_id TEXT,
+    verdict TEXT,
+    scam_type TEXT,
+    sent_to TEXT,
+    channel TEXT,
+    status TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     language TEXT NOT NULL DEFAULT 'fr',
     country TEXT,
+    device_id TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -55,15 +70,6 @@ CREATE TABLE IF NOT EXISTS checks (
     verdict TEXT,
     scam_type TEXT,
     signals_json TEXT,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS alerts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    check_id INTEGER NOT NULL REFERENCES checks(id),
-    sent_to TEXT,
-    channel TEXT,
-    status TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -106,9 +112,48 @@ def get_connection(db_path: DBPath = None) -> sqlite3.Connection:
     return connection
 
 
+def _ensure_column(connection, table: str, column: str, definition: str) -> None:
+    columns = {
+        row["name"] for row in connection.execute(f"PRAGMA table_info({table})")
+    }
+    if column not in columns:
+        connection.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+
+
+def _migrate_alerts(connection) -> None:
+    columns = {
+        row["name"]: row for row in connection.execute("PRAGMA table_info(alerts)")
+    }
+    needs_rebuild = (
+        "device_id" not in columns
+        or "verdict" not in columns
+        or "scam_type" not in columns
+        or bool(columns["check_id"]["notnull"])
+    )
+    if not needs_rebuild:
+        return
+
+    connection.execute("ALTER TABLE alerts RENAME TO alerts_legacy")
+    connection.execute(ALERTS_TABLE_SQL)
+    connection.execute(
+        """
+        INSERT INTO alerts (id, check_id, sent_to, channel, status, created_at)
+        SELECT id, check_id, sent_to, channel, status, created_at
+        FROM alerts_legacy
+        """
+    )
+    connection.execute("DROP TABLE alerts_legacy")
+
+
 def init_db(db_path: DBPath = None) -> None:
     with closing(get_connection(db_path)) as connection:
         connection.executescript(SCHEMA)
+        connection.execute(ALERTS_TABLE_SQL)
+        _ensure_column(connection, "users", "device_id", "TEXT")
+        connection.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_device_id ON users(device_id)"
+        )
+        _migrate_alerts(connection)
         connection.commit()
 
 

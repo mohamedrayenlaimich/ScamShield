@@ -1,4 +1,4 @@
-var CACHE_NAME = "scamshield-shell-v1";
+var CACHE_NAME = "scamshield-shell-v2";
 var APP_SHELL = [
   "/app/",
   "/app/index.html",

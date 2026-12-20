@@ -2,6 +2,9 @@
   "use strict";
 
   var STORAGE_KEY = "scamshield_lang";
+  var DEVICE_STORAGE_KEY = "scamshield_device_id";
+  var DEVICE_ID_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
+  var FAMILY_VERDICTS = ["SCAM", "SUSPICIOUS"];
   var MAX_PHOTO_BYTES = 5 * 1024 * 1024;
   var MAX_MESSAGE_CHARS = 5000;
   var MAX_LINK_CHARS = 2000;
@@ -73,7 +76,49 @@
         "Change passwords, starting with email and bank.",
         "Do not answer the scammer again.",
         "Tell a family member. You are not alone."
-      ]
+      ],
+      btnFamily: "My family",
+      familyTitle: "My family",
+      familyIntro: "Set up one trusted person and a secret code word. If a message asks for money, check the code word first.",
+      familyTrustedLabel: "Your trusted person",
+      btnCallFamily: "Call my family",
+      btnFamilyCheckCode: "Check a code word",
+      btnFamilyChange: "Change family or code word",
+      familyNotSet: "No family member saved yet. Set up your trusted person now.",
+      btnFamilyStart: "Set up my family",
+      familyLoadFailed: "Could not load your family. Please try again.",
+      familySetupTitle: "Set up your family",
+      familyNameLabel: "Trusted person's name",
+      familyNamePlaceholder: "For example: My son Ahmed",
+      familyPhoneLabel: "Their phone number",
+      familyPhonePlaceholder: "For example: +216 20 123 456",
+      familyCodeLabel: "Secret code word (3 to 40 characters)",
+      familyCodePlaceholder: "A word only your family knows",
+      familySetupNote: "Your code word is stored scrambled, never in plain text. Never send it in a message.",
+      btnFamilySave: "SAVE",
+      familyNameEmpty: "Please write the person's name.",
+      familyNameLong: "This name is too long (60 characters maximum).",
+      familyPhoneBad: "Please enter a valid phone number (6 to 20 digits).",
+      familyCodeBad: "The code word must be 3 to 40 characters.",
+      familySaveFailed: "Could not save. Please try again.",
+      familyNeedSetup: "Set up your family and code word first, then press Alert my family again.",
+      familySuccessTitle: "Family saved",
+      familySuccessText: "The code word is stored scrambled. Share it with your family only by voice, never in a message.",
+      btnFamilyDone: "Back to my family",
+      familyVerifyTitle: "Check a code word",
+      familyVerifyIntro: "Ask the caller for the code word. Type it here to check it.",
+      familyVerifyLabel: "Code word",
+      familyVerifyPlaceholder: "Type the code word here",
+      btnFamilyVerify: "CHECK CODE WORD",
+      familyVerifyEmpty: "Please type the code word first.",
+      familyVerifyFailed: "Could not check right now. Call your family on their real number.",
+      familyVerifyTooMany: "Too many wrong tries. Wait 10 minutes, then call your family on their real number.",
+      familyVerifyNotReady: "Family is not set up yet.",
+      familyResultCorrect: "CORRECT",
+      familyResultWrong: "WRONG",
+      btnFamilyResultBack: "Back to my family",
+      btnAlertFamily: "Alert my family",
+      familyAlertFailed: "Could not send the alert. Call your family on their real number now."
     },
     fr: {
       tagline: "Avant de cliquer, demandez au Bouclier.",
@@ -119,7 +164,49 @@
         "Changez vos mots de passe, en commençant par l'e-mail et la banque.",
         "Ne répondez plus à l'arnaqueur.",
         "Parlez-en à un proche. Vous n'êtes pas seul."
-      ]
+      ],
+      btnFamily: "Ma famille",
+      familyTitle: "Ma famille",
+      familyIntro: "Enregistrez une personne de confiance et un code secret. Si un message demande de l'argent, vérifiez d'abord le code secret.",
+      familyTrustedLabel: "Votre personne de confiance",
+      btnCallFamily: "Appeler ma famille",
+      btnFamilyCheckCode: "Vérifier un code secret",
+      btnFamilyChange: "Modifier la famille ou le code secret",
+      familyNotSet: "Aucun proche enregistré. Configurez votre personne de confiance maintenant.",
+      btnFamilyStart: "Configurer ma famille",
+      familyLoadFailed: "Impossible de charger votre famille. Réessayez.",
+      familySetupTitle: "Configurer votre famille",
+      familyNameLabel: "Nom de la personne de confiance",
+      familyNamePlaceholder: "Par exemple : Mon fils Ahmed",
+      familyPhoneLabel: "Son numéro de téléphone",
+      familyPhonePlaceholder: "Par exemple : +216 20 123 456",
+      familyCodeLabel: "Code secret (3 à 40 caractères)",
+      familyCodePlaceholder: "Un mot que seule votre famille connaît",
+      familySetupNote: "Votre code secret est enregistré brouillé, jamais en clair. Ne l'envoyez jamais dans un message.",
+      btnFamilySave: "ENREGISTRER",
+      familyNameEmpty: "Écrivez d'abord le nom de la personne.",
+      familyNameLong: "Ce nom est trop long (60 caractères maximum).",
+      familyPhoneBad: "Entrez un numéro de téléphone valide (6 à 20 chiffres).",
+      familyCodeBad: "Le code secret doit contenir 3 à 40 caractères.",
+      familySaveFailed: "Impossible d'enregistrer. Réessayez.",
+      familyNeedSetup: "Configurez d'abord votre famille et votre code secret, puis appuyez de nouveau sur Alerter ma famille.",
+      familySuccessTitle: "Famille enregistrée",
+      familySuccessText: "Le code secret est enregistré brouillé. Partagez-le avec votre famille seulement de vive voix, jamais dans un message.",
+      btnFamilyDone: "Retour à ma famille",
+      familyVerifyTitle: "Vérifier un code secret",
+      familyVerifyIntro: "Demandez le code secret à la personne qui appelle. Tapez-le ici pour le vérifier.",
+      familyVerifyLabel: "Code secret",
+      familyVerifyPlaceholder: "Tapez le code secret ici",
+      btnFamilyVerify: "VÉRIFIER LE CODE",
+      familyVerifyEmpty: "Tapez d'abord le code secret.",
+      familyVerifyFailed: "Vérification impossible maintenant. Appelez votre famille sur son vrai numéro.",
+      familyVerifyTooMany: "Trop d'essais faux. Attendez 10 minutes, puis appelez votre famille sur son vrai numéro.",
+      familyVerifyNotReady: "La famille n'est pas encore configurée.",
+      familyResultCorrect: "CORRECT",
+      familyResultWrong: "FAUX",
+      btnFamilyResultBack: "Retour à ma famille",
+      btnAlertFamily: "Alerter ma famille",
+      familyAlertFailed: "Impossible d'envoyer l'alerte. Appelez votre famille sur son vrai numéro maintenant."
     },
     derja: {
       tagline: "9bal ma tnzel, se2el el Shield.",
@@ -165,14 +252,59 @@
         "Baddel el mots de passe, 9bal el email w el bank.",
         "Ma tjawebch el scammer 3awd.",
         "9oll 7ad men 3ayltik. Mouch wa7dek."
-      ]
+      ],
+      btnFamily: "3aylti",
+      familyTitle: "3aylti",
+      familyIntro: "Sajel chakhs wa7ed thi9a w code word sirri. Ken message yatleb flous, verifi el code word 9bal.",
+      familyTrustedLabel: "El chakhs el thi9a mte3ek",
+      btnCallFamily: "3ayet l'3aylti",
+      btnFamilyCheckCode: "Verifi code word",
+      btnFamilyChange: "Baddel 3ayla wala code word",
+      familyNotSet: "Mazel ma sajeltech 7ad men 3ayltik. Configure el chakhs el thi9a tawwa.",
+      btnFamilyStart: "Configure 3aylti",
+      familyLoadFailed: "Ma njemnach nchargiw 3ayltik. 3awed jarreb.",
+      familySetupTitle: "Configure 3ayltik",
+      familyNameLabel: "Ism el chakhs el thi9a",
+      familyNamePlaceholder: "Mathalan: Weldy Ahmed",
+      familyPhoneLabel: "Numero telifoun mte3ou",
+      familyPhonePlaceholder: "Mathalan: +216 20 123 456",
+      familyCodeLabel: "Code word sirri (3 à 40 caractères)",
+      familyCodePlaceholder: "Kelma ta3refha 3ayltik bark",
+      familySetupNote: "El code word mte3ek yetsajel mkhallat, mouch en clair. Ma tsifetouch 3omrek fi message.",
+      btnFamilySave: "SAJEL",
+      familyNameEmpty: "Ekteb ism el chakhs 9bal.",
+      familyNameLong: "El ism twil barcha (60 caractère maximum).",
+      familyPhoneBad: "Ekteb numero telifoun sa7i7 (6 à 20 chiffre).",
+      familyCodeBad: "El code word lezmou 3 à 40 caractère.",
+      familySaveFailed: "Ma njemnach nsajlou. 3awed jarreb.",
+      familyNeedSetup: "Configure 3ayltik w el code word 9bal, w ba3d a3mel Alerter ma famille.",
+      familySuccessTitle: "El 3ayla tsajlet",
+      familySuccessText: "El code word yetsajel mkhallat. 9ollou l'3ayltik bel klem bark, mouch fi message.",
+      btnFamilyDone: "Rja3 l'3aylti",
+      familyVerifyTitle: "Verifi code word",
+      familyVerifyIntro: "Es2el el chakhs elli 3ayetlek 3al code word. Ektebou houni bech tverifih.",
+      familyVerifyLabel: "Code word",
+      familyVerifyPlaceholder: "Ekteb el code word houni",
+      btnFamilyVerify: "VERIFI EL CODE",
+      familyVerifyEmpty: "Ekteb el code word 9bal.",
+      familyVerifyFailed: "Ma njemnach nverifiw tawwa. 3ayet l'3ayltik 3al numero 7a9i9i mte3hom.",
+      familyVerifyTooMany: "Barcha essais ghalta. Sta7na 10 minutes, w ba3d 3ayet l'3ayltik 3al numero 7a9i9i mte3hom.",
+      familyVerifyNotReady: "El 3ayla mazel ma tconfiguretc.",
+      familyResultCorrect: "SA7I7",
+      familyResultWrong: "GHALET",
+      btnFamilyResultBack: "Rja3 l'3aylti",
+      btnAlertFamily: "Nebbeh 3aylti",
+      familyAlertFailed: "Ma njemnach nsifto el alerte. 3ayet l'3ayltik 3al numero 7a9i9i tawwa."
     }
   };
 
   var state = {
     lang: "en",
     lastResult: null,
-    photoObjectUrl: null
+    photoObjectUrl: null,
+    deviceId: null,
+    familyStatus: null,
+    familyResult: null
   };
 
   function byId(id) {
@@ -222,8 +354,54 @@
     element.hidden = false;
   }
 
+  function randomHex(bytes) {
+    var hex = "";
+    var values = null;
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      values = new Uint8Array(bytes);
+      window.crypto.getRandomValues(values);
+    }
+    for (var i = 0; i < bytes; i += 1) {
+      var value = values ? values[i] : Math.floor(Math.random() * 256);
+      hex += (value < 16 ? "0" : "") + value.toString(16);
+    }
+    return hex;
+  }
+
+  function getDeviceId() {
+    if (state.deviceId && DEVICE_ID_PATTERN.test(state.deviceId)) {
+      return state.deviceId;
+    }
+    var saved = null;
+    try {
+      saved = window.localStorage.getItem(DEVICE_STORAGE_KEY);
+    } catch (error) {
+      saved = null;
+    }
+    if (saved && DEVICE_ID_PATTERN.test(saved)) {
+      state.deviceId = saved;
+      return saved;
+    }
+    var fresh = "dev-" + randomHex(16);
+    state.deviceId = fresh;
+    try {
+      window.localStorage.setItem(DEVICE_STORAGE_KEY, fresh);
+    } catch (error) {
+      /* storage can be blocked; the id still works for this session */
+    }
+    return fresh;
+  }
+
   function clearWarnings() {
-    ["message-warning", "photo-warning", "link-warning"].forEach(function (id) {
+    [
+      "message-warning",
+      "photo-warning",
+      "link-warning",
+      "family-warning",
+      "family-setup-warning",
+      "family-verify-warning",
+      "verdict-alert-warning"
+    ].forEach(function (id) {
       setWarning(byId(id), null);
     });
   }
@@ -294,6 +472,9 @@
 
     if (state.lastResult) {
       renderVerdict(state.lastResult);
+    }
+    if (state.familyResult) {
+      renderFamilyResult();
     }
   }
 
@@ -409,6 +590,13 @@
       linksCard.hidden = true;
     }
 
+    var alertButton = byId("btn-alert-family");
+    if (alertButton) {
+      alertButton.hidden = FAMILY_VERDICTS.indexOf(data.verdict) === -1;
+      alertButton.disabled = false;
+    }
+    setWarning(byId("verdict-alert-warning"), null);
+
     showScreen("screen-verdict");
     screen.scrollTop = 0;
   }
@@ -450,9 +638,250 @@
       })
       .then(function (response) {
         if (!response.ok) {
-          throw new Error("Request failed");
+          var error = new Error("Request failed");
+          error.status = response.status;
+          throw error;
         }
         return response.json();
+      });
+  }
+
+  function getJson(url) {
+    return window.fetch(url).then(function (response) {
+      if (!response.ok) {
+        var error = new Error("Request failed");
+        error.status = response.status;
+        throw error;
+      }
+      return response.json();
+    });
+  }
+
+  function setFamilyBusy(busy) {
+    ["btn-family-save", "btn-family-verify-submit"].forEach(function (id) {
+      var button = byId(id);
+      if (button) {
+        button.disabled = busy;
+      }
+    });
+  }
+
+  function validFamilyPhone(phone) {
+    return /^[0-9+ ]{6,20}$/.test(phone) && /[0-9]/.test(phone);
+  }
+
+  function renderFamilyStatus() {
+    var status = state.familyStatus;
+    var configured = !!(status && status.configured);
+    byId("family-configured").hidden = !configured;
+    byId("family-not-configured").hidden = configured;
+    if (!configured) {
+      return;
+    }
+    byId("family-trusted-name").textContent = status.trusted_name || "";
+    var digits = String(status.trusted_phone || "").replace(/[^0-9+]/g, "");
+    byId("btn-family-call").setAttribute("href", "tel:" + digits);
+  }
+
+  function openFamilyHub() {
+    stopSpeaking();
+    clearWarnings();
+    state.familyResult = null;
+    byId("family-configured").hidden = true;
+    byId("family-not-configured").hidden = true;
+    showScreen("screen-family");
+    getJson("/family/status?device_id=" + encodeURIComponent(getDeviceId()))
+      .then(function (status) {
+        state.familyStatus = status;
+        renderFamilyStatus();
+      })
+      .catch(function () {
+        setWarning(byId("family-warning"), "familyLoadFailed");
+      });
+  }
+
+  function openFamilySetup(prefillFromStatus) {
+    clearWarnings();
+    var status = state.familyStatus;
+    if (prefillFromStatus && status && status.configured) {
+      byId("family-name").value = status.trusted_name || "";
+      byId("family-phone").value = status.trusted_phone || "";
+    } else {
+      byId("family-name").value = "";
+      byId("family-phone").value = "";
+    }
+    byId("family-code").value = "";
+    showScreen("screen-family-setup");
+  }
+
+  function saveFamily() {
+    var name = byId("family-name").value.trim();
+    var phone = byId("family-phone").value.trim();
+    var code = byId("family-code").value.trim();
+    var warning = byId("family-setup-warning");
+    setWarning(warning, null);
+
+    if (!name) {
+      setWarning(warning, "familyNameEmpty");
+      return;
+    }
+    if (name.length > 60) {
+      setWarning(warning, "familyNameLong");
+      return;
+    }
+    if (!validFamilyPhone(phone)) {
+      setWarning(warning, "familyPhoneBad");
+      return;
+    }
+    if (code.length < 3 || code.length > 40) {
+      setWarning(warning, "familyCodeBad");
+      return;
+    }
+
+    setFamilyBusy(true);
+    postJson("/family/setup", {
+      device_id: getDeviceId(),
+      trusted_name: name,
+      trusted_phone: phone,
+      code_word: code
+    })
+      .then(function (data) {
+        state.familyStatus = {
+          configured: true,
+          trusted_name: (data && data.trusted_name) || name,
+          trusted_phone: phone
+        };
+        byId("family-code").value = "";
+        byId("family-verify-input").value = "";
+        state.familyResult = null;
+        showScreen("screen-family-success");
+      })
+      .catch(function () {
+        setWarning(warning, "familySaveFailed");
+      })
+      .then(function () {
+        setFamilyBusy(false);
+      });
+  }
+
+  function renderFamilyResult() {
+    var screen = byId("screen-family-result");
+    var result = state.familyResult;
+    screen.classList.remove("family-result-good", "family-result-bad");
+    if (!result) {
+      return;
+    }
+    byId("family-result-word").textContent = result.match
+      ? t("familyResultCorrect")
+      : t("familyResultWrong");
+    byId("family-result-message").textContent = result.message || "";
+    screen.classList.add(result.match ? "family-result-good" : "family-result-bad");
+  }
+
+  function verifyFamilyCode() {
+    var input = byId("family-verify-input");
+    var code = input.value.trim();
+    var warning = byId("family-verify-warning");
+    setWarning(warning, null);
+
+    if (!code) {
+      setWarning(warning, "familyVerifyEmpty");
+      return;
+    }
+
+    setFamilyBusy(true);
+    postJson("/family/verify-code", {
+      device_id: getDeviceId(),
+      code_word: code,
+      language: state.lang
+    })
+      .then(function (data) {
+        input.value = "";
+        state.familyResult = {
+          match: !!(data && data.match),
+          message: data && typeof data.message === "string" ? data.message : ""
+        };
+        renderFamilyResult();
+        showScreen("screen-family-result");
+      })
+      .catch(function (error) {
+        if (error && error.status === 429) {
+          setWarning(warning, "familyVerifyTooMany");
+        } else if (error && error.status === 404) {
+          setWarning(warning, "familyVerifyNotReady");
+        } else {
+          setWarning(warning, "familyVerifyFailed");
+        }
+      })
+      .then(function () {
+        setFamilyBusy(false);
+      });
+  }
+
+  function openAlertLink(link) {
+    var anchor = document.createElement("a");
+    anchor.href = link;
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  }
+
+  function alertFamily() {
+    if (!state.lastResult) {
+      return;
+    }
+    var verdict = state.lastResult.verdict;
+    if (FAMILY_VERDICTS.indexOf(verdict) === -1) {
+      return;
+    }
+
+    var button = byId("btn-alert-family");
+    if (button) {
+      button.disabled = true;
+    }
+    setWarning(byId("verdict-alert-warning"), null);
+    var deviceId = getDeviceId();
+
+    getJson("/family/status?device_id=" + encodeURIComponent(deviceId))
+      .then(function (status) {
+        if (!status || !status.configured) {
+          state.familyStatus = {
+            configured: false,
+            trusted_name: null,
+            trusted_phone: null
+          };
+          byId("family-name").value = "";
+          byId("family-phone").value = "";
+          byId("family-code").value = "";
+          clearWarnings();
+          setWarning(byId("family-setup-warning"), "familyNeedSetup");
+          showScreen("screen-family-setup");
+          return null;
+        }
+        state.familyStatus = status;
+        return postJson("/family/alert", {
+          device_id: deviceId,
+          verdict: verdict,
+          scam_type: state.lastResult && state.lastResult.scam_type ? state.lastResult.scam_type : "unknown",
+          language: state.lang
+        }).then(function (data) {
+          var digits = String(status.trusted_phone || "").replace(/[^0-9]/g, "");
+          var body = encodeURIComponent((data && data.alert_text) || "");
+          var link = digits
+            ? "https://wa.me/" + digits + "?text=" + body
+            : "sms:?body=" + body;
+          openAlertLink(link);
+        });
+      })
+      .catch(function () {
+        setWarning(byId("verdict-alert-warning"), "familyAlertFailed");
+      })
+      .then(function () {
+        if (button) {
+          button.disabled = false;
+        }
       });
   }
 
@@ -670,6 +1099,36 @@
       stopSpeaking();
       showScreen("screen-emergency");
     });
+    byId("btn-family").addEventListener("click", openFamilyHub);
+    byId("btn-family-start").addEventListener("click", function () {
+      openFamilySetup(false);
+    });
+    byId("btn-family-change").addEventListener("click", function () {
+      openFamilySetup(true);
+    });
+    byId("btn-family-setup-back").addEventListener("click", openFamilyHub);
+    byId("btn-family-save").addEventListener("click", saveFamily);
+    byId("btn-family-done").addEventListener("click", function () {
+      clearWarnings();
+      renderFamilyStatus();
+      showScreen("screen-family");
+    });
+    byId("btn-family-check-code").addEventListener("click", function () {
+      clearWarnings();
+      byId("family-verify-input").value = "";
+      showScreen("screen-family-verify");
+      byId("family-verify-input").focus();
+    });
+    byId("btn-family-verify-back").addEventListener("click", function () {
+      clearWarnings();
+      showScreen("screen-family");
+    });
+    byId("btn-family-verify-submit").addEventListener("click", verifyFamilyCode);
+    byId("btn-family-result-back").addEventListener("click", function () {
+      clearWarnings();
+      showScreen("screen-family");
+    });
+    byId("btn-alert-family").addEventListener("click", alertFamily);
 
     byId("btn-submit-message").addEventListener("click", checkMessage);
     byId("btn-submit-photo").addEventListener("click", checkPhoto);
@@ -718,6 +1177,7 @@
 
   function init() {
     state.lang = loadSavedLanguage();
+    getDeviceId();
     bindEvents();
     applyLanguage();
     showScreen("screen-home");

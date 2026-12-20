@@ -35,6 +35,9 @@
         <button id="btn-check-link" class="huge-btn primary" type="button" data-i18n="btnLink">
           Check a link
         </button>
+        <button id="btn-family" class="huge-btn secondary" type="button" data-i18n="btnFamily">
+          My family
+        </button>
         <button id="btn-emergency" class="huge-btn danger" type="button" data-i18n="btnEmergency">
           I already clicked or paid
         </button>
@@ -128,11 +131,16 @@
 
         <p id="verdict-warning" class="verdict-warning"></p>
 
+        <p id="verdict-alert-warning" class="form-warning" role="alert" hidden></p>
+
         <div id="verdict-links-card" class="verdict-card" hidden>
           <h2 data-i18n="linksTitle">Links in this message</h2>
           <ul id="verdict-links-list" class="big-list"></ul>
         </div>
 
+        <button id="btn-alert-family" class="huge-btn secondary" type="button" data-i18n="btnAlertFamily" hidden>
+          Alert my family
+        </button>
         <button id="btn-listen" class="huge-btn secondary" type="button" data-i18n="btnListen">
           Listen
         </button>
@@ -154,6 +162,104 @@
         </button>
         <button type="button" class="huge-btn primary js-back" data-i18n="btnBackHome">
           Back
+        </button>
+      </section>
+
+      <section id="screen-family" class="screen" hidden aria-labelledby="family-title">
+        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
+        <h2 id="family-title" data-i18n="familyTitle">My family</h2>
+        <p class="family-intro" data-i18n="familyIntro">
+          Set up one trusted person and a secret code word.
+        </p>
+
+        <p id="family-warning" class="form-warning" role="alert" hidden></p>
+
+        <div id="family-configured" class="family-block" hidden>
+          <p class="family-label" data-i18n="familyTrustedLabel">Your trusted person</p>
+          <p id="family-trusted-name" class="family-trusted-name"></p>
+          <a id="btn-family-call" class="huge-btn primary" href="tel:" data-i18n="btnCallFamily">
+            Call my family
+          </a>
+          <button id="btn-family-check-code" class="huge-btn primary" type="button" data-i18n="btnFamilyCheckCode">
+            Check a code word
+          </button>
+          <button id="btn-family-change" class="huge-btn secondary" type="button" data-i18n="btnFamilyChange">
+            Change family or code word
+          </button>
+        </div>
+
+        <div id="family-not-configured" class="family-block" hidden>
+          <p data-i18n="familyNotSet">No family member saved yet. Set up your trusted person now.</p>
+          <button id="btn-family-start" class="huge-btn primary" type="button" data-i18n="btnFamilyStart">
+            Set up my family
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-family-setup" class="screen" hidden aria-labelledby="family-setup-title">
+        <button id="btn-family-setup-back" type="button" class="back-btn" data-i18n="btnBack">
+          Back
+        </button>
+        <h2 id="family-setup-title" data-i18n="familySetupTitle">Set up your family</h2>
+
+        <label for="family-name" data-i18n="familyNameLabel">Trusted person's name</label>
+        <input id="family-name" type="text" autocomplete="off" data-i18n-placeholder="familyNamePlaceholder"
+          placeholder="For example: My son Ahmed">
+
+        <label for="family-phone" data-i18n="familyPhoneLabel">Their phone number</label>
+        <input id="family-phone" type="tel" inputmode="tel" autocomplete="off"
+          data-i18n-placeholder="familyPhonePlaceholder" placeholder="For example: +216 20 123 456">
+
+        <label for="family-code" data-i18n="familyCodeLabel">Secret code word (3 to 40 characters)</label>
+        <input id="family-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          data-i18n-placeholder="familyCodePlaceholder" placeholder="A word only your family knows">
+
+        <p class="family-note" data-i18n="familySetupNote">
+          Your code word is stored scrambled, never in plain text. Never send it in a message.
+        </p>
+
+        <p id="family-setup-warning" class="form-warning" role="alert" hidden></p>
+
+        <button id="btn-family-save" class="huge-btn primary" type="button" data-i18n="btnFamilySave">
+          SAVE
+        </button>
+      </section>
+
+      <section id="screen-family-success" class="screen family-success" hidden aria-labelledby="family-success-title">
+        <h2 id="family-success-title" data-i18n="familySuccessTitle">Family saved</h2>
+        <p class="family-success-text" data-i18n="familySuccessText">
+          The code word is stored scrambled. Share it with your family only by voice, never in a message.
+        </p>
+        <button id="btn-family-done" class="huge-btn primary" type="button" data-i18n="btnFamilyDone">
+          Back to my family
+        </button>
+      </section>
+
+      <section id="screen-family-verify" class="screen" hidden aria-labelledby="family-verify-title">
+        <button id="btn-family-verify-back" type="button" class="back-btn" data-i18n="btnBack">
+          Back
+        </button>
+        <h2 id="family-verify-title" data-i18n="familyVerifyTitle">Check a code word</h2>
+        <p data-i18n="familyVerifyIntro">
+          Ask the caller for the code word. Type it here to check it.
+        </p>
+
+        <label for="family-verify-input" data-i18n="familyVerifyLabel">Code word</label>
+        <input id="family-verify-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          data-i18n-placeholder="familyVerifyPlaceholder" placeholder="Type the code word here">
+
+        <p id="family-verify-warning" class="form-warning" role="alert" hidden></p>
+
+        <button id="btn-family-verify-submit" class="huge-btn primary" type="button" data-i18n="btnFamilyVerify">
+          CHECK CODE WORD
+        </button>
+      </section>
+
+      <section id="screen-family-result" class="screen family-result" hidden aria-live="polite">
+        <p id="family-result-word" class="family-result-word"></p>
+        <p id="family-result-message" class="family-result-message"></p>
+        <button id="btn-family-result-back" class="huge-btn primary" type="button" data-i18n="btnFamilyResultBack">
+          Back to my family
         </button>
       </section>
     </main>

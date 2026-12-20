@@ -13,6 +13,13 @@ from .agents.extractor import (
     mime_type_for_filename,
     unreadable_image_result,
 )
+from .agents.family import (
+    RateLimitedError,
+    check_family_code,
+    create_alert,
+    get_family_status,
+    setup_family,
+)
 from .agents.link_guard import analyze_link, compose_link_result
 from .agents.pattern_engine import analyze_text, extract_links, redact_text
 from .agents.verdict import compose_verdict, resolve_language
@@ -38,6 +45,26 @@ class TextCheckRequest(BaseModel):
 class LinkCheckRequest(BaseModel):
     url: str
     language: Optional[str] = None
+
+
+class FamilySetupRequest(BaseModel):
+    device_id: str
+    trusted_name: str
+    trusted_phone: str
+    code_word: str
+
+
+class FamilyVerifyRequest(BaseModel):
+    device_id: str
+    code_word: str
+    language: Optional[str] = "en"
+
+
+class FamilyAlertRequest(BaseModel):
+    device_id: str
+    verdict: str
+    scam_type: str = ""
+    language: Optional[str] = "fr"
 
 
 def _unique_links(links) -> list:
@@ -328,6 +355,62 @@ async def check_image(
         "extracted_text": redacted_extracted,
         "sender": sender,
         "links_checked": links_checked,
+    }
+
+
+@app.post("/family/setup")
+def family_setup(payload: FamilySetupRequest):
+    try:
+        result = setup_family(
+            device_id=payload.device_id,
+            trusted_name=payload.trusted_name,
+            trusted_phone=payload.trusted_phone,
+            code_word=payload.code_word,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"ok": True, "trusted_name": result["trusted_name"]}
+
+
+@app.get("/family/status")
+def family_status(device_id: str = ""):
+    try:
+        return get_family_status(device_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/family/verify-code")
+def family_verify_code(payload: FamilyVerifyRequest):
+    try:
+        return check_family_code(
+            device_id=payload.device_id,
+            code_word=payload.code_word,
+            language=payload.language,
+        )
+    except RateLimitedError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/family/alert")
+def family_alert(payload: FamilyAlertRequest):
+    try:
+        result = create_alert(
+            device_id=payload.device_id,
+            verdict=payload.verdict,
+            scam_type=payload.scam_type,
+            language=payload.language or "fr",
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {
+        "ok": True,
+        "alert_id": result["alert_id"],
+        "alert_text": result["alert_text"],
     }
 
 
