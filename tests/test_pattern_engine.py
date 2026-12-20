@@ -163,9 +163,14 @@ def test_check_text_saves_redacted_text(tmp_path, monkeypatch):
         "reasons",
         "next_steps",
         "warning",
+        "ai_used",
+        "ai_provider",
+        "links_checked",
     }
     assert body["verdict"] == "SCAM"
     assert len(body["reasons"]) == 3
+    assert body["ai_used"] is False
+    assert body["ai_provider"] is None
 
     with sqlite3.connect(tmp_path / "checks_test.db") as connection:
         row = connection.execute(

@@ -147,3 +147,23 @@ def save_check(
         )
         connection.commit()
         return cursor.lastrowid
+
+
+def save_ai_usage(
+    provider: str,
+    model: str,
+    tokens: int = 0,
+    cost: float = 0.0,
+    db_path: DBPath = None,
+) -> int:
+    init_db(db_path)
+    with closing(get_connection(db_path)) as connection:
+        cursor = connection.execute(
+            """
+            INSERT INTO ai_usage (provider, model, tokens, cost)
+            VALUES (?, ?, ?, ?)
+            """,
+            (provider, model, int(tokens or 0), float(cost or 0.0)),
+        )
+        connection.commit()
+        return cursor.lastrowid

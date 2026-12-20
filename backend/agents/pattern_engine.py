@@ -234,7 +234,7 @@ SIGNAL_PATTERNS = {
         r"\b(send|share|give|tell|provide|communicate|forward|read|reveal|reply with|confirm|what'?s|what is)\b[^.!?\n]{0,40}\b(codes?|otp|pin|passcode|password|cvv|verification code|security code|one[- ]time code|card number)\b",
         r"\b(need|require|want|ask for|asking for)\b[^.!?\n]{0,30}\b(codes?|otp|pin|passcode|password|cvv|verification code|security code|card number)\b",
         r"\b(envoi|envoy|donn|communiqu|partag|transmet|transfer|indiqu|confirm|demand|reclam|exig)\w*\b[^.!?\n]{0,35}\b(codes?|otp|pin|mot de passe|code de verification|code secret|cvv|numero de carte)\b",
-        r"\b(sifet|sifetli|sift|siftli|a3ti|a3tini|3tini|9olli|9ouli|golli|gouli|9ol|gol|hki|hkitli|ta3tini|t9olli|tsifetli|ab3athli|ab3ath)\b[^.!?\n]{0,30}\b(codes?|kode|otp|pin|mot de passe|password)\b",
+        r"\b(sifet|sifetli|sift|siftli|a3ti|a3tini|3tini|9olli|9ouli|golli|gouli|9ol|gol|hki|hkitli|ta3tini|t9olli|tsifetli|tsiftli|ab3athli|ab3ath|tab3athli|tab3ath|ta3tina|t9oul)\b[^.!?\n]{0,30}\b(codes?|kode|otp|pin|mot de passe|password|numero (el |mte3 el )?carte|carte mte3ek)\b",
         r"(ابعث|ابعثلي|ارسل|ارسللي|تابعثلي|تبعثلي|تارسللي|اعطني|اعطيني|عطيني|تعطيني|قولي|قوليلي|قلي|تقوليلي|تقلي|مدلي|حكيلي|زودني|نحتاج|محتاج|لازم)[^.!?\n]{0,30}(كود|الكود|رمز|الرمز|كلمة السر|كلمة المرور|الرقم السري|باسوورد|mot de passe)",
     ],
     "impersonation_bank": [
@@ -402,7 +402,7 @@ SIGNAL_PATTERNS = {
         r"\b(ne le |ne la )?(montre|montrez|dis|dites) a personne\b",
         r"\b(supprime|supprimez|efface|effacez|enleve|enlevez) (ce |le |la )?(message|sms|texte|conversation)\b",
         r"\b(personne ne doit (le )?savoir|que personne ne (le )?sache|personne d'?autre ne doit savoir)\b",
-        r"\b(ma t9olch|ma t9olech|ma t9olhach|ma t9ouli|ma tgolch|ma t9oullich|mat9olch|ma t9olhach)\b[^.!?\n]{0,25}\b(l7ad|l'had|l 7ad|la7ad|l3ayla|l 3ayla|l 3a2ila|el 3ayla|el 3a2ila|lel 3ayla|lel 3a2ila|waldek|waldeek|bouk|bouki|oumek|oumik|omk|5alek|5alik|khaltik|baba|mama|papa|maman|el bank|el police|el 7akem|7ad)\b",
+        r"\b(ma t9olch|ma t9olech|ma t9olhach|ma t9ouli|ma tgolch|ma t9oullich|mat9olch|ma t9olhach|ma t9oul|ma tgoul|mat9oul|ma t9oulch)\b[^.!?\n]{0,25}\b(l7ad|l'had|l 7ad|la7ad|lhad|lahad|l3ayla|l 3ayla|l 3a2ila|el 3ayla|el 3a2ila|lel 3ayla|lel 3a2ila|waldek|waldeek|bouk|bouki|oumek|oumik|omk|5alek|5alik|khaltik|baba|mama|papa|maman|el bank|el police|el 7akem|7ad)\b",
         r"\b(ma t7darch|ma ta7darch|ma t7kichech|ma t7kich|ma tahdarch|ma t7kihach)\b[^.!?\n]{0,20}\b(3la|ala|hadha|hedha|el message|el sujet)\b",
         r"\b(beyn w beinek|beyni w beinek|beyn w beinkom|beyni w beinkom|beynna|beyn w beynna)\b",
         r"\b(hadha secret|hadha entre nous|kallemni fi secret|fi secret|3la 9anat|be secret|b'ser)\b",
@@ -482,7 +482,7 @@ KEEP_SECRET_PATTERNS = [
 ]
 
 FAMILY_ADDRESS_PATTERNS = [
-    r"\b(mom|mommy|mum|mummy|mama|mother|dad|daddy|papa|father|grandma|grandmother|grandpa|grandfather|granny|nana|grandad|mamie|mamy|mami|papy|papi|maman|mere|pere|son|daughter|grandson|granddaughter|nephew|niece|fils|fille|neveu|niece|weldi|weld|binti|bent|moman|baba|babi|tata|yemma|3mti|5alti)\b",
+    r"\b(mom|mommy|mum|mummy|mama|mother|dad|daddy|papa|father|grandma|grandmother|grandpa|grandfather|granny|nana|grandad|mamie|mamy|mami|papy|papi|maman|mere|pere|son|daughter|grandson|granddaughter|nephew|niece|fils|fille|neveu|niece|weld(?:i|ek|ik)?|bent(?:i|ek|ik)?|binti|moman|baba|babi|tata|yemma|3mti|5alti)\b",
     r"(ماما|بابا|يما|امي|ابي|جدتي|جدي|خالتي|عمتي|ابنك|بنتك|حفيدك|حفيدتك|امك|ابوك)",
 ]
 
@@ -491,6 +491,7 @@ FAMILY_EMERGENCY_PATTERNS = [
     r"\b(nouveau numero|change de numero|change mon numero|mon telephone est casse|telephone casse|perdu mon telephone|telephone d'un ami|chez un ami|a l'hopital|j'ai eu un accident|accident|besoin d'aide|besoin d'argent|j'ai besoin de toi|j'ai besoin d'argent)\b",
     r"\b(numero jdid|badalt numero|badalt el numero|tel mte3i m7atteb|telfouni t7at|tel mte3i tkhassar|telephone mte3i tdaha|talfoun mte3i mchat|nsta3mel tel sa7bi|tel sa7bi|rani fi l'hopital|fi l'hopital|3malt accident|famma mochkla|m7taj flous|m7taj felous|m7taj m3awna|n7tajek|rani fi mochkla|ab3athli flous)\b",
     r"\b(ab3athli|sifetli|a3tini)\b[^.!?\n]{0,20}\b(flous|felous|floos)\b",
+    r"\b(walleti|portefeuille|sac|telephone|telfoun|tel|portable|cartable|chari|karhba)\b[^.!?\n]{0,20}\b(tsar9\w*|tsra9\w*|tser9\w*|mssar9\w*|ser9\w*|vol\w*)\b",
     r"(رقم جديد|بدلت الرقم|تليفوني تخرب|هاتفي تخرب|هاتف صاحبي|تليفون صاحبي|في المستشفى|عملت حادث|حادث|محتاج فلوس|محتاج مساعدة|محتاجك|في مشكلة)",
 ]
 
