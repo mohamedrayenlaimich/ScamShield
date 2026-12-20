@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3d91">
+  <meta name="description" content="ScamShield Family - before you click, ask the Shield.">
+  <title>ScamShield</title>
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+  <div id="app-shell">
+    <header class="topbar">
+      <h1 class="brand">ScamShield</h1>
+      <p class="tagline" data-i18n="tagline">Before you click, ask the Shield.</p>
+    </header>
+
+    <nav class="language-bar" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false">Derja</button>
+    </nav>
+
+    <main>
+      <section id="screen-home" class="screen" aria-labelledby="home-title">
+        <h2 id="home-title" data-i18n="homeTitle">What do you want to check?</h2>
+
+        <button id="btn-check-message" class="huge-btn primary" type="button" data-i18n="btnMessage">
+          Check a message
+        </button>
+        <button id="btn-check-photo" class="huge-btn primary" type="button" data-i18n="btnPhoto">
+          Check a photo
+        </button>
+        <button id="btn-check-link" class="huge-btn primary" type="button" data-i18n="btnLink">
+          Check a link
+        </button>
+        <button id="btn-emergency" class="huge-btn danger" type="button" data-i18n="btnEmergency">
+          I already clicked or paid
+        </button>
+
+        <p class="home-note" data-i18n="homeNote">
+          Free and private. No account needed.
+        </p>
+      </section>
+
+      <section id="screen-message" class="screen" hidden aria-labelledby="message-title">
+        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
+        <h2 id="message-title" data-i18n="messageTitle">Check a message</h2>
+
+        <label for="message-text" data-i18n="messageLabel">Paste the message here</label>
+        <textarea id="message-text" rows="6" autocomplete="off" data-i18n-placeholder="messagePlaceholder"
+          placeholder="Paste the message here"></textarea>
+
+        <label for="message-sender" data-i18n="senderLabel">Sender (optional)</label>
+        <input id="message-sender" type="text" autocomplete="off" data-i18n-placeholder="senderPlaceholder"
+          placeholder="Name or phone number">
+
+        <p id="message-warning" class="form-warning" role="alert" hidden></p>
+
+        <button id="btn-submit-message" class="huge-btn primary" type="button" data-i18n="btnCheck">
+          CHECK
+        </button>
+      </section>
+
+      <section id="screen-photo" class="screen" hidden aria-labelledby="photo-title">
+        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
+        <h2 id="photo-title" data-i18n="photoTitle">Check a photo</h2>
+
+        <label class="huge-btn primary file-btn" for="photo-input" data-i18n="btnPickPhoto">
+          Pick a screenshot
+        </label>
+        <input id="photo-input" class="visually-hidden" type="file"
+          accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+
+        <p id="photo-name" class="file-name"></p>
+        <img id="photo-preview" class="photo-preview" alt="" hidden>
+
+        <p id="photo-warning" class="form-warning" role="alert" hidden></p>
+
+        <button id="btn-submit-photo" class="huge-btn primary" type="button" data-i18n="btnCheck">
+          CHECK
+        </button>
+      </section>
+
+      <section id="screen-link" class="screen" hidden aria-labelledby="link-title">
+        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
+        <h2 id="link-title" data-i18n="linkTitle">Check a link</h2>
+
+        <label for="link-url" data-i18n="linkLabel">Paste the link here</label>
+        <input id="link-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+          spellcheck="false" data-i18n-placeholder="linkPlaceholder" placeholder="https://...">
+
+        <p id="link-warning" class="form-warning" role="alert" hidden></p>
+
+        <button id="btn-submit-link" class="huge-btn primary" type="button" data-i18n="btnCheck">
+          CHECK
+        </button>
+      </section>
+
+      <section id="screen-loading" class="screen loading-screen" hidden aria-live="polite">
+        <p id="loading-text" class="loading-text" data-i18n="checking">Checking... wait</p>
+      </section>
+
+      <section id="screen-error" class="screen error-screen" hidden aria-labelledby="error-title">
+        <h2 id="error-title" data-i18n="errorHeadline">Could not check.</h2>
+        <p class="error-text" data-i18n="errorText">
+          Do not click anything. Ask family first.
+        </p>
+        <button id="btn-error-home" class="huge-btn primary js-back" type="button" data-i18n="btnBackHome">
+          Back
+        </button>
+      </section>
+
+      <section id="screen-verdict" class="screen verdict-screen" hidden aria-live="polite">
+        <p id="verdict-word" class="verdict-word"></p>
+        <p id="verdict-headline" class="verdict-headline"></p>
+
+        <div class="verdict-card">
+          <h2 data-i18n="reasonsTitle">Why?</h2>
+          <ul id="verdict-reasons" class="big-list"></ul>
+        </div>
+
+        <div class="verdict-card">
+          <h2 data-i18n="stepsTitle">What to do</h2>
+          <ol id="verdict-steps" class="big-list"></ol>
+        </div>
+
+        <p id="verdict-warning" class="verdict-warning"></p>
+
+        <div id="verdict-links-card" class="verdict-card" hidden>
+          <h2 data-i18n="linksTitle">Links in this message</h2>
+          <ul id="verdict-links-list" class="big-list"></ul>
+        </div>
+
+        <button id="btn-listen" class="huge-btn secondary" type="button" data-i18n="btnListen">
+          Listen
+        </button>
+        <button id="btn-another" class="huge-btn primary" type="button" data-i18n="btnAnother">
+          Check another
+        </button>
+      </section>
+
+      <section id="screen-emergency" class="screen emergency-screen" hidden aria-labelledby="emergency-title">
+        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
+        <h2 id="emergency-title" data-i18n="emergencyTitle">I already clicked or paid</h2>
+        <p id="emergency-intro" class="emergency-intro" data-i18n="emergencyIntro">
+          Stay calm. Follow these steps.
+        </p>
+        <ol id="emergency-steps" class="big-list emergency-list"></ol>
+
+        <button id="btn-emergency-listen" class="huge-btn secondary" type="button" data-i18n="btnListen">
+          Listen
+        </button>
+        <button type="button" class="huge-btn primary js-back" data-i18n="btnBackHome">
+          Back
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app/app.js" defer></script>
+</body>
+</html>

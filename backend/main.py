@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .agents.ai_judge import judge_with_ai
@@ -24,6 +26,7 @@ ALLOWED_IMAGE_MIME_TYPES = frozenset(
     {"image/png", "image/jpeg", "image/jpg", "image/webp"}
 )
 RISK_ORDER = {"LOOKS_SAFE": 0, "SUSPICIOUS": 1, "SCAM": 2}
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 
 class TextCheckRequest(BaseModel):
@@ -326,3 +329,6 @@ async def check_image(
         "sender": sender,
         "links_checked": links_checked,
     }
+
+
+app.mount("/app", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
