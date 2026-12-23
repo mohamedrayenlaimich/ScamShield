@@ -20,15 +20,15 @@
   };
 
   var VERDICT_WORDS = {
-    en: { SCAM: "SCAM", SUSPICIOUS: "BE CAREFUL", LOOKS_SAFE: "LOOKS SAFE" },
-    fr: { SCAM: "ARNAQUE", SUSPICIOUS: "ATTENTION", LOOKS_SAFE: "SEMBLE SÛR" },
-    derja: { SCAM: "SCAM", SUSPICIOUS: "RAD BALAK", LOOKS_SAFE: "YBAN SAFE" }
+    en: { SCAM: "SCAM", SUSPICIOUS: "BE CAREFUL", LOOKS_SAFE: "NO OBVIOUS SIGNS" },
+    fr: { SCAM: "ARNAQUE", SUSPICIOUS: "ATTENTION", LOOKS_SAFE: "AUCUN SIGNE ÉVIDENT" },
+    derja: { SCAM: "SCAM", SUSPICIOUS: "RAD BALAK", LOOKS_SAFE: "MA TBAYNCH 3ALAMA" }
   };
 
   var LINK_VERDICT_WORDS = {
-    en: { SCAM: "Danger", SUSPICIOUS: "Be careful", LOOKS_SAFE: "Looks safe" },
-    fr: { SCAM: "Dangereux", SUSPICIOUS: "Attention", LOOKS_SAFE: "Semble sûr" },
-    derja: { SCAM: "Khatar", SUSPICIOUS: "Rad balak", LOOKS_SAFE: "Yban safe" }
+    en: { SCAM: "Danger", SUSPICIOUS: "Be careful", LOOKS_SAFE: "No obvious signs" },
+    fr: { SCAM: "Dangereux", SUSPICIOUS: "Attention", LOOKS_SAFE: "Aucun signe évident" },
+    derja: { SCAM: "Khatar", SUSPICIOUS: "Rad balak", LOOKS_SAFE: "Ma tbanch 3alama" }
   };
 
   var TRANSLATIONS = {
@@ -36,12 +36,12 @@
       tagline: "Before you click, ask the Shield.",
       homeTitle: "What do you want to check?",
       btnMessage: "Check a message",
-      btnPhoto: "Check a photo",
-      btnLink: "Check a link",
+      btnPhoto: "Add a screenshot",
+      btnLink: "Check a link or number",
       btnEmergency: "I already clicked or paid",
       homeNote: "Free and private. No account needed.",
       btnBack: "Back",
-      messageTitle: "Check a message",
+      messageTitle: "Check a message or link",
       messageLabel: "Paste the message here",
       messagePlaceholder: "Paste the message here",
       senderLabel: "Sender (optional)",
@@ -49,15 +49,15 @@
       btnCheck: "CHECK",
       messageEmpty: "Please paste the message first.",
       messageTooLong: "This message is too long. Please paste a shorter message.",
-      photoTitle: "Check a photo",
-      btnPickPhoto: "Pick a screenshot",
+      photoTitle: "Add a screenshot",
+      btnPickPhoto: "Choose a screenshot",
       photoNoFile: "Please pick a photo first.",
       photoTooBig: "This photo is bigger than 5 MB. Please pick a smaller photo.",
       photoBadType: "Please pick a PNG, JPG or WEBP photo.",
-      linkTitle: "Check a link",
-      linkLabel: "Paste the link here",
-      linkPlaceholder: "https://...",
-      linkEmpty: "Please paste the link first.",
+      linkTitle: "Check a link or number",
+      linkLabel: "Paste a link or phone number",
+      linkPlaceholder: "https://... or +216 ...",
+      linkEmpty: "Please paste a link or phone number first.",
       linkTooLong: "This link is too long. Please paste a shorter link.",
       checking: "Checking... wait",
       errorHeadline: "Could not check.",
@@ -170,18 +170,55 @@
       privacyNoSell: "We never sell your data. Community reports store only the scam type, date, and language, never message text, phone numbers, links, names, or codes.",
       privacyCodes: "Code words are stored only as salted hashes. Codes and card numbers are redacted before storage.",
       privacyHelp: "The verdict is help to protect you. It is not a guarantee that a message or link is safe; if we are not sure, we say SUSPICIOUS.",
+      navCheck: "Check",
+      navEmergency: "Emergency",
+      navPrivacy: "Privacy",
+      homeEyebrow: "FREE FAMILY SCAM CHECKER",
+      quickActionsTitle: "Choose how to check",
+      quickPasteDesc: "Paste any message you received.",
+      quickLinkDesc: "Check a link or phone number before opening it.",
+      quickPhotoDesc: "Upload a screenshot and we will read it.",
+      homeAlertsTitle: "Recent community alerts",
+      homeAlertsLoading: "Loading recent alerts...",
+      homeAlertsViewAll: "View all community alerts",
+      homeFamilyTitle: "Your family circle",
+      homeFamilyEmpty: "Add one trusted person and a secret code word.",
+      homeFamilyReady: "Trusted person: {name}",
+      checkIntro: "Paste a message, add a screenshot, or paste a link. We look for common scam signs.",
+      photoDropHint: "PNG, JPG or WEBP · up to 5 MB",
+      btnCheckPhoto: "Check photo",
+      btnCheckLink: "Check link",
+      howItWorksTitle: "How it works",
+      howStep1Title: "Paste or upload",
+      howStep1: "Add the message, link, or screenshot you want to check.",
+      howStep2Title: "We look for warning signs",
+      howStep2: "We check known scam patterns, risky links, and suspicious sender details.",
+      howStep3Title: "See what to do next",
+      howStep3: "You get a clear verdict, simple reasons, and next steps.",
+      loadingStep1: "Reading the message...",
+      loadingStep2: "Checking the link...",
+      loadingStep3: "Looking for scam signs...",
+      familyCodeCardTitle: "Secret code word",
+      familyPreviewTitle: "Alert preview",
+      familyPreviewBadge: "SCAM",
+      familyPreviewType: "Bank phishing",
+      familyPreviewNote: "Family alerts show only the verdict and scam type — never message text, links, or codes.",
+      emergencyCallBank: "Call bank",
+      emergencyBlockCard: "Block card",
+      emergencyActionNote: "Use the phone number on the back of your bank card. Never call a number from the suspicious message.",
+      learnProgressLabel: "Practice progress",
       rateLimitMessage: "Too many checks in a short time. Please wait one minute and try again."
     },
     fr: {
       tagline: "Avant de cliquer, demandez au Bouclier.",
       homeTitle: "Que voulez-vous vérifier ?",
       btnMessage: "Vérifier un message",
-      btnPhoto: "Vérifier une photo",
-      btnLink: "Vérifier un lien",
+      btnPhoto: "Ajouter une capture d'écran",
+      btnLink: "Vérifier un lien ou un numéro",
       btnEmergency: "J'ai déjà cliqué ou payé",
       homeNote: "Gratuit et privé. Aucun compte nécessaire.",
       btnBack: "Retour",
-      messageTitle: "Vérifier un message",
+      messageTitle: "Vérifier un message ou un lien",
       messageLabel: "Collez le message ici",
       messagePlaceholder: "Collez le message ici",
       senderLabel: "Expéditeur (optionnel)",
@@ -189,15 +226,15 @@
       btnCheck: "VÉRIFIER",
       messageEmpty: "Collez d'abord le message.",
       messageTooLong: "Ce message est trop long. Collez un message plus court.",
-      photoTitle: "Vérifier une photo",
+      photoTitle: "Ajouter une capture d'écran",
       btnPickPhoto: "Choisir une capture d'écran",
       photoNoFile: "Choisissez d'abord une photo.",
       photoTooBig: "Cette photo dépasse 5 Mo. Choisissez une photo plus petite.",
       photoBadType: "Choisissez une photo PNG, JPG ou WEBP.",
-      linkTitle: "Vérifier un lien",
-      linkLabel: "Collez le lien ici",
-      linkPlaceholder: "https://...",
-      linkEmpty: "Collez d'abord le lien.",
+      linkTitle: "Vérifier un lien ou un numéro",
+      linkLabel: "Collez un lien ou un numéro",
+      linkPlaceholder: "https://... ou +216 ...",
+      linkEmpty: "Collez d'abord un lien ou un numéro.",
       linkTooLong: "Ce lien est trop long. Collez un lien plus court.",
       checking: "Vérification... attendez",
       errorHeadline: "Impossible de vérifier.",
@@ -310,18 +347,55 @@
       privacyNoSell: "Nous ne vendons jamais vos données. Les signalements communautaires gardent seulement le type d'arnaque, la date et la langue, jamais le texte, les numéros, les liens, les noms ou les codes.",
       privacyCodes: "Les codes secrets sont enregistrés seulement sous forme de hachage salé. Les codes et numéros de carte sont effacés avant l'enregistrement.",
       privacyHelp: "Le verdict est une aide pour vous protéger. Ce n'est pas une garantie qu'un message ou un lien est sûr ; en cas de doute, nous disons SUSPECT.",
+      navCheck: "Vérifier",
+      navEmergency: "Urgence",
+      navPrivacy: "Confidentialité",
+      homeEyebrow: "VÉRIFICATEUR FAMILIAL GRATUIT",
+      quickActionsTitle: "Choisissez comment vérifier",
+      quickPasteDesc: "Collez n'importe quel message reçu.",
+      quickLinkDesc: "Vérifiez un lien ou un numéro avant de l'ouvrir.",
+      quickPhotoDesc: "Ajoutez une capture d'écran, nous la lisons.",
+      homeAlertsTitle: "Alertes récentes de la communauté",
+      homeAlertsLoading: "Chargement des alertes récentes...",
+      homeAlertsViewAll: "Voir toutes les alertes de la communauté",
+      homeFamilyTitle: "Votre cercle familial",
+      homeFamilyEmpty: "Ajoutez une personne de confiance et un code secret.",
+      homeFamilyReady: "Personne de confiance : {name}",
+      checkIntro: "Collez un message, ajoutez une capture d'écran ou collez un lien. Nous cherchons les signes d'arnaque courants.",
+      photoDropHint: "PNG, JPG ou WEBP · jusqu'à 5 Mo",
+      btnCheckPhoto: "Vérifier la photo",
+      btnCheckLink: "Vérifier le lien",
+      howItWorksTitle: "Comment ça marche",
+      howStep1Title: "Collez ou ajoutez",
+      howStep1: "Ajoutez le message, le lien ou la capture d'écran à vérifier.",
+      howStep2Title: "Nous cherchons les signes d'alerte",
+      howStep2: "Nous vérifions les schémas d'arnaque connus, les liens à risque et les expéditeurs suspects.",
+      howStep3Title: "Voyez quoi faire ensuite",
+      howStep3: "Vous obtenez un verdict clair, des raisons simples et les prochaines étapes.",
+      loadingStep1: "Lecture du message...",
+      loadingStep2: "Vérification du lien...",
+      loadingStep3: "Recherche de signes d'arnaque...",
+      familyCodeCardTitle: "Code secret",
+      familyPreviewTitle: "Aperçu de l'alerte",
+      familyPreviewBadge: "ARNAQUE",
+      familyPreviewType: "Hameçonnage bancaire",
+      familyPreviewNote: "Les alertes familiales montrent seulement le verdict et le type d'arnaque — jamais le texte, les liens ou les codes.",
+      emergencyCallBank: "Appeler la banque",
+      emergencyBlockCard: "Bloquer la carte",
+      emergencyActionNote: "Utilisez le numéro au dos de votre carte bancaire. N'appelez jamais un numéro écrit dans le message suspect.",
+      learnProgressLabel: "Progression de l'entraînement",
       rateLimitMessage: "Trop de vérifications en peu de temps. Attendez une minute puis réessayez."
     },
     derja: {
       tagline: "9bal ma tnzel, se2el el Shield.",
       homeTitle: "Chnoua theb tverifi?",
       btnMessage: "Verifi message",
-      btnPhoto: "Verifi taswira",
-      btnLink: "Verifi lien",
+      btnPhoto: "Zid taswira",
+      btnLink: "Verifi lien wala numero",
       btnEmergency: "Déjà klikit wala khallast",
       homeNote: "Gratuit w privé. Ma testa7elch compte.",
       btnBack: "Rja3",
-      messageTitle: "Verifi message",
+      messageTitle: "Verifi message wala lien",
       messageLabel: "Paste el message houni",
       messagePlaceholder: "Paste el message houni",
       senderLabel: "Chkoun b3athou (optionnel)",
@@ -329,15 +403,15 @@
       btnCheck: "VERIFI",
       messageEmpty: "Paste el message 9bal.",
       messageTooLong: "El message twil barcha. Paste message a9sar.",
-      photoTitle: "Verifi taswira",
+      photoTitle: "Zid taswira",
       btnPickPhoto: "Ekhtar taswira",
       photoNoFile: "Ekhtar taswira 9bal.",
       photoTooBig: "Taswira kbira aktar men 5 MB. Ekhtar taswira sghira.",
       photoBadType: "Ekhtar taswira PNG, JPG wala WEBP.",
-      linkTitle: "Verifi lien",
-      linkLabel: "Paste el lien houni",
-      linkPlaceholder: "https://...",
-      linkEmpty: "Paste el lien 9bal.",
+      linkTitle: "Verifi lien wala numero",
+      linkLabel: "Paste lien wala numero",
+      linkPlaceholder: "https://... wala +216 ...",
+      linkEmpty: "Paste lien wala numero 9bal.",
       linkTooLong: "El lien twil barcha. Paste lien a9sar.",
       checking: "Kan verifi... chwaya sbr",
       errorHeadline: "Ma njemnach nverifiw.",
@@ -450,6 +524,43 @@
       privacyNoSell: "3omrek ma nbi3ou donnees mte3ek. Les signalements fi el 7oma y7afdou ken type mte3 scam, el date, w el langue, mouch texte, numero, lien, ism, wala code.",
       privacyCodes: "El codes secrets yetsajlou ken sous forme de hash m3a sel. Les codes w numeros mte3 carte yemchiw avant el stockage.",
       privacyHelp: "El verdict hadha 3awn bech y7mik. Mouch garantie elli el message wala lien safe; ken mouch sure, n9oulou SUSPICIOUS (RAD BALAK).",
+      navCheck: "Chouf",
+      navEmergency: "Urgence",
+      navPrivacy: "Khouṣoṣiya",
+      homeEyebrow: "VERIFICATEUR 3AYLI GRATUIT",
+      quickActionsTitle: "Khtar kifech tverifi",
+      quickPasteDesc: "Paste ay message 9baltou.",
+      quickLinkDesc: "Verifi lien wala numero 9bal ma t7ellou.",
+      quickPhotoDesc: "Zid taswira w n9rawha.",
+      homeAlertsTitle: "Alertes jdad mte3 el 7oma",
+      homeAlertsLoading: "Kan nchargiw el alertes...",
+      homeAlertsViewAll: "Chouf kol el alertes mte3 el 7oma",
+      homeFamilyTitle: "Dayra 3ayltik",
+      homeFamilyEmpty: "Zid chakhs wa7ed thi9a w code word sirri.",
+      homeFamilyReady: "El chakhs el thi9a: {name}",
+      checkIntro: "Paste message, zid taswira, wala paste lien. Nchoufou 3alama mte3 scam el m3a3roufin.",
+      photoDropHint: "PNG, JPG wala WEBP · 7atta 5 MB",
+      btnCheckPhoto: "Chouf el photo",
+      btnCheckLink: "Chouf el lien",
+      howItWorksTitle: "Kifech tekhdem",
+      howStep1Title: "Paste wala zid",
+      howStep1: "Zid el message, el lien, wala taswira elli theb tverifiha.",
+      howStep2Title: "Nchoufou 3alama el khatar",
+      howStep2: "Nchoufou les schémas mte3 scam el m3a3roufin, les liens khatrin, w el sender mchouk.",
+      howStep3Title: "Chouf chnoua ta3mel ba3d",
+      howStep3: "T7esel 3la verdict wad7a, asbab sahl, w el khotouat el jeya.",
+      loadingStep1: "Kan n9raw el message...",
+      loadingStep2: "Kan nverifiw el lien...",
+      loadingStep3: "Kan n9allbou 3al 3alama mte3 scam...",
+      familyCodeCardTitle: "Code word sirri",
+      familyPreviewTitle: "Aperçu mte3 el alerte",
+      familyPreviewBadge: "SCAM",
+      familyPreviewType: "Phishing mte3 bank",
+      familyPreviewNote: "Les alertes mte3 el 3ayla ywarkiw ken el verdict w type mte3 scam — 3omrhom ma ywarkiw texte, lien, wala code.",
+      emergencyCallBank: "3ayet l'bank",
+      emergencyBlockCard: "Blokki el carte",
+      emergencyActionNote: "A3mel bel numero elli fi dher el carte bancaire mte3ek. Ma t3ayetlech l'numero elli fi message mchouk.",
+      learnProgressLabel: "Progression mte3 t3allom",
       rateLimitMessage: "Barcha vérifications fi wa9t 9sir. Stanna minute w 3aoued jarreb."
     }
   };
@@ -484,6 +595,11 @@
 
   var NAV_BY_SCREEN = {
     "screen-home": "nav-home",
+    "screen-message": "nav-check",
+    "screen-loading": "nav-check",
+    "screen-verdict": "nav-check",
+    "screen-emergency": "nav-emergency",
+    "screen-privacy": "nav-privacy",
     "screen-learn": "nav-learn",
     "screen-community": "nav-community",
     "screen-family": "nav-family",
@@ -586,7 +702,10 @@
       "family-warning",
       "family-setup-warning",
       "family-verify-warning",
-      "verdict-alert-warning"
+      "verdict-alert-warning",
+      "community-warning",
+      "community-report-warning",
+      "training-warning"
     ].forEach(function (id) {
       setWarning(byId(id), null);
     });
@@ -636,11 +755,7 @@
     var i18nNodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < i18nNodes.length; i += 1) {
       var key = i18nNodes[i].dataset.i18n;
-      if (key === "homeNote" || key === "emergencyIntro" || key === "btnBackHome") {
-        i18nNodes[i].textContent = t(key);
-      } else {
-        i18nNodes[i].textContent = t(key);
-      }
+      i18nNodes[i].textContent = t(key);
     }
 
     var placeholders = document.querySelectorAll("[data-i18n-placeholder]");
@@ -670,6 +785,8 @@
     renderEmergencySteps();
     renderTraining();
     renderCommunityAlerts();
+    renderHomeAlerts();
+    renderHomeFamilySummary();
     renderReportStatus();
 
     if (state.lastResult) {
@@ -726,6 +843,7 @@
       verdict.classList.remove(name);
     });
     showScreen("screen-home");
+    renderHomeDashboard();
   }
 
   function isValidResult(data) {
@@ -1144,7 +1262,7 @@
       .catch(function (error) {
         if (error && error.status === 429) {
           setWarning(byId("link-warning"), "rateLimitMessage");
-          showScreen("screen-link");
+          showScreen("screen-message");
         } else {
           showError();
         }
@@ -1251,7 +1369,7 @@
       .catch(function (error) {
         if (error && error.status === 429) {
           setWarning(byId("photo-warning"), "rateLimitMessage");
-          showScreen("screen-photo");
+          showScreen("screen-message");
         } else {
           showError();
         }
@@ -1304,6 +1422,15 @@
       progressEl.textContent =
         t("statAnswered") + ": " + (progress.total_answered || 0) +
         " · " + t("statCorrect") + ": " + (progress.correct_count || 0);
+    }
+    var track = byId("training-progress-track");
+    var fill = byId("training-progress-fill");
+    var percent = Math.max(0, Math.min(100, (progress.total_answered || 0) * 10));
+    if (fill) {
+      fill.style.width = percent + "%";
+    }
+    if (track) {
+      track.setAttribute("aria-valuenow", String(percent));
     }
   }
 
@@ -1487,6 +1614,7 @@
       .then(function (data) {
         state.communityAlerts = data && Array.isArray(data.alerts) ? data.alerts : [];
         renderCommunityAlerts();
+        renderHomeAlerts();
       })
       .catch(function () {
         setWarning(warning, "communityLoadFailed");
@@ -1500,6 +1628,145 @@
     renderReportStatus();
     showScreen("screen-community");
     loadCommunityAlerts();
+  }
+
+  function renderHomeAlerts() {
+    var list = byId("home-alerts");
+    if (!list) {
+      return;
+    }
+    list.textContent = "";
+    if (!Array.isArray(state.communityAlerts)) {
+      var loading = document.createElement("p");
+      loading.className = "home-alert-empty";
+      loading.textContent = t("homeAlertsLoading");
+      list.appendChild(loading);
+      return;
+    }
+    if (state.communityAlerts.length === 0) {
+      var empty = document.createElement("p");
+      empty.className = "home-alert-empty";
+      empty.textContent = t("communityNoAlerts");
+      list.appendChild(empty);
+      return;
+    }
+    state.communityAlerts.slice(0, 3).forEach(function (alert) {
+      if (!alert || typeof alert !== "object") {
+        return;
+      }
+      var item = document.createElement("article");
+      item.className = "home-alert-item";
+      var warningText = document.createElement("p");
+      warningText.className = "home-alert-warning";
+      var warnings = alert.warning || {};
+      warningText.textContent = warnings[state.lang] || warnings.en || "";
+      item.appendChild(warningText);
+      var meta = document.createElement("p");
+      meta.className = "home-alert-meta";
+      meta.textContent =
+        t(SCAM_TYPE_KEYS[alert.scam_type] || "typeOther") +
+        " · " +
+        String(alert.date || "").slice(0, 10);
+      item.appendChild(meta);
+      list.appendChild(item);
+    });
+  }
+
+  function loadHomeAlerts() {
+    getJson("/community/alerts")
+      .then(function (data) {
+        state.communityAlerts = data && Array.isArray(data.alerts) ? data.alerts : [];
+        renderCommunityAlerts();
+        renderHomeAlerts();
+      })
+      .catch(function () {
+        if (!Array.isArray(state.communityAlerts)) {
+          state.communityAlerts = [];
+        }
+        renderHomeAlerts();
+      });
+  }
+
+  function renderHomeFamilySummary() {
+    var text = byId("home-family-text");
+    if (!text) {
+      return;
+    }
+    var status = state.familyStatus;
+    if (status && status.configured && status.trusted_name) {
+      text.textContent = t("homeFamilyReady").replace("{name}", status.trusted_name);
+    } else {
+      text.textContent = t("homeFamilyEmpty");
+    }
+  }
+
+  function loadHomeFamilySummary() {
+    getJson("/family/status?device_id=" + encodeURIComponent(getDeviceId()))
+      .then(function (status) {
+        state.familyStatus = status;
+        renderHomeFamilySummary();
+      })
+      .catch(function () {
+        renderHomeFamilySummary();
+      });
+  }
+
+  function renderHomeDashboard() {
+    renderHomeAlerts();
+    renderHomeFamilySummary();
+    loadHomeAlerts();
+    loadHomeFamilySummary();
+  }
+
+  function openCheck(focusTarget) {
+    stopSpeaking();
+    clearWarnings();
+    showScreen("screen-message");
+    var target = null;
+    if (focusTarget === "photo") {
+      target = byId("photo-dropzone");
+    } else if (focusTarget === "link") {
+      target = byId("link-url");
+    } else {
+      target = byId("message-text");
+    }
+    if (!target) {
+      return;
+    }
+    try {
+      target.focus({ preventScroll: true });
+    } catch (error) {
+      target.focus();
+    }
+    if (target.scrollIntoView) {
+      target.scrollIntoView({ block: "center" });
+    }
+  }
+
+  function openEmergency() {
+    clearWarnings();
+    stopSpeaking();
+    var note = byId("emergency-action-note");
+    if (note) {
+      note.hidden = true;
+      note.textContent = "";
+    }
+    showScreen("screen-emergency");
+  }
+
+  function showEmergencyAction(key) {
+    var note = byId("emergency-action-note");
+    if (!note) {
+      return;
+    }
+    note.textContent = t(key);
+    note.hidden = false;
+  }
+
+  function openPrivacy() {
+    stopSpeaking();
+    clearWarnings();
+    showScreen("screen-privacy");
   }
 
   function submitCommunityReport(event) {
@@ -1551,24 +1818,18 @@
     });
 
     byId("btn-check-message").addEventListener("click", function () {
-      clearWarnings();
-      showScreen("screen-message");
-      byId("message-text").focus();
+      openCheck("message");
+    });
+    byId("btn-quick-message").addEventListener("click", function () {
+      openCheck("message");
     });
     byId("btn-check-photo").addEventListener("click", function () {
-      clearWarnings();
-      showScreen("screen-photo");
+      openCheck("photo");
     });
     byId("btn-check-link").addEventListener("click", function () {
-      clearWarnings();
-      showScreen("screen-link");
-      byId("link-url").focus();
+      openCheck("link");
     });
-    byId("btn-emergency").addEventListener("click", function () {
-      clearWarnings();
-      stopSpeaking();
-      showScreen("screen-emergency");
-    });
+    byId("btn-emergency").addEventListener("click", openEmergency);
     byId("btn-family").addEventListener("click", openFamilyHub);
     byId("btn-family-start").addEventListener("click", function () {
       openFamilySetup(false);
@@ -1605,20 +1866,37 @@
     byId("btn-submit-link").addEventListener("click", checkLink);
 
     byId("photo-input").addEventListener("change", handlePhotoChange);
+    var dropzone = byId("photo-dropzone");
+    if (dropzone) {
+      dropzone.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          byId("photo-input").click();
+        }
+      });
+    }
 
     byId("btn-listen").addEventListener("click", speakVerdict);
     byId("btn-emergency-listen").addEventListener("click", speakEmergency);
+    byId("btn-emergency-call-bank").addEventListener("click", function () {
+      showEmergencyAction("emergencyActionNote");
+    });
+    byId("btn-emergency-block-card").addEventListener("click", function () {
+      showEmergencyAction("emergencyActionNote");
+    });
     byId("btn-another").addEventListener("click", goHome);
+    byId("btn-home-community").addEventListener("click", openCommunity);
 
     byId("nav-home").addEventListener("click", goHome);
+    byId("nav-check").addEventListener("click", function () {
+      openCheck("message");
+    });
     byId("nav-learn").addEventListener("click", openLearn);
     byId("nav-community").addEventListener("click", openCommunity);
     byId("nav-family").addEventListener("click", openFamilyHub);
-    byId("btn-privacy").addEventListener("click", function () {
-      stopSpeaking();
-      clearWarnings();
-      showScreen("screen-privacy");
-    });
+    byId("nav-emergency").addEventListener("click", openEmergency);
+    byId("nav-privacy").addEventListener("click", openPrivacy);
+    byId("btn-privacy").addEventListener("click", openPrivacy);
     byId("btn-train-scam").addEventListener("click", function () {
       answerTraining("SCAM");
     });
@@ -1669,6 +1947,7 @@
     bindEvents();
     applyLanguage();
     showScreen("screen-home");
+    renderHomeDashboard();
     handleSharedText();
     registerServiceWorker();
   }

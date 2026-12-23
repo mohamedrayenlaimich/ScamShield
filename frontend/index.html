@@ -3,372 +3,788 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b3d91">
+  <meta name="theme-color" content="#14532D">
   <meta name="description" content="ScamShield Family - before you click, ask the Shield.">
   <title>ScamShield</title>
   <link rel="manifest" href="/app/manifest.webmanifest">
   <link rel="stylesheet" href="/app/style.css">
 </head>
 <body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.5 19.5 5.4v5.8c0 5.2-3.2 8.7-7.5 10.3-4.3-1.6-7.5-5.1-7.5-10.3V5.4L12 2.5Z"/>
+      <path d="m8.7 12 2.3 2.3 4.4-4.7"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 10 9-7 9 7"/>
+      <path d="M5 9.5V21h14V9.5"/>
+      <path d="M9.5 21v-6h5v6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12 2.7 2.7L16.3 9"/>
+    </symbol>
+    <symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3"/>
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+      <circle cx="17" cy="9" r="2.5"/>
+      <path d="M16 14.5c2.8.3 5 2.6 5 5.5"/>
+    </symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/>
+      <path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H20"/>
+      <path d="M8 7h8M8 11h6"/>
+    </symbol>
+    <symbol id="i-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/>
+    </symbol>
+    <symbol id="i-emergency" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="16" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      <path d="M12 14v3"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5h16v11H9l-5 4V5Z"/>
+      <path d="M8 9h8M8 12h5"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.4 7"/>
+      <path d="M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.2-1.3"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z"/>
+      <circle cx="12" cy="13" r="3.5"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/>
+      <path d="M4 16v4h16v-4"/>
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 10v4h4l5 4V6l-5 4H4Z"/>
+      <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 2.5 20h19L12 3Z"/>
+      <path d="M12 9v5M12 17.5v.1"/>
+    </symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m6 6 12 12"/>
+    </symbol>
+  </svg>
+
   <div id="app-shell">
-    <nav class="app-nav" aria-label="Main">
-      <button id="nav-home" class="nav-btn" type="button" aria-current="page" data-i18n="navHome">Home</button>
-      <button id="nav-learn" class="nav-btn" type="button" data-i18n="navLearn">Learn</button>
-      <button id="nav-community" class="nav-btn" type="button" data-i18n="navCommunity">Community</button>
-      <button id="nav-family" class="nav-btn" type="button" data-i18n="navFamily">Family</button>
-    </nav>
+    <aside class="app-sidebar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">ScamShield</span>
+          <span class="brand-sub">Family</span>
+        </span>
+      </div>
 
-    <header class="topbar">
-      <h1 class="brand">ScamShield</h1>
-      <p class="tagline" data-i18n="tagline">Before you click, ask the Shield.</p>
-    </header>
+      <p class="sidebar-tagline" data-i18n="tagline">Before you click, ask the Shield.</p>
 
-    <nav class="language-bar" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
-      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
-      <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false">Derja</button>
-    </nav>
-
-    <main>
-      <section id="screen-home" class="screen" aria-labelledby="home-title">
-        <h2 id="home-title" data-i18n="homeTitle">What do you want to check?</h2>
-
-        <button id="btn-check-message" class="huge-btn primary" type="button" data-i18n="btnMessage">
-          Check a message
+      <nav class="app-nav" aria-label="Main">
+        <button id="nav-home" class="nav-btn nav-primary" type="button" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg>
+          <span data-i18n="navHome">Home</span>
         </button>
-        <button id="btn-check-photo" class="huge-btn primary" type="button" data-i18n="btnPhoto">
-          Check a photo
+        <button id="nav-check" class="nav-btn nav-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+          <span data-i18n="navCheck">Check</span>
         </button>
-        <button id="btn-check-link" class="huge-btn primary" type="button" data-i18n="btnLink">
-          Check a link
+        <button id="nav-family" class="nav-btn nav-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"></use></svg>
+          <span data-i18n="navFamily">Family</span>
         </button>
-        <button id="btn-family" class="huge-btn secondary" type="button" data-i18n="btnFamily">
-          My family
+        <button id="nav-learn" class="nav-btn nav-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-learn"></use></svg>
+          <span data-i18n="navLearn">Learn</span>
         </button>
-        <button id="btn-emergency" class="huge-btn danger" type="button" data-i18n="btnEmergency">
-          I already clicked or paid
+        <button id="nav-community" class="nav-btn nav-secondary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-community"></use></svg>
+          <span data-i18n="navCommunity">Community</span>
         </button>
-
-        <button id="btn-privacy" class="privacy-link" type="button" data-i18n="btnPrivacy">
-          Privacy
+        <button id="nav-emergency" class="nav-btn nav-secondary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-emergency"></use></svg>
+          <span data-i18n="navEmergency">Emergency</span>
         </button>
-
-        <p class="home-note" data-i18n="homeNote">
-          Free and private. No account needed.
-        </p>
-      </section>
-
-      <section id="screen-message" class="screen" hidden aria-labelledby="message-title">
-        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
-        <h2 id="message-title" data-i18n="messageTitle">Check a message</h2>
-
-        <label for="message-text" data-i18n="messageLabel">Paste the message here</label>
-        <textarea id="message-text" rows="6" autocomplete="off" data-i18n-placeholder="messagePlaceholder"
-          placeholder="Paste the message here"></textarea>
-
-        <label for="message-sender" data-i18n="senderLabel">Sender (optional)</label>
-        <input id="message-sender" type="text" autocomplete="off" data-i18n-placeholder="senderPlaceholder"
-          placeholder="Name or phone number">
-
-        <p id="message-warning" class="form-warning" role="alert" hidden></p>
-
-        <button id="btn-submit-message" class="huge-btn primary" type="button" data-i18n="btnCheck">
-          CHECK
+        <button id="nav-privacy" class="nav-btn nav-secondary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+          <span data-i18n="navPrivacy">Privacy</span>
         </button>
-      </section>
+      </nav>
 
-      <section id="screen-photo" class="screen" hidden aria-labelledby="photo-title">
-        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
-        <h2 id="photo-title" data-i18n="photoTitle">Check a photo</h2>
+      <nav class="language-bar desktop-language" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
+        <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false">Derja</button>
+      </nav>
 
-        <label class="huge-btn primary file-btn" for="photo-input" data-i18n="btnPickPhoto">
-          Pick a screenshot
-        </label>
-        <input id="photo-input" class="visually-hidden" type="file"
-          accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+      <p class="sidebar-note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+        <span data-i18n="homeNote">Free and private. No account needed.</span>
+      </p>
+    </aside>
 
-        <p id="photo-name" class="file-name"></p>
-        <img id="photo-preview" class="photo-preview" alt="" hidden>
-
-        <p id="photo-warning" class="form-warning" role="alert" hidden></p>
-
-        <button id="btn-submit-photo" class="huge-btn primary" type="button" data-i18n="btnCheck">
-          CHECK
-        </button>
-      </section>
-
-      <section id="screen-link" class="screen" hidden aria-labelledby="link-title">
-        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
-        <h2 id="link-title" data-i18n="linkTitle">Check a link</h2>
-
-        <label for="link-url" data-i18n="linkLabel">Paste the link here</label>
-        <input id="link-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
-          spellcheck="false" data-i18n-placeholder="linkPlaceholder" placeholder="https://...">
-
-        <p id="link-warning" class="form-warning" role="alert" hidden></p>
-
-        <button id="btn-submit-link" class="huge-btn primary" type="button" data-i18n="btnCheck">
-          CHECK
-        </button>
-      </section>
-
-      <section id="screen-loading" class="screen loading-screen" hidden aria-live="polite">
-        <p id="loading-text" class="loading-text" data-i18n="checking">Checking... wait</p>
-        <p id="wakeup-note" class="loading-note" data-i18n="wakeupNote">
-          One moment... if the app is waking up, this can take up to a minute. Please wait.
-        </p>
-      </section>
-
-      <section id="screen-error" class="screen error-screen" hidden aria-labelledby="error-title">
-        <h2 id="error-title" data-i18n="errorHeadline">Could not check.</h2>
-        <p class="error-text" data-i18n="errorText">
-          Do not click anything. Ask family first.
-        </p>
-        <button id="btn-error-home" class="huge-btn primary js-back" type="button" data-i18n="btnBackHome">
-          Back
-        </button>
-      </section>
-
-      <section id="screen-verdict" class="screen verdict-screen" hidden aria-live="polite">
-        <p id="verdict-word" class="verdict-word"></p>
-        <p id="verdict-headline" class="verdict-headline"></p>
-
-        <div class="verdict-card">
-          <h2 data-i18n="reasonsTitle">Why?</h2>
-          <ul id="verdict-reasons" class="big-list"></ul>
+    <div class="content-column">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+          </span>
+          <span class="brand-name">ScamShield</span>
         </div>
+        <nav class="language-bar mobile-language" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
+          <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false">Derja</button>
+        </nav>
+      </header>
 
-        <div class="verdict-card">
-          <h2 data-i18n="stepsTitle">What to do</h2>
-          <ol id="verdict-steps" class="big-list"></ol>
-        </div>
+      <main>
+        <section id="screen-home" class="screen home-screen" aria-labelledby="home-title">
+          <div class="hero-panel">
+            <div class="hero-content">
+              <p class="eyebrow hero-eyebrow" data-i18n="homeEyebrow">FREE FAMILY SCAM CHECKER</p>
+              <h1 class="tagline hero-heading" data-i18n="tagline">Before you click, ask the Shield.</h1>
+              <h2 id="home-title" class="hero-title" data-i18n="homeTitle">What do you want to check?</h2>
+              <p class="home-note hero-note" data-i18n="homeNote">Free and private. No account needed.</p>
+              <button id="btn-check-message" class="huge-btn hero-cta" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"></use></svg>
+                <span data-i18n="btnMessage">Check a message</span>
+              </button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <svg class="hero-shield" viewBox="0 0 180 200" role="img">
+                <circle cx="90" cy="100" r="82" fill="rgba(255,255,255,0.10)"/>
+                <circle cx="90" cy="100" r="64" fill="rgba(255,255,255,0.10)"/>
+                <path d="M90 28 L146 50 V104 C146 141 123 168 90 180 C57 168 34 141 34 104 V50 Z" fill="#FAF6EE"/>
+                <path d="M64 100 L82 118 L118 78" fill="none" stroke="#166534" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
 
-        <p id="verdict-warning" class="verdict-warning"></p>
+          <div class="quick-section">
+            <h2 class="section-title" data-i18n="quickActionsTitle">Choose how to check</h2>
+            <div class="quick-actions">
+              <button id="btn-quick-message" class="quick-card" type="button">
+                <span class="quick-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-message"></use></svg>
+                </span>
+                <span class="quick-copy">
+                  <span class="quick-title" data-i18n="btnMessage">Check a message</span>
+                  <span class="quick-desc" data-i18n="quickPasteDesc">Paste any message you received.</span>
+                </span>
+                <svg class="icon quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+              <button id="btn-check-link" class="quick-card" type="button">
+                <span class="quick-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-link"></use></svg>
+                </span>
+                <span class="quick-copy">
+                  <span class="quick-title" data-i18n="btnLink">Check a link or number</span>
+                  <span class="quick-desc" data-i18n="quickLinkDesc">Check a link or phone number before opening it.</span>
+                </span>
+                <svg class="icon quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+              <button id="btn-check-photo" class="quick-card" type="button">
+                <span class="quick-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-camera"></use></svg>
+                </span>
+                <span class="quick-copy">
+                  <span class="quick-title" data-i18n="btnPhoto">Add a screenshot</span>
+                  <span class="quick-desc" data-i18n="quickPhotoDesc">Upload a screenshot and we will read it.</span>
+                </span>
+                <svg class="icon quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </div>
+          </div>
 
-        <p id="verdict-alert-warning" class="form-warning" role="alert" hidden></p>
+          <div class="home-lower">
+            <section class="panel home-panel home-alerts-panel" aria-labelledby="home-alerts-title">
+              <div class="panel-heading">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-community"></use></svg>
+                </span>
+                <h2 id="home-alerts-title" class="panel-title" data-i18n="homeAlertsTitle">Recent community alerts</h2>
+              </div>
+              <div id="home-alerts" class="home-alerts-list" aria-live="polite"></div>
+              <button id="btn-home-community" class="text-btn" type="button">
+                <span data-i18n="homeAlertsViewAll">View all community alerts</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </section>
 
-        <div id="verdict-links-card" class="verdict-card" hidden>
-          <h2 data-i18n="linksTitle">Links in this message</h2>
-          <ul id="verdict-links-list" class="big-list"></ul>
-        </div>
+            <section class="panel home-panel home-family-panel" aria-labelledby="home-family-title">
+              <div class="panel-heading">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-family"></use></svg>
+                </span>
+                <h2 id="home-family-title" class="panel-title" data-i18n="homeFamilyTitle">Your family circle</h2>
+              </div>
+              <div class="home-family-row">
+                <span class="avatar" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-family"></use></svg>
+                </span>
+                <p id="home-family-text" class="home-family-text" data-i18n="homeFamilyEmpty">Add one trusted person and a secret code word.</p>
+              </div>
+              <button id="btn-family" class="huge-btn secondary" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"></use></svg>
+                <span data-i18n="btnFamily">My family</span>
+              </button>
+            </section>
+          </div>
 
-        <button id="btn-alert-family" class="huge-btn secondary" type="button" data-i18n="btnAlertFamily" hidden>
-          Alert my family
-        </button>
-        <button id="btn-listen" class="huge-btn secondary" type="button" data-i18n="btnListen">
-          Listen
-        </button>
-        <button id="btn-another" class="huge-btn primary" type="button" data-i18n="btnAnother">
-          Check another
-        </button>
-      </section>
+          <div class="home-utility-row">
+            <button id="btn-emergency" class="huge-btn danger-soft" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span data-i18n="btnEmergency">I already clicked or paid</span>
+            </button>
+            <button id="btn-privacy" class="utility-btn" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+              <span data-i18n="btnPrivacy">Privacy</span>
+            </button>
+          </div>
+        </section>
 
-      <section id="screen-emergency" class="screen emergency-screen" hidden aria-labelledby="emergency-title">
-        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
-        <h2 id="emergency-title" data-i18n="emergencyTitle">I already clicked or paid</h2>
-        <p id="emergency-intro" class="emergency-intro" data-i18n="emergencyIntro">
-          Stay calm. Follow these steps.
-        </p>
-        <ol id="emergency-steps" class="big-list emergency-list"></ol>
+        <section id="screen-message" class="screen check-screen" hidden aria-labelledby="message-title">
+          <div class="screen-heading">
+            <button type="button" class="back-btn js-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span data-i18n="btnBack">Back</span>
+            </button>
+            <div>
+              <h2 id="message-title" data-i18n="messageTitle">Check a message or link</h2>
+              <p class="screen-intro" data-i18n="checkIntro">Paste a message, add a screenshot, or paste a link. We look for common scam signs.</p>
+            </div>
+          </div>
 
-        <button id="btn-emergency-listen" class="huge-btn secondary" type="button" data-i18n="btnListen">
-          Listen
-        </button>
-        <button type="button" class="huge-btn primary js-back" data-i18n="btnBackHome">
-          Back
-        </button>
-      </section>
+          <div class="check-layout">
+            <div class="check-main">
+              <div class="panel field-panel">
+                <div class="panel-heading">
+                  <span class="panel-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#i-message"></use></svg>
+                  </span>
+                  <label class="panel-label" for="message-text" data-i18n="messageLabel">Paste the message here</label>
+                </div>
+                <textarea id="message-text" rows="6" autocomplete="off" data-i18n-placeholder="messagePlaceholder"
+                  placeholder="Paste the message here"></textarea>
 
-      <section id="screen-family" class="screen" hidden aria-labelledby="family-title">
-        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
-        <h2 id="family-title" data-i18n="familyTitle">My family</h2>
-        <p class="family-intro" data-i18n="familyIntro">
-          Set up one trusted person and a secret code word.
-        </p>
+                <label class="field-label" for="message-sender" data-i18n="senderLabel">Sender (optional)</label>
+                <input id="message-sender" type="text" autocomplete="off" data-i18n-placeholder="senderPlaceholder"
+                  placeholder="Name or phone number">
 
-        <p id="family-warning" class="form-warning" role="alert" hidden></p>
+                <p id="message-warning" class="form-warning" role="alert" hidden></p>
 
-        <div id="family-configured" class="family-block" hidden>
-          <p class="family-label" data-i18n="familyTrustedLabel">Your trusted person</p>
-          <p id="family-trusted-name" class="family-trusted-name"></p>
-          <a id="btn-family-call" class="huge-btn primary" href="tel:" data-i18n="btnCallFamily">
-            Call my family
-          </a>
-          <button id="btn-family-check-code" class="huge-btn primary" type="button" data-i18n="btnFamilyCheckCode">
-            Check a code word
-          </button>
-          <button id="btn-family-change" class="huge-btn secondary" type="button" data-i18n="btnFamilyChange">
-            Change family or code word
-          </button>
-        </div>
+                <button id="btn-submit-message" class="huge-btn primary check-main-btn" type="button">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  <span data-i18n="btnCheck">CHECK</span>
+                </button>
+              </div>
 
-        <div id="family-not-configured" class="family-block" hidden>
-          <p data-i18n="familyNotSet">No family member saved yet. Set up your trusted person now.</p>
-          <button id="btn-family-start" class="huge-btn primary" type="button" data-i18n="btnFamilyStart">
-            Set up my family
-          </button>
-        </div>
-      </section>
+              <div class="panel field-panel" id="photo-panel">
+                <h3 class="panel-title" data-i18n="photoTitle">Add a screenshot</h3>
+                <label id="photo-dropzone" class="dropzone" for="photo-input" tabindex="0">
+                  <svg class="icon dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg>
+                  <span class="dropzone-title" data-i18n="btnPickPhoto">Choose a screenshot</span>
+                  <span class="dropzone-hint" data-i18n="photoDropHint">PNG, JPG or WEBP · up to 5 MB</span>
+                </label>
+                <input id="photo-input" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
 
-      <section id="screen-family-setup" class="screen" hidden aria-labelledby="family-setup-title">
-        <button id="btn-family-setup-back" type="button" class="back-btn" data-i18n="btnBack">
-          Back
-        </button>
-        <h2 id="family-setup-title" data-i18n="familySetupTitle">Set up your family</h2>
+                <p id="photo-name" class="file-name"></p>
+                <img id="photo-preview" class="photo-preview" alt="" hidden>
 
-        <label for="family-name" data-i18n="familyNameLabel">Trusted person's name</label>
-        <input id="family-name" type="text" autocomplete="off" data-i18n-placeholder="familyNamePlaceholder"
-          placeholder="For example: My son Ahmed">
+                <p id="photo-warning" class="form-warning" role="alert" hidden></p>
 
-        <label for="family-phone" data-i18n="familyPhoneLabel">Their phone number</label>
-        <input id="family-phone" type="tel" inputmode="tel" autocomplete="off"
-          data-i18n-placeholder="familyPhonePlaceholder" placeholder="For example: +216 20 123 456">
+                <button id="btn-submit-photo" class="huge-btn secondary" type="button">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"></use></svg>
+                  <span data-i18n="btnCheckPhoto">Check photo</span>
+                </button>
+              </div>
 
-        <label for="family-code" data-i18n="familyCodeLabel">Secret code word (3 to 40 characters)</label>
-        <input id="family-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-          data-i18n-placeholder="familyCodePlaceholder" placeholder="A word only your family knows">
+              <div class="panel field-panel" id="link-panel">
+                <div class="panel-heading">
+                  <span class="panel-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#i-link"></use></svg>
+                  </span>
+                  <label class="panel-label" for="link-url" data-i18n="linkLabel">Paste a link or phone number</label>
+                </div>
+                <input id="link-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+                  spellcheck="false" data-i18n-placeholder="linkPlaceholder" placeholder="https://... or +216 ...">
 
-        <p class="family-note" data-i18n="familySetupNote">
-          Your code word is stored scrambled, never in plain text. Never send it in a message.
-        </p>
+                <p id="link-warning" class="form-warning" role="alert" hidden></p>
 
-        <p id="family-setup-warning" class="form-warning" role="alert" hidden></p>
+                <button id="btn-submit-link" class="huge-btn secondary" type="button">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"></use></svg>
+                  <span data-i18n="btnCheckLink">Check link</span>
+                </button>
+              </div>
+            </div>
 
-        <button id="btn-family-save" class="huge-btn primary" type="button" data-i18n="btnFamilySave">
-          SAVE
-        </button>
-      </section>
+            <aside class="panel how-panel" aria-labelledby="how-title">
+              <h3 id="how-title" class="panel-title" data-i18n="howItWorksTitle">How it works</h3>
+              <ol class="how-steps">
+                <li>
+                  <span class="step-number" aria-hidden="true">1</span>
+                  <div>
+                    <h4 data-i18n="howStep1Title">Paste or upload</h4>
+                    <p data-i18n="howStep1">Add the message, link, or screenshot you want to check.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-number" aria-hidden="true">2</span>
+                  <div>
+                    <h4 data-i18n="howStep2Title">We look for warning signs</h4>
+                    <p data-i18n="howStep2">We check known scam patterns, risky links, and suspicious sender details.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-number" aria-hidden="true">3</span>
+                  <div>
+                    <h4 data-i18n="howStep3Title">See what to do next</h4>
+                    <p data-i18n="howStep3">You get a clear verdict, simple reasons, and next steps.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="calm-note">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+                <p data-i18n="homeNote">Free and private. No account needed.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
 
-      <section id="screen-family-success" class="screen family-success" hidden aria-labelledby="family-success-title">
-        <h2 id="family-success-title" data-i18n="familySuccessTitle">Family saved</h2>
-        <p class="family-success-text" data-i18n="familySuccessText">
-          The code word is stored scrambled. Share it with your family only by voice, never in a message.
-        </p>
-        <button id="btn-family-done" class="huge-btn primary" type="button" data-i18n="btnFamilyDone">
-          Back to my family
-        </button>
-      </section>
+        <section id="screen-loading" class="screen loading-screen" hidden aria-live="polite">
+          <div class="loading-orb" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+          </div>
+          <p id="loading-text" class="loading-text" data-i18n="checking">Checking... wait</p>
+          <p id="wakeup-note" class="loading-note" data-i18n="wakeupNote">
+            One moment... if the app is waking up, this can take up to a minute. Please wait.
+          </p>
+          <ol class="loading-steps">
+            <li><span class="loading-dot" aria-hidden="true"></span><span data-i18n="loadingStep1">Reading the message...</span></li>
+            <li><span class="loading-dot" aria-hidden="true"></span><span data-i18n="loadingStep2">Checking the link...</span></li>
+            <li><span class="loading-dot" aria-hidden="true"></span><span data-i18n="loadingStep3">Looking for scam signs...</span></li>
+          </ol>
+        </section>
 
-      <section id="screen-family-verify" class="screen" hidden aria-labelledby="family-verify-title">
-        <button id="btn-family-verify-back" type="button" class="back-btn" data-i18n="btnBack">
-          Back
-        </button>
-        <h2 id="family-verify-title" data-i18n="familyVerifyTitle">Check a code word</h2>
-        <p data-i18n="familyVerifyIntro">
-          Ask the caller for the code word. Type it here to check it.
-        </p>
+        <section id="screen-error" class="screen error-screen" hidden aria-labelledby="error-title">
+          <div class="panel status-panel error-panel">
+            <span class="status-icon status-icon-error" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"></use></svg>
+            </span>
+            <h2 id="error-title" data-i18n="errorHeadline">Could not check.</h2>
+            <p class="error-text" data-i18n="errorText">Do not click anything. Ask family first.</p>
+            <button id="btn-error-home" class="huge-btn primary js-back" type="button">
+              <span data-i18n="btnBackHome">Back</span>
+            </button>
+          </div>
+        </section>
 
-        <label for="family-verify-input" data-i18n="familyVerifyLabel">Code word</label>
-        <input id="family-verify-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-          data-i18n-placeholder="familyVerifyPlaceholder" placeholder="Type the code word here">
+        <section id="screen-verdict" class="screen verdict-screen" hidden aria-live="polite">
+          <div class="verdict-banner">
+            <span class="verdict-banner-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+            </span>
+            <p id="verdict-word" class="verdict-word"></p>
+            <p id="verdict-headline" class="verdict-headline"></p>
+          </div>
 
-        <p id="family-verify-warning" class="form-warning" role="alert" hidden></p>
+          <div class="verdict-grid">
+            <div class="verdict-card">
+              <h2>
+                <span class="heading-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"></use></svg>
+                </span>
+                <span data-i18n="reasonsTitle">Why?</span>
+              </h2>
+              <ul id="verdict-reasons" class="big-list reason-list"></ul>
+            </div>
 
-        <button id="btn-family-verify-submit" class="huge-btn primary" type="button" data-i18n="btnFamilyVerify">
-          CHECK CODE WORD
-        </button>
-      </section>
+            <div class="verdict-card">
+              <h2>
+                <span class="heading-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-check"></use></svg>
+                </span>
+                <span data-i18n="stepsTitle">What to do</span>
+              </h2>
+              <ol id="verdict-steps" class="big-list checklist"></ol>
+            </div>
+          </div>
 
-      <section id="screen-family-result" class="screen family-result" hidden aria-live="polite">
-        <p id="family-result-word" class="family-result-word"></p>
-        <p id="family-result-message" class="family-result-message"></p>
-        <button id="btn-family-result-back" class="huge-btn primary" type="button" data-i18n="btnFamilyResultBack">
-          Back to my family
-        </button>
-      </section>
+          <p id="verdict-warning" class="verdict-warning"></p>
+          <p id="verdict-alert-warning" class="form-warning" role="alert" hidden></p>
 
-      <section id="screen-learn" class="screen" hidden aria-labelledby="learn-title">
-        <h2 id="learn-title" data-i18n="learnTitle">Learn</h2>
-        <p class="learn-intro" data-i18n="learnIntro">
-          Practice spotting scams with simple examples. You will see the answer after you choose.
-        </p>
+          <div id="verdict-links-card" class="verdict-card" hidden>
+            <h2>
+              <span class="heading-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-link"></use></svg>
+              </span>
+              <span data-i18n="linksTitle">Links in this message</span>
+            </h2>
+            <ul id="verdict-links-list" class="big-list link-list"></ul>
+          </div>
 
-        <div class="training-stats">
-          <p id="training-score" class="training-stat"></p>
-          <p id="training-progress" class="training-stat"></p>
-        </div>
+          <div class="verdict-actions">
+            <button id="btn-alert-family" class="huge-btn primary" type="button" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"></use></svg>
+              <span data-i18n="btnAlertFamily">Alert my family</span>
+            </button>
+            <button id="btn-listen" class="huge-btn secondary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume"></use></svg>
+              <span data-i18n="btnListen">Listen</span>
+            </button>
+            <button id="btn-another" class="huge-btn secondary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+              <span data-i18n="btnAnother">Check another</span>
+            </button>
+          </div>
+        </section>
 
-        <div class="training-card">
-          <p class="training-message-label" data-i18n="trainingMessageLabel">Is this a scam?</p>
-          <p id="training-text" class="training-message"></p>
-        </div>
+        <section id="screen-emergency" class="screen emergency-screen" hidden aria-labelledby="emergency-title">
+          <div class="screen-heading">
+            <button type="button" class="back-btn js-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span data-i18n="btnBack">Back</span>
+            </button>
+            <div>
+              <h2 id="emergency-title" data-i18n="emergencyTitle">I already clicked or paid</h2>
+              <p id="emergency-intro" class="emergency-intro screen-intro" data-i18n="emergencyIntro">Stay calm. Follow these steps.</p>
+            </div>
+          </div>
 
-        <p id="training-warning" class="form-warning" role="alert" hidden></p>
+          <div class="panel emergency-panel">
+            <ol id="emergency-steps" class="big-list emergency-list"></ol>
+          </div>
 
-        <div class="training-answers">
-          <button id="btn-train-scam" class="huge-btn danger" type="button" data-i18n="btnTrainScam">
-            SCAM
-          </button>
-          <button id="btn-train-safe" class="huge-btn primary" type="button" data-i18n="btnTrainSafe">
-            LOOKS SAFE
-          </button>
-        </div>
+          <div class="emergency-actions">
+            <button id="btn-emergency-call-bank" class="huge-btn primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-emergency"></use></svg>
+              <span data-i18n="emergencyCallBank">Call bank</span>
+            </button>
+            <button id="btn-emergency-block-card" class="huge-btn danger" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ban"></use></svg>
+              <span data-i18n="emergencyBlockCard">Block card</span>
+            </button>
+          </div>
 
-        <div id="training-feedback" class="training-feedback" hidden>
-          <p id="training-result" class="training-result"></p>
-          <p id="training-explanation" class="training-explanation"></p>
-          <p id="training-correct-answer" class="training-correct-answer"></p>
-          <button id="btn-training-next" class="huge-btn secondary" type="button" data-i18n="trainingNext">
-            Next
-          </button>
-        </div>
-      </section>
+          <p id="emergency-action-note" class="info-note" role="status" hidden></p>
 
-      <section id="screen-community" class="screen" hidden aria-labelledby="community-title">
-        <h2 id="community-title" data-i18n="communityTitle">Community</h2>
-        <p class="community-intro" data-i18n="communityIntro">
-          See recent scam warnings from the community. They never contain personal data.
-        </p>
+          <div class="emergency-secondary-actions">
+            <button id="btn-emergency-listen" class="huge-btn secondary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume"></use></svg>
+              <span data-i18n="btnListen">Listen</span>
+            </button>
+            <button type="button" class="huge-btn secondary js-back">
+              <span data-i18n="btnBackHome">Back</span>
+            </button>
+          </div>
+        </section>
 
-        <p id="community-warning" class="form-warning" role="alert" hidden></p>
+        <section id="screen-family" class="screen" hidden aria-labelledby="family-title">
+          <div class="screen-heading">
+            <button type="button" class="back-btn js-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span data-i18n="btnBack">Back</span>
+            </button>
+            <div>
+              <h2 id="family-title" data-i18n="familyTitle">My family</h2>
+              <p class="family-intro screen-intro" data-i18n="familyIntro">Set up one trusted person and a secret code word.</p>
+            </div>
+          </div>
 
-        <div id="community-alerts" class="alerts-grid"></div>
+          <p id="family-warning" class="form-warning" role="alert" hidden></p>
 
-        <form id="community-report-form" class="report-form" novalidate>
-          <h3 data-i18n="communityReportTitle">Report a scam type</h3>
-          <label for="community-scam-type" data-i18n="communityReportLabel">Scam type</label>
-          <select id="community-scam-type">
-            <option value="bank_phishing" data-i18n="typeBankPhishing">Bank phishing</option>
-            <option value="delivery_scam" data-i18n="typeDeliveryScam">Delivery scam</option>
-            <option value="prize_scam" data-i18n="typePrizeScam">Prize scam</option>
-            <option value="family_impersonation" data-i18n="typeFamilyImpersonation">Family impersonation</option>
-            <option value="gift_card_scam" data-i18n="typeGiftCardScam">Gift card scam</option>
-            <option value="government_impersonation" data-i18n="typeGovernmentImpersonation">Government impersonation</option>
-            <option value="investment_scam" data-i18n="typeInvestmentScam">Investment scam</option>
-            <option value="job_scam" data-i18n="typeJobScam">Job scam</option>
-            <option value="tech_support_scam" data-i18n="typeTechSupportScam">Tech support scam</option>
-            <option value="marketplace_scam" data-i18n="typeMarketplaceScam">Marketplace scam</option>
-            <option value="other" data-i18n="typeOther">Other scam</option>
-          </select>
+          <div id="family-configured" class="family-block" hidden>
+            <div class="panel family-card">
+              <span class="family-avatar" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-family"></use></svg>
+              </span>
+              <div class="family-card-info">
+                <p class="family-label" data-i18n="familyTrustedLabel">Your trusted person</p>
+                <p id="family-trusted-name" class="family-trusted-name"></p>
+              </div>
+            </div>
 
-          <p id="community-report-warning" class="form-warning" role="alert" hidden></p>
-          <p id="community-report-status" class="report-status" role="status" hidden></p>
+            <div class="panel code-card">
+              <div class="panel-heading">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"></use></svg>
+                </span>
+                <h3 class="panel-title" data-i18n="familyCodeCardTitle">Secret code word</h3>
+              </div>
+              <p class="family-note" data-i18n="familySetupNote">Your code word is stored scrambled, never in plain text. Never send it in a message.</p>
+              <a id="btn-family-call" class="huge-btn primary" href="tel:" data-i18n="btnCallFamily">Call my family</a>
+              <button id="btn-family-check-code" class="huge-btn primary" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span data-i18n="btnFamilyCheckCode">Check a code word</span>
+              </button>
+              <button id="btn-family-change" class="huge-btn secondary" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"></use></svg>
+                <span data-i18n="btnFamilyChange">Change family or code word</span>
+              </button>
+            </div>
 
-          <button id="btn-report-submit" class="huge-btn primary" type="submit" data-i18n="communityReportSubmit">
-            Report scam type
-          </button>
-        </form>
-      </section>
-      <section id="screen-privacy" class="screen privacy-screen" hidden aria-labelledby="privacy-title">
-        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
-        <h2 id="privacy-title" data-i18n="privacyTitle">Privacy</h2>
-        <p class="privacy-intro" data-i18n="privacyScreenshots">
-          Screenshots are processed to read the message and are never stored.
-        </p>
-        <p class="privacy-intro" data-i18n="privacyKept">
-          We keep only minimal data: your family circle, the verdict and scam type for alerts, training progress, and the scam type you report in the community.
-        </p>
-        <p class="privacy-intro" data-i18n="privacyNoSell">
-          We never sell your data. Community reports store only the scam type, date, and language, never message text, phone numbers, links, names, or codes.
-        </p>
-        <p class="privacy-intro" data-i18n="privacyCodes">
-          Code words are stored only as salted hashes. Codes and card numbers are redacted before storage.
-        </p>
-        <p class="privacy-intro" data-i18n="privacyHelp">
-          The verdict is help to protect you. It is not a guarantee that a message or link is safe; if we are not sure, we say SUSPICIOUS.
-        </p>
-      </section>
-    </main>
+            <div class="panel family-preview">
+              <h3 class="panel-title" data-i18n="familyPreviewTitle">Alert preview</h3>
+              <div class="preview-alert">
+                <span class="preview-badge" data-i18n="familyPreviewBadge">SCAM</span>
+                <span class="preview-type" data-i18n="familyPreviewType">Bank phishing</span>
+              </div>
+              <p class="preview-note" data-i18n="familyPreviewNote">Family alerts show only the verdict and scam type — never message text, links, or codes.</p>
+            </div>
+          </div>
+
+          <div id="family-not-configured" class="family-block panel empty-family" hidden>
+            <span class="family-avatar" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-family"></use></svg>
+            </span>
+            <p data-i18n="familyNotSet">No family member saved yet. Set up your trusted person now.</p>
+            <button id="btn-family-start" class="huge-btn primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"></use></svg>
+              <span data-i18n="btnFamilyStart">Set up my family</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-family-setup" class="screen" hidden aria-labelledby="family-setup-title">
+          <div class="screen-heading">
+            <button id="btn-family-setup-back" type="button" class="back-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span data-i18n="btnBack">Back</span>
+            </button>
+            <h2 id="family-setup-title" data-i18n="familySetupTitle">Set up your family</h2>
+          </div>
+
+          <div class="panel form-panel">
+            <label for="family-name" data-i18n="familyNameLabel">Trusted person's name</label>
+            <input id="family-name" type="text" autocomplete="off" data-i18n-placeholder="familyNamePlaceholder"
+              placeholder="For example: My son Ahmed">
+
+            <label for="family-phone" data-i18n="familyPhoneLabel">Their phone number</label>
+            <input id="family-phone" type="tel" inputmode="tel" autocomplete="off"
+              data-i18n-placeholder="familyPhonePlaceholder" placeholder="For example: +216 20 123 456">
+
+            <label for="family-code" data-i18n="familyCodeLabel">Secret code word (3 to 40 characters)</label>
+            <input id="family-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+              data-i18n-placeholder="familyCodePlaceholder" placeholder="A word only your family knows">
+
+            <p class="family-note" data-i18n="familySetupNote">
+              Your code word is stored scrambled, never in plain text. Never send it in a message.
+            </p>
+
+            <p id="family-setup-warning" class="form-warning" role="alert" hidden></p>
+
+            <button id="btn-family-save" class="huge-btn primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+              <span data-i18n="btnFamilySave">SAVE</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-family-success" class="screen family-success" hidden aria-labelledby="family-success-title">
+          <div class="panel status-panel success-panel">
+            <span class="status-icon status-icon-good" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-check"></use></svg>
+            </span>
+            <h2 id="family-success-title" data-i18n="familySuccessTitle">Family saved</h2>
+            <p class="family-success-text" data-i18n="familySuccessText">
+              The code word is stored scrambled. Share it with your family only by voice, never in a message.
+            </p>
+            <button id="btn-family-done" class="huge-btn primary" type="button">
+              <span data-i18n="btnFamilyDone">Back to my family</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-family-verify" class="screen" hidden aria-labelledby="family-verify-title">
+          <div class="screen-heading">
+            <button id="btn-family-verify-back" type="button" class="back-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span data-i18n="btnBack">Back</span>
+            </button>
+            <div>
+              <h2 id="family-verify-title" data-i18n="familyVerifyTitle">Check a code word</h2>
+              <p class="screen-intro" data-i18n="familyVerifyIntro">
+                Ask the caller for the code word. Type it here to check it.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel form-panel">
+            <label for="family-verify-input" data-i18n="familyVerifyLabel">Code word</label>
+            <input id="family-verify-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+              data-i18n-placeholder="familyVerifyPlaceholder" placeholder="Type the code word here">
+
+            <p id="family-verify-warning" class="form-warning" role="alert" hidden></p>
+
+            <button id="btn-family-verify-submit" class="huge-btn primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+              <span data-i18n="btnFamilyVerify">CHECK CODE WORD</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-family-result" class="screen family-result" hidden aria-live="polite">
+          <div class="panel status-panel family-result-panel">
+            <span class="status-icon" id="family-result-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+            </span>
+            <p id="family-result-word" class="family-result-word"></p>
+            <p id="family-result-message" class="family-result-message"></p>
+            <button id="btn-family-result-back" class="huge-btn primary" type="button">
+              <span data-i18n="btnFamilyResultBack">Back to my family</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-learn" class="screen learn-screen" hidden aria-labelledby="learn-title">
+          <div class="screen-heading">
+            <div>
+              <h2 id="learn-title" data-i18n="learnTitle">Learn</h2>
+              <p class="learn-intro screen-intro" data-i18n="learnIntro">
+                Practice spotting scams with simple examples. You will see the answer after you choose.
+              </p>
+            </div>
+          </div>
+
+          <div class="training-progress-wrap">
+            <div class="training-stats">
+              <p id="training-score" class="training-stat"></p>
+              <p id="training-progress" class="training-stat"></p>
+            </div>
+            <p class="training-progress-label" data-i18n="learnProgressLabel">Practice progress</p>
+            <div id="training-progress-track" class="training-progress-track" role="progressbar"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="training-progress-fill" class="training-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="panel training-card">
+            <p class="training-message-label" data-i18n="trainingMessageLabel">Is this a scam?</p>
+            <p id="training-text" class="training-message"></p>
+          </div>
+
+          <p id="training-warning" class="form-warning" role="alert" hidden></p>
+
+          <div class="training-answers">
+            <button id="btn-train-scam" class="huge-btn danger" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span data-i18n="btnTrainScam">SCAM</span>
+            </button>
+            <button id="btn-train-safe" class="huge-btn primary train-safe" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+              <span data-i18n="btnTrainSafe">LOOKS SAFE</span>
+            </button>
+          </div>
+
+          <div id="training-feedback" class="panel training-feedback" hidden>
+            <p id="training-result" class="training-result"></p>
+            <p id="training-correct-answer" class="training-correct-answer"></p>
+            <p id="training-explanation" class="training-explanation"></p>
+            <button id="btn-training-next" class="huge-btn secondary" type="button">
+              <span data-i18n="trainingNext">Next</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-community" class="screen community-screen" hidden aria-labelledby="community-title">
+          <div class="screen-heading">
+            <div>
+              <h2 id="community-title" data-i18n="communityTitle">Community</h2>
+              <p class="community-intro screen-intro" data-i18n="communityIntro">
+                See recent scam warnings from the community. They never contain personal data.
+              </p>
+            </div>
+          </div>
+
+          <p id="community-warning" class="form-warning" role="alert" hidden></p>
+
+          <div id="community-alerts" class="alerts-grid" aria-live="polite"></div>
+
+          <form id="community-report-form" class="report-form panel" novalidate>
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"></use></svg>
+              </span>
+              <h3 class="panel-title" data-i18n="communityReportTitle">Report a scam type</h3>
+            </div>
+            <label for="community-scam-type" data-i18n="communityReportLabel">Scam type</label>
+            <select id="community-scam-type">
+              <option value="bank_phishing" data-i18n="typeBankPhishing">Bank phishing</option>
+              <option value="delivery_scam" data-i18n="typeDeliveryScam">Delivery scam</option>
+              <option value="prize_scam" data-i18n="typePrizeScam">Prize scam</option>
+              <option value="family_impersonation" data-i18n="typeFamilyImpersonation">Family impersonation</option>
+              <option value="gift_card_scam" data-i18n="typeGiftCardScam">Gift card scam</option>
+              <option value="government_impersonation" data-i18n="typeGovernmentImpersonation">Government impersonation</option>
+              <option value="investment_scam" data-i18n="typeInvestmentScam">Investment scam</option>
+              <option value="job_scam" data-i18n="typeJobScam">Job scam</option>
+              <option value="tech_support_scam" data-i18n="typeTechSupportScam">Tech support scam</option>
+              <option value="marketplace_scam" data-i18n="typeMarketplaceScam">Marketplace scam</option>
+              <option value="other" data-i18n="typeOther">Other scam</option>
+            </select>
+
+            <p id="community-report-warning" class="form-warning" role="alert" hidden></p>
+            <p id="community-report-status" class="report-status" role="status" hidden></p>
+
+            <button id="btn-report-submit" class="huge-btn primary" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-community"></use></svg>
+              <span data-i18n="communityReportSubmit">Report scam type</span>
+            </button>
+          </form>
+        </section>
+
+        <section id="screen-privacy" class="screen privacy-screen" hidden aria-labelledby="privacy-title">
+          <div class="screen-heading">
+            <button type="button" class="back-btn js-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span data-i18n="btnBack">Back</span>
+            </button>
+            <div class="privacy-heading">
+              <span class="privacy-mark" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"></use></svg>
+              </span>
+              <h2 id="privacy-title" data-i18n="privacyTitle">Privacy</h2>
+            </div>
+          </div>
+
+          <div class="panel privacy-card">
+            <p class="privacy-intro" data-i18n="privacyScreenshots">
+              Screenshots are processed to read the message and are never stored.
+            </p>
+            <p class="privacy-intro" data-i18n="privacyKept">
+              We keep only minimal data: your family circle, the verdict and scam type for alerts, training progress, and the scam type you report in the community.
+            </p>
+            <p class="privacy-intro" data-i18n="privacyNoSell">
+              We never sell your data. Community reports store only the scam type, date, and language, never message text, phone numbers, links, names, or codes.
+            </p>
+            <p class="privacy-intro" data-i18n="privacyCodes">
+              Code words are stored only as salted hashes. Codes and card numbers are redacted before storage.
+            </p>
+            <p class="privacy-intro" data-i18n="privacyHelp">
+              The verdict is help to protect you. It is not a guarantee that a message or link is safe; if we are not sure, we say SUSPICIOUS.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
   <script src="/app/app.js" defer></script>
