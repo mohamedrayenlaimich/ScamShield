@@ -14,8 +14,10 @@ SIGNAL_ORDER = (
     "punycode",
     "url_shortener",
     "suspicious_tld",
+    "brand_typo",
     "brand_lookalike",
     "brand_in_subdomain",
+    "lure_in_subdomain",
     "many_hyphens_or_numbers",
     "very_long_domain",
     "many_subdomains",
@@ -26,10 +28,10 @@ SIGNAL_ORDER = (
 
 # Points per signal (capped at 100).
 # invalid_link 35, ip_address_host 50, at_sign_trick 40, punycode 40,
-# url_shortener 45, suspicious_tld 40, brand_lookalike 40,
-# brand_in_subdomain 45, many_hyphens_or_numbers 25, very_long_domain 20,
-# many_subdomains 25, http_not_https 25, login_words_in_path 35,
-# encoded_characters 20.
+# url_shortener 45, suspicious_tld 40, brand_typo 75, brand_lookalike 40,
+# brand_in_subdomain 45, lure_in_subdomain 75, many_hyphens_or_numbers 25,
+# very_long_domain 20, many_subdomains 25, http_not_https 25,
+# login_words_in_path 35, encoded_characters 20.
 SIGNAL_WEIGHTS = {
     "invalid_link": 35,
     "ip_address_host": 50,
@@ -37,8 +39,10 @@ SIGNAL_WEIGHTS = {
     "punycode": 40,
     "url_shortener": 45,
     "suspicious_tld": 40,
+    "brand_typo": 75,
     "brand_lookalike": 40,
     "brand_in_subdomain": 45,
+    "lure_in_subdomain": 75,
     "many_hyphens_or_numbers": 25,
     "very_long_domain": 20,
     "many_subdomains": 25,
@@ -113,11 +117,53 @@ BRAND_DOMAINS = {
     "instagram": "instagram.com",
     "whatsapp": "whatsapp.com",
     "netflix": "netflix.com",
+    "bankofamerica": "bankofamerica.com",
+    "chase": "chase.com",
+    "citibank": "citibank.com",
+    "wellsfargo": "wellsfargo.com",
+    "barclays": "barclays.com",
+    "hsbc": "hsbc.com",
+    "societegenerale": "societegenerale.com",
+    "bnpparibas": "bnpparibas.com",
     "banque": None,
     "poste": None,
     "dhl": "dhl.com",
     "fedex": "fedex.com",
 }
+
+LURE_SUBDOMAIN_WORDS = frozenset({"secure", "login", "verify"})
+
+TWO_LEVEL_SUFFIXES = frozenset(
+    {
+        "com.tn",
+        "org.tn",
+        "net.tn",
+        "ind.tn",
+        "gov.tn",
+        "edu.tn",
+        "com.fr",
+        "co.uk",
+        "org.uk",
+        "ac.uk",
+        "co.jp",
+        "com.au",
+        "net.au",
+        "org.au",
+        "com.br",
+        "com.mx",
+        "co.in",
+        "com.tr",
+        "com.ma",
+        "com.dz",
+        "com.ly",
+        "com.eg",
+        "com.sa",
+        "co.za",
+    }
+)
+
+LEET_TO_LETTER = str.maketrans("01345@", "oleasa")
+LEET_TO_I = str.maketrans("01345@", "oieasa")
 
 LOGIN_PATH_WORDS = (
     "login",
@@ -145,8 +191,10 @@ LINK_SIGNAL_REASONS = {
         "punycode": "This link uses lookalike letters to fake a website name.",
         "url_shortener": "This is a short link that hides where it really goes.",
         "suspicious_tld": "This website ending is often used by scammers.",
+        "brand_typo": "This link swaps letters or numbers in a famous company name to fake it.",
         "brand_lookalike": "This link pretends to be a famous company, but it is not the real website.",
         "brand_in_subdomain": "This link puts a famous company name in the wrong place to trick you.",
+        "lure_in_subdomain": "This link hides security or login words under another website name to trick you.",
         "many_hyphens_or_numbers": "This website name has many hyphens or numbers. Scammers often do this.",
         "very_long_domain": "This website name is unusually long. That is a warning sign.",
         "many_subdomains": "This link has too many parts in its website name. That is a warning sign.",
@@ -161,8 +209,10 @@ LINK_SIGNAL_REASONS = {
         "punycode": "Ce lien utilise des lettres qui se ressemblent pour imiter un nom de site.",
         "url_shortener": "C'est un lien court qui cache où il va vraiment.",
         "suspicious_tld": "Cette fin de site est souvent utilisée par les arnaqueurs.",
+        "brand_typo": "Ce lien échange des lettres ou des chiffres dans un nom d'entreprise connu pour l'imiter.",
         "brand_lookalike": "Ce lien prétend être une grande entreprise, mais ce n'est pas le vrai site.",
         "brand_in_subdomain": "Ce lien met le nom d'une grande entreprise au mauvais endroit pour vous piéger.",
+        "lure_in_subdomain": "Ce lien cache des mots de sécurité ou de connexion sous un autre nom de site pour vous piéger.",
         "many_hyphens_or_numbers": "Ce nom de site a beaucoup de tirets ou de chiffres. Les arnaqueurs font souvent ça.",
         "very_long_domain": "Ce nom de site est anormalement long. C'est un signe d'alerte.",
         "many_subdomains": "Ce lien a trop de morceaux dans son nom de site. C'est un signe d'alerte.",
@@ -177,8 +227,10 @@ LINK_SIGNAL_REASONS = {
         "punycode": "El lien hadha yesta3mel 7rouf ychabbhou bech y9alled ism site.",
         "url_shortener": "Hedha lien 9sir ykhabbi lel yemchi 7a9 7a9i9i.",
         "suspicious_tld": "El nihaya mte3 el site hadha barcha marrat yesta3melha el scammers.",
+        "brand_typo": "El lien hadha ybeddel 7rouf wala ar9am fi ism societe ma3roufa bech y9alledha.",
         "brand_lookalike": "El lien hadha y3amel rou7ou societe kbira, ama mouch el site 7a9i9i.",
         "brand_in_subdomain": "El lien hadha 7at ism societe kbira fi blas ghalta bech y7ayrek.",
+        "lure_in_subdomain": "El lien hadha ykhabbi kelmet securite wala login ta7t ism site akher bech y7ayrek.",
         "many_hyphens_or_numbers": "Ism el site hadha fih barcha tirets wala ar9am. El scammers y3amlou haka.",
         "very_long_domain": "Ism el site hadha twil barcha. Hadha signe mte3 khatar.",
         "many_subdomains": "El lien hadha fih barcha 7keyet fi ism el site. Hadha signe mte3 khatar.",
@@ -383,28 +435,82 @@ def _is_ip_host(host: str) -> bool:
     return False
 
 
+def _leet_variants(token: str) -> set:
+    token = token.lower()
+    return {token, token.translate(LEET_TO_LETTER), token.translate(LEET_TO_I)}
+
+
+def _domain_info(host: str):
+    labels = host.lower().strip(".").split(".")
+    suffix_len = 1
+    if len(labels) >= 3 and ".".join(labels[-2:]) in TWO_LEVEL_SUFFIXES:
+        suffix_len = 2
+    reg_start = len(labels) - suffix_len - 1
+    if reg_start <= 0:
+        registered = host
+        sub_labels = []
+    else:
+        registered = ".".join(labels[reg_start:])
+        sub_labels = labels[:reg_start]
+    while sub_labels and sub_labels[0] == "www":
+        sub_labels = sub_labels[1:]
+    return registered, sub_labels, labels
+
+
 def _brand_signals(host: str) -> list:
     labels = host.split(".")
-    tokens = set()
+    tokens = []
     for label in labels:
         for token in label.split("-"):
             if token:
-                tokens.add(token)
+                tokens.append(token)
+    _, sub_labels, _ = _domain_info(host)
     found = []
+
+    def add(signal: str):
+        if signal not in found:
+            found.append(signal)
+
     for brand, real_domain in BRAND_DOMAINS.items():
-        if brand not in tokens:
+        matched_tokens = [token for token in tokens if brand in _leet_variants(token)]
+        if not matched_tokens:
             continue
         if real_domain and (host == real_domain or host.endswith("." + real_domain)):
             continue
-        if real_domain and (
-            host.startswith(real_domain + ".") or ("." + real_domain + ".") in host
-        ):
-            if "brand_in_subdomain" not in found:
-                found.append("brand_in_subdomain")
+        if any(token.lower() != brand for token in matched_tokens):
+            add("brand_typo")
+
+        brand_in_subdomain = bool(
+            real_domain
+            and (
+                host.startswith(real_domain + ".")
+                or ("." + real_domain + ".") in host
+            )
+        )
+        if not brand_in_subdomain:
+            for label in sub_labels:
+                if brand in _leet_variants(label):
+                    brand_in_subdomain = True
+                    break
+        if brand_in_subdomain:
+            add("brand_in_subdomain")
         else:
-            if "brand_lookalike" not in found:
-                found.append("brand_lookalike")
+            add("brand_lookalike")
     return found
+
+
+def _has_lure_in_subdomain(sub_labels: list) -> bool:
+    lure_tokens = []
+    for label in sub_labels:
+        for token in label.split("-"):
+            if token in LURE_SUBDOMAIN_WORDS:
+                lure_tokens.append(token)
+    if not lure_tokens:
+        return False
+    if len(sub_labels) >= 2 or len(lure_tokens) >= 2:
+        return True
+    embedded_tlds = {"com", "net", "org", "co", "tn", "fr", "info", "biz"}
+    return any(label in embedded_tlds for label in sub_labels)
 
 
 def _detect_signals(parsed: dict) -> list:
@@ -433,11 +539,15 @@ def _detect_signals(parsed: dict) -> list:
     for signal in _brand_signals(host):
         found.add(signal)
 
+    _, sub_labels, _ = _domain_info(host)
+    if _has_lure_in_subdomain(sub_labels):
+        found.add("lure_in_subdomain")
+
     if host.count("-") >= 3 or DIGIT_RUN_RE.search(host):
         found.add("many_hyphens_or_numbers")
     if len(host) >= 40:
         found.add("very_long_domain")
-    if len(labels) >= 4:
+    if len(sub_labels) >= 2:
         found.add("many_subdomains")
     if parsed["scheme"] != "https":
         found.add("http_not_https")
@@ -494,6 +604,9 @@ def analyze_link(url) -> dict:
     if "brand_lookalike" in signal_set and (
         signal_set & {"suspicious_tld", "login_words_in_path"}
     ):
+        score = max(score, SCAM_THRESHOLD)
+
+    if signal_set & {"brand_in_subdomain"}:
         score = max(score, SCAM_THRESHOLD)
 
     if signal_set & {"brand_lookalike", "brand_in_subdomain", "at_sign_trick"}:

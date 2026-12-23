@@ -4,6 +4,9 @@ from urllib.parse import urlparse
 
 SIGNAL_ORDER = (
     "code_request",
+    "qr_money_request",
+    "investment_scam",
+    "job_task_scam",
     "payment_request",
     "gift_card_crypto",
     "impersonation_bank",
@@ -21,9 +24,11 @@ SIGNAL_ORDER = (
 # urgency 35, prize 40, suspicious_link 40, impersonation_bank 40,
 # impersonation_delivery 40, impersonation_government 40,
 # family_emergency 45, secrecy 45, threat 50, payment_request 50,
-# gift_card_crypto 55, code_request 75.
+# gift_card_crypto 55, code_request 75, qr_money_request 75,
+# investment_scam 75, job_task_scam 75.
 # 70-100 = SCAM, 35-69 = SUSPICIOUS, 0-34 = LOOKS_SAFE.
-# Any single signal stays below 70 (SUSPICIOUS at most).
+# Simple single signals stay below 70; code requests and the composite
+# QR-money, investment-profit, and job-task patterns are strong scam signals.
 SIGNAL_WEIGHTS = {
     "urgency": 35,
     "prize": 40,
@@ -37,6 +42,9 @@ SIGNAL_WEIGHTS = {
     "payment_request": 50,
     "gift_card_crypto": 55,
     "code_request": 75,
+    "qr_money_request": 75,
+    "investment_scam": 75,
+    "job_task_scam": 75,
 }
 
 SCAM_THRESHOLD = 70
@@ -52,6 +60,10 @@ IMPERSONATION_SIGNALS = frozenset(
 )
 
 PAYMENT_SIGNALS = frozenset({"payment_request", "gift_card_crypto"})
+
+STRONG_SCAM_SIGNALS = frozenset(
+    {"qr_money_request", "investment_scam", "job_task_scam"}
+)
 
 PRESSURE_SIGNALS = frozenset(
     {"urgency", "threat", "secrecy", "prize"} | set(PAYMENT_SIGNALS) | set(IMPERSONATION_SIGNALS)
@@ -429,6 +441,90 @@ SIGNAL_PATTERNS = {
     ],
 }
 
+QR_CONTEXT_PATTERNS = [
+    r"\bqr\b",
+    r"\bqr\s*code\b",
+    r"\bscan\w*\b",
+    r"\bscanne[rz]?\b",
+    r"(?:كود|رمز)\s*(?:qr|كيوار)",
+    r"(?:امسح|مسح|سكان)",
+]
+
+QR_MONEY_PATTERNS = [
+    r"\b(refund\w*|rembours\w*|reimburs\w*)\b",
+    r"\b(payment|paiement|pay|payez|payer|transfer\w*|virement|versement|send|envoy\w*|wire|deposit\w*)\b",
+    r"\b(money|cash|funds|argent|flous|felous|floos|dinar\w*|tnd|dt|usdt|dollar\w*|euros?|crypto\w*)\b",
+    r"\b\d[\d\s,.]*\s*(?:tnd|dt|dinar\w*|dollars?|usd|eur|euros?)\b",
+    r"(?:فلوس|دينار|مبلغ|اموال|تحويل|دفع|ادفع|ابعث|ارسل|استرجاع|استرداد)",
+]
+
+QR_RECEIVE_PATTERNS = [
+    r"\b(receive|recevoir|recevez|recu|recue|este9bel|est9bel|este9bl|teste9bel)\b",
+    r"(?:استقبل|استلم|تحصل|قبض)",
+]
+
+INVEST_PROFIT_PATTERNS = [
+    r"\b(guaranteed|assured|risk[- ]free)\s+(profit|return|returns|income|gain|gains|earning)\b",
+    r"\b(profit|rendement|benefice|gain|gains)\s+(garanti|garantie|garantis|garanties|assure|assuree|fixe)\b",
+    r"\b(earn|earning|gain|make|gagner|gagnez|empocher|arbah|erbah|irbah|rbeh|rba7)\b[^.!?\n]{0,35}\b\d[\d\s,.]*\s*(?:tnd|dt|dinar\w*|dollars?|usd|eur|euros?|€|\$|£|%)?[^.!?\n]{0,30}\b(in|within|per|a|par|dans|en|fi|chaque|every)\b[^.!?\n]{0,15}\b\d+\s*(day|days|jour|jours|week|weeks|semaine|semaines|month|months|mois|nhar|ayam|yom)\b",
+    r"\b(gagner|gagnez|empocher|gagne)\b[^.!?\n]{0,30}\b\d[\d\s,.]*\s*(?:tnd|dt|dinar\w*|dollars?|usd|eur|euros?|€|\$|£)?[^.!?\n]{0,25}\b(en|dans)\s*\d+\s*(jour|jours|semaine|semaines|mois)\b",
+    r"\b(double|doubling|doubler|doublez|tdouble|ytdouble|ndouble)\b[^.!?\n]{0,25}\b(money|argent|flous|felous|floos|invest\w*|capital|dinar\w*|tnd|dt)\b",
+    r"\b(money|argent|flous|felous|floos|invest\w*|capital)\b[^.!?\n]{0,20}\b(double|doubling|doubler|tdouble|ytdouble)\b",
+    r"\b(arbah|erbah|irbah|rbeh|rba7)\b[^.!?\n]{0,20}\b(flous|felous|floos|argent|money|dinar\w*|dt|tnd|usd|euros?)\b",
+]
+
+INVEST_ACTION_PATTERNS = [
+    r"\b(invest\w*|investi\w*|investir|investissez|investissement)\b",
+    r"\b(send|sending|envoy\w*|transfer\w*|wire|deposit\w*|deposer|deposez|verser|payer|payez)\b[^.!?\n]{0,30}\b(money|cash|funds|argent|flous|felous|floos|usdt|btc|bitcoin|crypto\w*|dinar\w*|tnd|dt|dollars?|usd|euros?|€|\$)\b",
+    r"\b(ab3ath|b3ath|sifet|sift|ابعث|ارسل|حول)\b[^.!?\n]{0,25}\b(flous|felous|floos|dinar\w*|dt|tnd|usdt|argent|money|فلوس|دينار|مبلغ|اموال)\b",
+]
+
+EARNINGS_WORD_PATTERNS = [
+    r"\b(earn\w*|gagn\w*|arbah\w*|erbah\w*|rbeh\w*|rba7\w*|profit\w*|revenu\w*|income\w*|salaire\w*)\b",
+    r"(?:ربح|اكسب|كسب|دخل|مدخول)",
+]
+
+MEL_TELEPHONE_PATTERNS = [
+    r"\b(mel|men|min|3la|ala|par|via)\s+(el\s+|le\s+)?(telephone|tel|portable|phone|whatsapp|internet|online)\b",
+]
+
+JOB_CONTEXT_PATTERNS = [
+    r"\b(part[- ]?time|full[- ]?time)\b",
+    r"\b(job|work|working|task|tasks|gig|emploi|travail|tache|taches|mission|missions)\b",
+    r"\b(from home|work from home|a domicile|travailler de chez soi|men dar|mel dar|fi dar|en ligne|online)\b",
+    r"\b(video|videos|posts?)\b[^.!?\n]{0,20}\b(tasks?|taches?|missions?)\b",
+    r"(العمل من المنزل|عمل من المنزل|خدمة من المنزل|وظيفة|مهمة|مهام|اعجاب|فيديوهات)",
+]
+
+JOB_INCOME_PATTERNS = [
+    r"\b(earn|earning|earnings|gain|gagner|gagnez|empocher|recevoir|arbah|erbah|irbah|rba7)\b[^.!?\n]{0,30}\b\d[\d\s,.]*\s*(?:tnd|dt|dinar\w*|dollars?|usd|eur|euros?|€|\$|£)\b",
+    r"\b\d[\d\s,.]*\s*(?:tnd|dt|dinar\w*|dollars?|usd|eur|euros?|€|\$|£)\b[^.!?\n]{0,20}\b(per|a|par|chaque|every|fi)\s*(day|jour|nhar|week|semaine|hour|heure)\b",
+    r"\b(earn|earning|gain|gagner|gagnez)\b[^.!?\n]{0,25}\b(per day|a day|daily|par jour|chaque jour|fi nhar)\b",
+    r"(ربح|اكسب|كسب)[^.!?\n]{0,20}(يوم|اليوم|دينار|درهم)",
+]
+
+JOB_FEE_PATTERNS = [
+    r"\b(registration|signup|sign-up|joining|enrollment|inscription|activation|formation|training)\s+(fee|fees|cost|payment)\b",
+    r"\b(frais|cout|paiement)\s+(?:d'?inscription|de\s+dossier|de\s+formation|d'?activation|de\s+demarrage)\b",
+    r"\b(pay|paying|payez|payer|verser|envoyer|send)\b[^.!?\n]{0,25}\b(fee|frais|deposit|depot|registration|inscription)\b",
+    r"\b(pay|payez|payer|verser|send|envoyez)\b[^.!?\n]{0,30}\b(to start|pour commencer|bech tabda|bech tebda|to begin|avant de commencer|registration|inscription)\b",
+    r"(رسوم|مصاريف|دفع|ادفع|خلاص)[^.!?\n]{0,20}(تسجيل|بداية|للبدء|التسجيل)",
+    r"\b(khalles|khales|khelles|edfa3|sifet)\b[^.!?\n]{0,20}\b(flous|felous|floos|dinar\w*|dt|tnd|inscription|bech tabda)\b",
+]
+
+JOB_LIKE_VIDEO_PATTERNS = [
+    r"\b(liking|like|likes|aimer|regarder)\b[^.!?\n]{0,20}\b(videos?|posts?|publications?|reels?)\b",
+    r"\b(videos?)\b[^.!?\n]{0,15}\b(liking|likes?|tasks?|taches?)\b",
+    r"(?:اعجاب|لايك)[^.!?\n]{0,15}(?:فيديو|فيديوهات|منشور)",
+]
+
+MONEY_MULTIPLICATION_RE = re.compile(
+    r"(\d[\d\s,.]{0,12}?)\s*(?:dinar\w*|dt|tnd|dollars?|usd|eur|euros?|€|\$|£)?"
+    r"\s*(?:twalli|twalla|tewali|tewalla|ywelli|ywalli|twelli)\s*"
+    r"(\d[\d\s,.]{0,12}?)(?=\s|$|[^\d])",
+    re.IGNORECASE,
+)
+
 CODE_ENTER_PATTERNS = [
     r"\b(enter|type|saisissez|entrez|saisir|ادخل|دخل)\b[^.!?\n]{0,25}\b(code|otp|pin|password|mot de passe)\b[^.!?\n]{0,25}\b(here|below|link|page|site|website|form|ici|ci-dessous|lien|formulaire|هنا|رابط)\b",
 ]
@@ -503,6 +599,17 @@ COMPILED_SIGNAL_PATTERNS = {
     name: [re.compile(pattern) for pattern in patterns]
     for name, patterns in SIGNAL_PATTERNS.items()
 }
+COMPILED_QR_CONTEXT = [re.compile(p) for p in QR_CONTEXT_PATTERNS]
+COMPILED_QR_MONEY = [re.compile(p) for p in QR_MONEY_PATTERNS]
+COMPILED_QR_RECEIVE = [re.compile(p) for p in QR_RECEIVE_PATTERNS]
+COMPILED_INVEST_PROFIT = [re.compile(p) for p in INVEST_PROFIT_PATTERNS]
+COMPILED_INVEST_ACTION = [re.compile(p) for p in INVEST_ACTION_PATTERNS]
+COMPILED_EARNINGS_WORD = [re.compile(p) for p in EARNINGS_WORD_PATTERNS]
+COMPILED_MEL_TELEPHONE = [re.compile(p) for p in MEL_TELEPHONE_PATTERNS]
+COMPILED_JOB_CONTEXT = [re.compile(p) for p in JOB_CONTEXT_PATTERNS]
+COMPILED_JOB_INCOME = [re.compile(p) for p in JOB_INCOME_PATTERNS]
+COMPILED_JOB_FEE = [re.compile(p) for p in JOB_FEE_PATTERNS]
+COMPILED_JOB_LIKE_VIDEO = [re.compile(p) for p in JOB_LIKE_VIDEO_PATTERNS]
 COMPILED_CODE_ENTER = [re.compile(p) for p in CODE_ENTER_PATTERNS]
 COMPILED_CODE_ENTER_SIMPLE = [re.compile(p) for p in CODE_ENTER_SIMPLE_PATTERNS]
 COMPILED_CODE_FOLLOWUP = [re.compile(p) for p in CODE_FOLLOWUP_PATTERNS]
@@ -546,6 +653,69 @@ def _is_negated(text: str, start: int) -> bool:
     cut = max(segment.rfind("."), segment.rfind("!"), segment.rfind("?"), segment.rfind("\n"))
     segment = segment[cut + 1 :]
     return bool(NEGATION_RE.search(segment))
+
+
+def _matches_any_unnegated(compiled_patterns, text: str) -> bool:
+    for pattern in compiled_patterns:
+        for match in pattern.finditer(text):
+            if _is_negated(text, match.start()):
+                continue
+            prefix = text[max(0, match.start() - 20) : match.start()]
+            if re.search(r"\b(without|sans)\b", prefix):
+                continue
+            return True
+    return False
+
+
+def _has_qr_money_request(text: str) -> bool:
+    if not _matches_any(COMPILED_QR_CONTEXT, text):
+        return False
+    if _matches_any(COMPILED_QR_MONEY, text):
+        return True
+    return _matches_any(COMPILED_QR_RECEIVE, text) and bool(
+        re.search(r"\b\d[\d\s,.]*\s*(?:tnd|dt|dinar\w*|dollars?|usd|eur|euros?)\b", text)
+    )
+
+
+def _has_money_multiplication(text: str) -> bool:
+    for small_raw, large_raw in MONEY_MULTIPLICATION_RE.findall(text):
+        try:
+            small = int(re.sub(r"[\s,.]", "", small_raw))
+            large = int(re.sub(r"[\s,.]", "", large_raw))
+        except ValueError:
+            continue
+        if large > small:
+            return True
+    return False
+
+
+def _has_investment_scam(text: str) -> bool:
+    if _has_money_multiplication(text):
+        return True
+    if re.search(
+        r"\b(arbah|erbah|irbah|rbeh|rba7)\b[^.!?\n]{0,20}\b(flous|felous|floos)\b",
+        text,
+    ):
+        return True
+    if _matches_any(COMPILED_MEL_TELEPHONE, text) and _matches_any(
+        COMPILED_EARNINGS_WORD, text
+    ):
+        return True
+    return _matches_any(COMPILED_INVEST_PROFIT, text) and _matches_any(
+        COMPILED_INVEST_ACTION, text
+    )
+
+
+def _has_job_task_scam(text: str) -> bool:
+    has_income = _matches_any(COMPILED_JOB_INCOME, text)
+    has_fee = _matches_any_unnegated(COMPILED_JOB_FEE, text)
+    has_like = _matches_any(COMPILED_JOB_LIKE_VIDEO, text)
+    has_context = _matches_any(COMPILED_JOB_CONTEXT, text)
+    if has_income and has_fee:
+        return True
+    if has_like and (has_income or has_fee or has_context):
+        return True
+    return False
 
 
 def _is_suspicious_link(url: str) -> bool:
@@ -609,6 +779,12 @@ def _detect_signals(text: str, suspicious_link_present: bool) -> list:
     for signal in SIGNAL_ORDER:
         if signal == "code_request":
             matched = _has_code_request(text, suspicious_link_present)
+        elif signal == "qr_money_request":
+            matched = _has_qr_money_request(text)
+        elif signal == "investment_scam":
+            matched = _has_investment_scam(text)
+        elif signal == "job_task_scam":
+            matched = _has_job_task_scam(text)
         elif signal == "suspicious_link":
             matched = suspicious_link_present
         elif signal == "family_emergency":
@@ -623,6 +799,12 @@ def _detect_signals(text: str, suspicious_link_present: bool) -> list:
 def _pick_scam_type(signal_set: set, verdict: str) -> str:
     if "code_request" in signal_set:
         return "code_request_scam"
+    if "qr_money_request" in signal_set:
+        return "qr_payment_scam"
+    if "investment_scam" in signal_set:
+        return "investment_scam"
+    if "job_task_scam" in signal_set:
+        return "job_task_scam"
     payment_like = bool(signal_set & PAYMENT_SIGNALS)
     if payment_like and "family_emergency" in signal_set:
         return "family_emergency_scam"
@@ -673,6 +855,9 @@ def _reasons_for(signals: list, verdict: str) -> list:
         ]
     signal_reasons = {
         "code_request": "Someone is asking for a code or password. Real banks never ask for this.",
+        "qr_money_request": "Someone wants you to scan a QR code to get or send money. This is a common scam.",
+        "investment_scam": "Someone promises fast or guaranteed profit. Scammers use fake investments to take your money.",
+        "job_task_scam": "Someone offers easy money from home but asks for a fee or tasks first. This is a common job scam.",
         "payment_request": "Someone is asking you to pay or send money.",
         "gift_card_crypto": "Someone wants payment by gift card or crypto. Scammers love this.",
         "impersonation_bank": "Someone pretends to be your bank or a security team.",
@@ -718,6 +903,7 @@ def analyze_text(text: str, sender=None) -> dict:
 
     forced_scam = (
         "code_request" in signal_set
+        or bool(signal_set & STRONG_SCAM_SIGNALS)
         or (
             bool(signal_set & PAYMENT_SIGNALS)
             and (
@@ -740,6 +926,7 @@ def analyze_text(text: str, sender=None) -> dict:
             & (
                 set(PAYMENT_SIGNALS)
                 | set(IMPERSONATION_SIGNALS)
+                | set(STRONG_SCAM_SIGNALS)
                 | {"threat", "prize", "suspicious_link"}
             )
         )
