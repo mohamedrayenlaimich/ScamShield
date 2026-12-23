@@ -34,7 +34,7 @@ def test_render_yaml_contains_no_connection_strings_or_keys():
 
 def test_requirements_pins_postgres_driver():
     text = read_file("requirements.txt")
-    assert re.search(r"^psycopg\[binary\]==", text, re.MULTILINE)
+    assert re.search(r"^psycopg\[binary\]>=3\.2\.10$", text, re.MULTILINE)
 
 
 def test_env_example_has_empty_database_url_placeholder():
