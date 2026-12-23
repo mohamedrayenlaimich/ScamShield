@@ -22,7 +22,7 @@ def test_health_returns_ok(client):
     body = response.json()
     assert body["status"] == "ok"
     assert body["app"] == "scamshield-family"
-    assert body["phase"] == 0
+    assert body["phase"] == 6
 
 
 def test_init_db_creates_all_tables(tmp_path):

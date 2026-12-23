@@ -31,14 +31,14 @@ and voice (Derja / French / English first, more languages later):
 
 | Phase | Scope | Status |
 |-------|-------|--------|
-| 0 | Foundations: skeleton, env config, SQLite schema, health check | Current |
-| 1 | Extractor: screenshot (OCR) / text / link / phone intake | Planned |
-| 2 | AI provider layer (free tiers only) + Link Guard | Planned |
-| 3 | Pattern Engine: deterministic scam rules and signals | Planned |
-| 4 | AI Judge: language-aware, structured risk analysis | Planned |
-| 5 | Verdict Composer: SCAM / SUSPICIOUS / LOOKS SAFE + reasons + next steps + voice | Planned |
-| 6 | Family Guardian: trusted contacts, code word, one-tap alerts | Planned |
-| 7 | Trainer: spot-the-scam game and streaks | Planned |
+| 0 | Foundations: skeleton, env config, SQLite schema, health check | Done |
+| 1 | Extractor: screenshot (OCR) / text / link / phone intake | Done |
+| 2 | AI provider layer (free tiers only) + Link Guard | Done |
+| 3 | Pattern Engine: deterministic scam rules and signals | Done |
+| 4 | AI Judge: language-aware, structured risk analysis | Done |
+| 5 | Verdict Composer: SCAM / SUSPICIOUS / LOOKS SAFE + reasons + next steps + voice | Done |
+| 6 | Family Guardian: trusted contacts, code word, one-tap alerts | Done |
+| 7 | Trainer: spot-the-scam game and streaks | Next |
 
 ## Layout
 

@@ -170,7 +170,7 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "app": "scamshield-family", "phase": 0}
+    return {"status": "ok", "app": "scamshield-family", "phase": 6}
 
 
 @app.post("/check/text")

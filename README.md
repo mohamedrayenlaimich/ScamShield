@@ -1,33 +1,28 @@
 # ScamShield Family
 
 ScamShield Family protects parents and grandparents everywhere from scam
-messages. A user shares a screenshot, pastes text, a link, or a phone number
-from WhatsApp, SMS, Facebook, or email — and gets a verdict in big, simple
-words plus voice (Derja / French / English first, more languages later):
+messages. Paste or screenshot a suspicious WhatsApp message, SMS, link, or
+number and get a verdict — **SCAM / SUSPICIOUS / LOOKS SAFE** — with 3 simple
+reasons in Derja, French, or English, clear next steps, a one-tap family alert
+with a secret code word, and an emergency checklist for when something was
+already clicked or paid. Built elderly-first: big buttons, plain words, and
+voice. It never guarantees a message is safe: uncertainty means
+**SUSPICIOUS**.
 
-- **SCAM / SUSPICIOUS / LOOKS SAFE**
-- Three simple reasons
-- Exactly what to do next
-- One-tap alert to a trusted family member
+## Status
 
-The project is **$0 forever**: free and open-source tools only, no paid
-services, no credit card. It never guarantees a message is safe:
-uncertainty means **SUSPICIOUS**, deterministic rules can veto AI, suspicious
-links are never opened automatically, screenshots are deleted after analysis,
-and codes and card numbers are redacted before storage.
+Phases 0-6 are done:
 
-## Current status: Phase 0 — Foundations
+- Phase 0 — Foundations: FastAPI app, environment config, SQLite schema, health check
+- Phase 1 — Pattern Engine: deterministic scam rules and signals
+- Phase 2 — AI Judge: free-tier providers with rules-only fallback
+- Phase 3 — Screenshot Extractor: reads message text from screenshots
+- Phase 4 — Link Guard: static link inspection, links are never opened
+- Phase 5 — Elderly-first PWA frontend: text, photo, and link checking, voice, emergency checklist
+- Phase 6 — Family Circle: trusted contact, hashed code word, one-tap alert
 
-What exists right now:
-
-- FastAPI app with `GET /` and `GET /health`
-- Environment-only settings in `backend/config.py`
-- SQLite schema initialization in `backend/db.py` (8 tables)
-- Empty `backend/agents/` and `backend/ai/` packages for later phases
-- Tests, requirements, `.env.example`, `.gitignore`, architecture notes
-
-Nothing else is implemented yet: no message checking, OCR, AI calls, link
-analysis, family alerts, trainer, or frontend UI.
+Phase 7 — Training and community — is next, with deployment after that.
+152 tests are passing.
 
 ## Run locally
 
@@ -40,15 +35,14 @@ cp .env.example .env   # optional in dev; defaults work without .env
 uvicorn backend.main:app --reload
 ```
 
-Open http://127.0.0.1:8000/health — it should return:
+Open the app at http://127.0.0.1:8000/app/ and check health at
+http://127.0.0.1:8000/health — it should return:
 
 ```json
-{"status": "ok", "app": "scamshield-family", "phase": 0}
+{"status": "ok", "app": "scamshield-family", "phase": 6}
 ```
 
 The SQLite database (`scamshield.db` by default) is created on startup.
-Copy `.env.example` to `.env` to override settings; never commit `.env` or any
-real API keys.
 
 ## Tests
 
@@ -56,31 +50,30 @@ real API keys.
 python -m pytest
 ```
 
-## Configuration
+## Environment
 
-All settings come from environment variables (see `.env.example`):
+All settings come from environment variables (see `.env.example`). Keys go in
+`.env` only: copy `.env.example` to `.env` and fill in what you need. Never
+commit `.env` or any real API keys. The app works rules-only with no keys; AI
+providers are optional free tiers.
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `APP_ENV` | `dev` | Environment name |
 | `DATABASE_PATH` | `scamshield.db` | SQLite file path |
 | `DEFAULT_LANGUAGE` | `fr` | Default language |
-| `GEMINI_API_KEY` | empty | Phase 2 placeholder |
-| `GROQ_API_KEY` | empty | Phase 2 placeholder |
-| `OPENROUTER_API_KEY` | empty | Phase 2 placeholder |
+| `GEMINI_API_KEY` | empty | Optional free-tier AI provider |
+| `GROQ_API_KEY` | empty | Optional free-tier AI provider |
+| `OPENROUTER_API_KEY` | empty | Optional free-tier AI provider |
 
-## Phase list
+## Safety rules
 
-- **Phase 0 — Foundations** (done): runnable skeleton, config, database schema,
-  health check
-- **Phase 1 — Extractor**: screenshot (OCR) / text / link / phone intake
-- **Phase 2 — AI provider layer + Link Guard**: free-tier providers, safe link
-  inspection (links never auto-opened)
-- **Phase 3 — Pattern Engine**: deterministic scam rules and signals
-- **Phase 4 — AI Judge**: language-aware structured risk analysis
-- **Phase 5 — Verdict Composer**: verdict, reasons, next steps, voice, frontend UI
-- **Phase 6 — Family Guardian**: trusted contacts, code word, one-tap alerts
-- **Phase 7 — Trainer**: spot-the-scam game and streaks
+- Never guarantee a message is safe; uncertainty means SUSPICIOUS.
+- Rules can veto the AI.
+- Never visit suspicious links; links are inspected statically and never opened automatically.
+- Screenshots are never stored; raw images are deleted after analysis.
+- Codes and card numbers are redacted before anything is stored.
 
-See `docs/ARCHITECTURE.md` for details.
-"# ScamShield" 
+## License
+
+MIT — see `LICENSE`.
