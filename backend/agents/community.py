@@ -124,7 +124,7 @@ def list_alerts(limit: int = 50, db_path=None) -> dict:
             """
             SELECT id, type, first_seen, is_example
             FROM scam_patterns
-            ORDER BY datetime(first_seen) DESC, id DESC
+            ORDER BY first_seen DESC, id DESC
             LIMIT ?
             """,
             (safe_limit,),

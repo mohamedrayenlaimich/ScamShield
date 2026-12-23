@@ -49,6 +49,10 @@
           I already clicked or paid
         </button>
 
+        <button id="btn-privacy" class="privacy-link" type="button" data-i18n="btnPrivacy">
+          Privacy
+        </button>
+
         <p class="home-note" data-i18n="homeNote">
           Free and private. No account needed.
         </p>
@@ -110,6 +114,9 @@
 
       <section id="screen-loading" class="screen loading-screen" hidden aria-live="polite">
         <p id="loading-text" class="loading-text" data-i18n="checking">Checking... wait</p>
+        <p id="wakeup-note" class="loading-note" data-i18n="wakeupNote">
+          One moment... if the app is waking up, this can take up to a minute. Please wait.
+        </p>
       </section>
 
       <section id="screen-error" class="screen error-screen" hidden aria-labelledby="error-title">
@@ -341,6 +348,25 @@
             Report scam type
           </button>
         </form>
+      </section>
+      <section id="screen-privacy" class="screen privacy-screen" hidden aria-labelledby="privacy-title">
+        <button type="button" class="back-btn js-back" data-i18n="btnBack">Back</button>
+        <h2 id="privacy-title" data-i18n="privacyTitle">Privacy</h2>
+        <p class="privacy-intro" data-i18n="privacyScreenshots">
+          Screenshots are processed to read the message and are never stored.
+        </p>
+        <p class="privacy-intro" data-i18n="privacyKept">
+          We keep only minimal data: your family circle, the verdict and scam type for alerts, training progress, and the scam type you report in the community.
+        </p>
+        <p class="privacy-intro" data-i18n="privacyNoSell">
+          We never sell your data. Community reports store only the scam type, date, and language, never message text, phone numbers, links, names, or codes.
+        </p>
+        <p class="privacy-intro" data-i18n="privacyCodes">
+          Code words are stored only as salted hashes. Codes and card numbers are redacted before storage.
+        </p>
+        <p class="privacy-intro" data-i18n="privacyHelp">
+          The verdict is help to protect you. It is not a guarantee that a message or link is safe; if we are not sure, we say SUSPICIOUS.
+        </p>
       </section>
     </main>
   </div>

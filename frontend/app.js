@@ -161,7 +161,16 @@
       typeJobScam: "Job scam",
       typeTechSupportScam: "Tech support scam",
       typeMarketplaceScam: "Marketplace scam",
-      typeOther: "Other scam"
+      typeOther: "Other scam",
+      btnPrivacy: "Privacy",
+      wakeupNote: "One moment... if the app is waking up, this can take up to a minute. Please wait and do not close the app.",
+      privacyTitle: "Privacy",
+      privacyScreenshots: "Screenshots are processed to read the message and are never stored.",
+      privacyKept: "We keep only minimal data: your family circle (trusted contact and hashed code word), the verdict and scam type for alerts, training progress, and the scam type you report in the community.",
+      privacyNoSell: "We never sell your data. Community reports store only the scam type, date, and language, never message text, phone numbers, links, names, or codes.",
+      privacyCodes: "Code words are stored only as salted hashes. Codes and card numbers are redacted before storage.",
+      privacyHelp: "The verdict is help to protect you. It is not a guarantee that a message or link is safe; if we are not sure, we say SUSPICIOUS.",
+      rateLimitMessage: "Too many checks in a short time. Please wait one minute and try again."
     },
     fr: {
       tagline: "Avant de cliquer, demandez au Bouclier.",
@@ -292,7 +301,16 @@
       typeJobScam: "Arnaque emploi",
       typeTechSupportScam: "Faux support informatique",
       typeMarketplaceScam: "Arnaque entre particuliers",
-      typeOther: "Autre arnaque"
+      typeOther: "Autre arnaque",
+      btnPrivacy: "Confidentialité",
+      wakeupNote: "Un instant... l'application est peut-être en train de démarrer. Cela peut prendre jusqu'à une minute. Patientez et ne fermez pas l'application.",
+      privacyTitle: "Confidentialité",
+      privacyScreenshots: "Les captures d'écran sont traitées pour lire le message et ne sont jamais enregistrées.",
+      privacyKept: "Nous gardons seulement des données minimales : votre cercle familial (proche de confiance et code secret brouillé), le verdict et le type d'arnaque pour les alertes, votre progression d'entraînement et le type d'arnaque signalé dans la communauté.",
+      privacyNoSell: "Nous ne vendons jamais vos données. Les signalements communautaires gardent seulement le type d'arnaque, la date et la langue, jamais le texte, les numéros, les liens, les noms ou les codes.",
+      privacyCodes: "Les codes secrets sont enregistrés seulement sous forme de hachage salé. Les codes et numéros de carte sont effacés avant l'enregistrement.",
+      privacyHelp: "Le verdict est une aide pour vous protéger. Ce n'est pas une garantie qu'un message ou un lien est sûr ; en cas de doute, nous disons SUSPECT.",
+      rateLimitMessage: "Trop de vérifications en peu de temps. Attendez une minute puis réessayez."
     },
     derja: {
       tagline: "9bal ma tnzel, se2el el Shield.",
@@ -423,7 +441,16 @@
       typeJobScam: "Scam khedma",
       typeTechSupportScam: "Fake support informatique",
       typeMarketplaceScam: "Scam entre particuliers",
-      typeOther: "Scam akher"
+      typeOther: "Scam akher",
+      btnPrivacy: "Khouṣoṣiya",
+      wakeupNote: "Chwaya sbr... el application tnejem tkoun base tefye9. Haja tnejem tekhdem 7atta minute. Stanna w ma tsekkarch el application.",
+      privacyTitle: "Khouṣoṣiya",
+      privacyScreenshots: "Les captures d'écran yetraitiw bech n9raw el message w 3omrhom ma yetsajlou.",
+      privacyKept: "Ma n7afdou ken donnees 9lila: dayra 3ayltik (chakhs thi9a w code word mkhammed), el verdict w type mte3 scam lel alertes, progression mte3 t3allom, w type mte3 scam elli treportih fi el 7oma.",
+      privacyNoSell: "3omrek ma nbi3ou donnees mte3ek. Les signalements fi el 7oma y7afdou ken type mte3 scam, el date, w el langue, mouch texte, numero, lien, ism, wala code.",
+      privacyCodes: "El codes secrets yetsajlou ken sous forme de hash m3a sel. Les codes w numeros mte3 carte yemchiw avant el stockage.",
+      privacyHelp: "El verdict hadha 3awn bech y7mik. Mouch garantie elli el message wala lien safe; ken mouch sure, n9oulou SUSPICIOUS (RAD BALAK).",
+      rateLimitMessage: "Barcha vérifications fi wa9t 9sir. Stanna minute w 3aoued jarreb."
     }
   };
 
@@ -1083,8 +1110,13 @@
       .then(function (data) {
         showVerdict(data);
       })
-      .catch(function () {
-        showError();
+      .catch(function (error) {
+        if (error && error.status === 429) {
+          setWarning(byId("message-warning"), "rateLimitMessage");
+          showScreen("screen-message");
+        } else {
+          showError();
+        }
       })
       .then(function () {
         setBusy(false);
@@ -1109,8 +1141,13 @@
       .then(function (data) {
         showVerdict(data);
       })
-      .catch(function () {
-        showError();
+      .catch(function (error) {
+        if (error && error.status === 429) {
+          setWarning(byId("link-warning"), "rateLimitMessage");
+          showScreen("screen-link");
+        } else {
+          showError();
+        }
       })
       .then(function () {
         setBusy(false);
@@ -1202,15 +1239,22 @@
       .fetch("/check/image", { method: "POST", body: formData })
       .then(function (response) {
         if (!response.ok) {
-          throw new Error("Request failed");
+          var error = new Error("Request failed");
+          error.status = response.status;
+          throw error;
         }
         return response.json();
       })
       .then(function (data) {
         showVerdict(data);
       })
-      .catch(function () {
-        showError();
+      .catch(function (error) {
+        if (error && error.status === 429) {
+          setWarning(byId("photo-warning"), "rateLimitMessage");
+          showScreen("screen-photo");
+        } else {
+          showError();
+        }
       })
       .then(function () {
         setBusy(false);
@@ -1570,6 +1614,11 @@
     byId("nav-learn").addEventListener("click", openLearn);
     byId("nav-community").addEventListener("click", openCommunity);
     byId("nav-family").addEventListener("click", openFamilyHub);
+    byId("btn-privacy").addEventListener("click", function () {
+      stopSpeaking();
+      clearWarnings();
+      showScreen("screen-privacy");
+    });
     byId("btn-train-scam").addEventListener("click", function () {
       answerTraining("SCAM");
     });

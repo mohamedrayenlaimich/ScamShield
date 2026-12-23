@@ -296,6 +296,43 @@ select {
   font-weight: 800;
 }
 
+.loading-note {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.privacy-link {
+  align-self: center;
+  min-height: 56px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  background: transparent;
+  border: 3px solid var(--green);
+  border-radius: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.privacy-screen {
+  background: var(--card);
+  border: 3px solid var(--green);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.privacy-intro {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .error-screen {
   min-height: 60vh;
   justify-content: center;

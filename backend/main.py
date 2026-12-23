@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -27,6 +27,11 @@ from .agents.trainer import answer_question, get_next_example, get_progress
 from .agents.verdict import compose_verdict, resolve_language
 from .config import settings
 from .db import init_db, save_ai_usage, save_check
+from .rate_limit import (
+    allow_check_request,
+    allow_verify_request,
+    rate_limit_message,
+)
 
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_LINKS = 5
@@ -184,11 +189,17 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "app": "scamshield-family", "phase": 7}
+    return {"status": "ok", "app": "scamshield-family", "phase": 8}
 
 
 @app.post("/check/text")
-def check_text(payload: TextCheckRequest):
+def check_text(payload: TextCheckRequest, request: Request):
+    if not allow_check_request(request):
+        raise HTTPException(
+            status_code=429,
+            detail=rate_limit_message(payload.language or settings.default_language),
+            headers={"Retry-After": "60"},
+        )
     raw_text = payload.text
     if not raw_text or not raw_text.strip() or len(raw_text) > 5000:
         raise HTTPException(status_code=422, detail="text must be between 1 and 5000 characters")
@@ -243,7 +254,13 @@ def check_text(payload: TextCheckRequest):
 
 
 @app.post("/check/link")
-def check_link(payload: LinkCheckRequest):
+def check_link(payload: LinkCheckRequest, request: Request):
+    if not allow_check_request(request):
+        raise HTTPException(
+            status_code=429,
+            detail=rate_limit_message(payload.language or settings.default_language),
+            headers={"Retry-After": "60"},
+        )
     if not payload.url or not payload.url.strip() or len(payload.url) > MAX_URL_LENGTH:
         raise HTTPException(
             status_code=422,
@@ -268,9 +285,16 @@ def check_link(payload: LinkCheckRequest):
 
 @app.post("/check/image")
 async def check_image(
+    request: Request,
     file: UploadFile = File(...),
     language: Optional[str] = Form(None),
 ):
+    if not allow_check_request(request):
+        raise HTTPException(
+            status_code=429,
+            detail=rate_limit_message(language or settings.default_language),
+            headers={"Retry-After": "60"},
+        )
     filename = file.filename or ""
     try:
         if mime_type_for_filename(filename) is None:
@@ -395,7 +419,13 @@ def family_status(device_id: str = ""):
 
 
 @app.post("/family/verify-code")
-def family_verify_code(payload: FamilyVerifyRequest):
+def family_verify_code(payload: FamilyVerifyRequest, request: Request):
+    if not allow_verify_request(request, payload.device_id):
+        raise HTTPException(
+            status_code=429,
+            detail=rate_limit_message(payload.language or "en"),
+            headers={"Retry-After": "60"},
+        )
     try:
         return check_family_code(
             device_id=payload.device_id,

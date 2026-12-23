@@ -103,7 +103,117 @@ CREATE TABLE IF NOT EXISTS ai_usage (
 """
 
 
-def get_connection(db_path: DBPath = None) -> sqlite3.Connection:
+def _insert_target(sql: str) -> str:
+    parts = sql.strip().split()
+    if len(parts) >= 3 and parts[0].upper() == "INSERT" and parts[1].upper() == "INTO":
+        return parts[2].strip('"').split("(")[0].lower()
+    return ""
+
+
+def _translate_sql(sql: str) -> str:
+    return sql.replace("?", "%s")
+
+
+def _database_url() -> str:
+    return (getattr(settings, "database_url", "") or "").strip()
+
+
+def _use_postgres(db_path: DBPath = None) -> bool:
+    return db_path is None and bool(_database_url())
+
+
+def _connect_postgres(url: str):
+    try:
+        import psycopg
+        from psycopg.rows import dict_row
+    except ImportError as exc:
+        raise RuntimeError(
+            "DATABASE_URL is set but the PostgreSQL driver is not installed."
+        ) from exc
+    return psycopg.connect(url, row_factory=dict_row)
+
+
+class _EmptyCursor:
+    def fetchone(self):
+        return None
+
+    def fetchall(self):
+        return []
+
+    def __iter__(self):
+        return iter(())
+
+
+class _PostgresCursor:
+    def __init__(self, cursor, lastrowid=None):
+        self._cursor = cursor
+        self.lastrowid = lastrowid
+
+    def fetchone(self):
+        return self._cursor.fetchone()
+
+    def fetchall(self):
+        return self._cursor.fetchall()
+
+    def __iter__(self):
+        return iter(self._cursor)
+
+
+class _PostgresConnection:
+    def __init__(self, raw):
+        self._raw = raw
+
+    def execute(self, sql: str, params=()):
+        stripped = sql.strip()
+        if stripped.upper().startswith("PRAGMA "):
+            return _PostgresCursor(_EmptyCursor())
+
+        translated = _translate_sql(sql)
+        returns_id = False
+        if (
+            _insert_target(stripped) in PG_ID_TABLES
+            and "RETURNING" not in stripped.upper()
+        ):
+            translated = translated.rstrip().rstrip(";") + " RETURNING id"
+            returns_id = True
+
+        cursor = self._raw.cursor()
+        if params:
+            cursor.execute(translated, tuple(params))
+        else:
+            cursor.execute(translated)
+
+        lastrowid = None
+        if returns_id:
+            row = cursor.fetchone()
+            if row is not None:
+                if isinstance(row, dict):
+                    lastrowid = row.get("id")
+                else:
+                    try:
+                        lastrowid = row["id"]
+                    except (TypeError, KeyError, IndexError):
+                        lastrowid = row[0] if len(row) else None
+        return _PostgresCursor(cursor, lastrowid)
+
+    def executescript(self, script: str):
+        for statement in script.split(";"):
+            if statement.strip():
+                self.execute(statement)
+
+    def commit(self):
+        self._raw.commit()
+
+    def rollback(self):
+        self._raw.rollback()
+
+    def close(self):
+        self._raw.close()
+
+
+def get_connection(db_path: DBPath = None):
+    if _use_postgres(db_path):
+        return _PostgresConnection(_connect_postgres(_database_url()))
     path = str(db_path or settings.database_path)
     if path != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -111,6 +221,15 @@ def get_connection(db_path: DBPath = None) -> sqlite3.Connection:
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
+
+
+PG_SCHEMA = SCHEMA.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY")
+PG_ALERTS_TABLE_SQL = ALERTS_TABLE_SQL.replace(
+    "INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY"
+)
+PG_ID_TABLES = frozenset(
+    {"users", "family_members", "checks", "alerts", "scam_patterns", "ai_usage"}
+)
 
 
 def _ensure_column(connection, table: str, column: str, definition: str) -> None:
@@ -147,6 +266,16 @@ def _migrate_alerts(connection) -> None:
 
 
 def init_db(db_path: DBPath = None) -> None:
+    if _use_postgres(db_path):
+        with closing(get_connection(db_path)) as connection:
+            connection.executescript(PG_SCHEMA)
+            connection.execute(PG_ALERTS_TABLE_SQL)
+            connection.execute(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_device_id ON users(device_id)"
+            )
+            connection.commit()
+        return
+
     with closing(get_connection(db_path)) as connection:
         connection.executescript(SCHEMA)
         connection.execute(ALERTS_TABLE_SQL)

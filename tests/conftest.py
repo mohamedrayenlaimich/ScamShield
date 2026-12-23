@@ -6,6 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from backend.ai import providers
+from backend import rate_limit
 
 ENV_VARS = (
     "GEMINI_API_KEY",
@@ -26,3 +27,4 @@ def block_real_network(monkeypatch):
         raise AssertionError("Real network calls are disabled in tests")
 
     monkeypatch.setattr(providers.httpx, "post", blocked)
+    rate_limit.reset_rate_limits()
