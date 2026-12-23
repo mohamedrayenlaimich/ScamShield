@@ -38,7 +38,7 @@ and voice (Derja / French / English first, more languages later):
 | 4 | AI Judge: language-aware, structured risk analysis | Done |
 | 5 | Verdict Composer: SCAM / SUSPICIOUS / LOOKS SAFE + reasons + next steps + voice | Done |
 | 6 | Family Guardian: trusted contacts, code word, one-tap alerts | Done |
-| 7 | Trainer: spot-the-scam game and streaks | Next |
+| 7 | Trainer: spot-the-scam game and streaks | Done |
 
 ## Layout
 

@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .agents.ai_judge import judge_with_ai
+from .agents.community import list_alerts, report_scam
 from .agents.combiner import combine_results
 from .agents.extractor import (
     extract_from_image,
@@ -22,6 +23,7 @@ from .agents.family import (
 )
 from .agents.link_guard import analyze_link, compose_link_result
 from .agents.pattern_engine import analyze_text, extract_links, redact_text
+from .agents.trainer import answer_question, get_next_example, get_progress
 from .agents.verdict import compose_verdict, resolve_language
 from .config import settings
 from .db import init_db, save_ai_usage, save_check
@@ -65,6 +67,18 @@ class FamilyAlertRequest(BaseModel):
     verdict: str
     scam_type: str = ""
     language: Optional[str] = "fr"
+
+
+class TrainingAnswerRequest(BaseModel):
+    example_id: int
+    answer: str
+    device_id: Optional[str] = None
+    language: Optional[str] = "en"
+
+
+class CommunityReportRequest(BaseModel):
+    scam_type: str
+    language: Optional[str] = None
 
 
 def _unique_links(links) -> list:
@@ -160,7 +174,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="ScamShield Family", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="ScamShield Family", version="0.4.0", lifespan=lifespan)
 
 
 @app.get("/")
@@ -170,7 +184,7 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "app": "scamshield-family", "phase": 6}
+    return {"status": "ok", "app": "scamshield-family", "phase": 7}
 
 
 @app.post("/check/text")
@@ -412,6 +426,50 @@ def family_alert(payload: FamilyAlertRequest):
         "alert_id": result["alert_id"],
         "alert_text": result["alert_text"],
     }
+
+
+@app.get("/training/next")
+def training_next(device_id: Optional[str] = None):
+    try:
+        return get_next_example(device_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/training/answer")
+def training_answer(payload: TrainingAnswerRequest):
+    try:
+        return answer_question(
+            example_id=payload.example_id,
+            answer=payload.answer,
+            device_id=payload.device_id,
+            language=payload.language or "en",
+        )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/training/progress")
+def training_progress(device_id: Optional[str] = None):
+    try:
+        return get_progress(device_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/community/alerts")
+def community_alerts():
+    return list_alerts()
+
+
+@app.post("/community/report")
+def community_report(payload: CommunityReportRequest):
+    try:
+        return report_scam(payload.scam_type, payload.language)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 app.mount("/app", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

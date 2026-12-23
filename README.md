@@ -11,7 +11,7 @@ voice. It never guarantees a message is safe: uncertainty means
 
 ## Status
 
-Phases 0-6 are done:
+Phases 0-7 are done:
 
 - Phase 0 — Foundations: FastAPI app, environment config, SQLite schema, health check
 - Phase 1 — Pattern Engine: deterministic scam rules and signals
@@ -20,9 +20,10 @@ Phases 0-6 are done:
 - Phase 4 — Link Guard: static link inspection, links are never opened
 - Phase 5 — Elderly-first PWA frontend: text, photo, and link checking, voice, emergency checklist
 - Phase 6 — Family Circle: trusted contact, hashed code word, one-tap alert
+- Phase 7 — Training and Community: spot-the-scam game with score and progress, community scam alerts, and a scam-type report form that stores no personal data
 
-Phase 7 — Training and community — is next, with deployment after that.
-152 tests are passing.
+Deployment is next.
+170 tests are passing.
 
 ## Run locally
 
@@ -39,7 +40,7 @@ Open the app at http://127.0.0.1:8000/app/ and check health at
 http://127.0.0.1:8000/health — it should return:
 
 ```json
-{"status": "ok", "app": "scamshield-family", "phase": 6}
+{"status": "ok", "app": "scamshield-family", "phase": 7}
 ```
 
 The SQLite database (`scamshield.db` by default) is created on startup.

@@ -118,7 +118,50 @@
       familyResultWrong: "WRONG",
       btnFamilyResultBack: "Back to my family",
       btnAlertFamily: "Alert my family",
-      familyAlertFailed: "Could not send the alert. Call your family on their real number now."
+      familyAlertFailed: "Could not send the alert. Call your family on their real number now.",
+      navHome: "Home",
+      navLearn: "Learn",
+      navCommunity: "Community",
+      navFamily: "Family",
+      learnTitle: "Learn",
+      learnIntro: "Practice spotting scams with simple examples. You will see the answer after you choose.",
+      trainingMessageLabel: "Is this a scam?",
+      btnTrainScam: "SCAM",
+      btnTrainSafe: "LOOKS SAFE",
+      statScore: "Score",
+      statAnswered: "Answered",
+      statCorrect: "Correct",
+      trainingLoading: "Loading an example...",
+      trainingLoadFailed: "Could not load an example. Please try again.",
+      trainingProgressFailed: "Could not load your progress.",
+      trainingCorrectLabel: "Correct!",
+      trainingWrongLabel: "Not quite.",
+      trainingAnswerIs: "Correct answer:",
+      trainingNext: "Next",
+      trainingAnswerFailed: "Could not check your answer. Please try again.",
+      trainingNoExample: "Please wait for an example first.",
+      communityTitle: "Community",
+      communityIntro: "See recent scam warnings from the community. They never contain personal data.",
+      communityExamplesBadge: "Example",
+      communityLoadFailed: "Could not load community alerts. Please try again.",
+      communityNoAlerts: "No alerts yet.",
+      communityReportTitle: "Report a scam type",
+      communityReportLabel: "Scam type",
+      communityReportSubmit: "Report scam type",
+      communityReportSuccess: "Thank you. The scam type was reported without any personal data.",
+      communityReportFailed: "Could not send your report. Please try again.",
+      communityDateLabel: "Date",
+      typeBankPhishing: "Bank phishing",
+      typeDeliveryScam: "Delivery scam",
+      typePrizeScam: "Prize scam",
+      typeFamilyImpersonation: "Family impersonation",
+      typeGiftCardScam: "Gift card scam",
+      typeGovernmentImpersonation: "Government impersonation",
+      typeInvestmentScam: "Investment scam",
+      typeJobScam: "Job scam",
+      typeTechSupportScam: "Tech support scam",
+      typeMarketplaceScam: "Marketplace scam",
+      typeOther: "Other scam"
     },
     fr: {
       tagline: "Avant de cliquer, demandez au Bouclier.",
@@ -206,7 +249,50 @@
       familyResultWrong: "FAUX",
       btnFamilyResultBack: "Retour à ma famille",
       btnAlertFamily: "Alerter ma famille",
-      familyAlertFailed: "Impossible d'envoyer l'alerte. Appelez votre famille sur son vrai numéro maintenant."
+      familyAlertFailed: "Impossible d'envoyer l'alerte. Appelez votre famille sur son vrai numéro maintenant.",
+      navHome: "Accueil",
+      navLearn: "Apprendre",
+      navCommunity: "Communauté",
+      navFamily: "Famille",
+      learnTitle: "Apprendre",
+      learnIntro: "Entraînez-vous à repérer les arnaques avec des exemples simples. La réponse s'affiche après votre choix.",
+      trainingMessageLabel: "Est-ce une arnaque ?",
+      btnTrainScam: "ARNAQUE",
+      btnTrainSafe: "SEMBLE SÛR",
+      statScore: "Score",
+      statAnswered: "Répondu",
+      statCorrect: "Correct",
+      trainingLoading: "Chargement d'un exemple...",
+      trainingLoadFailed: "Impossible de charger un exemple. Réessayez.",
+      trainingProgressFailed: "Impossible de charger votre progression.",
+      trainingCorrectLabel: "Correct !",
+      trainingWrongLabel: "Pas tout à fait.",
+      trainingAnswerIs: "Bonne réponse :",
+      trainingNext: "Suivant",
+      trainingAnswerFailed: "Impossible de vérifier votre réponse. Réessayez.",
+      trainingNoExample: "Attendez d'abord un exemple.",
+      communityTitle: "Communauté",
+      communityIntro: "Voyez les avertissements d'arnaque récents de la communauté. Ils ne contiennent jamais de données personnelles.",
+      communityExamplesBadge: "Exemple",
+      communityLoadFailed: "Impossible de charger les alertes de la communauté. Réessayez.",
+      communityNoAlerts: "Aucune alerte pour le moment.",
+      communityReportTitle: "Signaler un type d'arnaque",
+      communityReportLabel: "Type d'arnaque",
+      communityReportSubmit: "Signaler le type d'arnaque",
+      communityReportSuccess: "Merci. Le type d'arnaque a été signalé sans aucune donnée personnelle.",
+      communityReportFailed: "Impossible d'envoyer votre signalement. Réessayez.",
+      communityDateLabel: "Date",
+      typeBankPhishing: "Hameçonnage bancaire",
+      typeDeliveryScam: "Arnaque livraison",
+      typePrizeScam: "Arnaque au prix",
+      typeFamilyImpersonation: "Usurpation d'un proche",
+      typeGiftCardScam: "Arnaque carte cadeau",
+      typeGovernmentImpersonation: "Usurpation de l'État",
+      typeInvestmentScam: "Arnaque investissement",
+      typeJobScam: "Arnaque emploi",
+      typeTechSupportScam: "Faux support informatique",
+      typeMarketplaceScam: "Arnaque entre particuliers",
+      typeOther: "Autre arnaque"
     },
     derja: {
       tagline: "9bal ma tnzel, se2el el Shield.",
@@ -294,7 +380,50 @@
       familyResultWrong: "GHALET",
       btnFamilyResultBack: "Rja3 l'3aylti",
       btnAlertFamily: "Nebbeh 3aylti",
-      familyAlertFailed: "Ma njemnach nsifto el alerte. 3ayet l'3ayltik 3al numero 7a9i9i tawwa."
+      familyAlertFailed: "Ma njemnach nsifto el alerte. 3ayet l'3ayltik 3al numero 7a9i9i tawwa.",
+      navHome: "Dar",
+      navLearn: "T3allem",
+      navCommunity: "El 7oma",
+      navFamily: "3aylti",
+      learnTitle: "T3allem",
+      learnIntro: "T3allem t3ref el scams b'exemples sAhlin. El jawab ybane ba3d ma tkhtar.",
+      trainingMessageLabel: "Hedha scam?",
+      btnTrainScam: "SCAM",
+      btnTrainSafe: "YBAN SAFE",
+      statScore: "Score",
+      statAnswered: "Jweb",
+      statCorrect: "Sa7i7",
+      trainingLoading: "Kan nchargiw exemple...",
+      trainingLoadFailed: "Ma njemnach nchargiw exemple. 3awed jarreb.",
+      trainingProgressFailed: "Ma njemnach nchargiw el progression mte3ek.",
+      trainingCorrectLabel: "Sa7i7!",
+      trainingWrongLabel: "Mouch 7a9 el jawab.",
+      trainingAnswerIs: "El jawab el sa7i7:",
+      trainingNext: "Li jey",
+      trainingAnswerFailed: "Ma njemnach nverifiw el jawab mte3ek. 3awed jarreb.",
+      trainingNoExample: "Stanna chwaya 3al exemple 9bal.",
+      communityTitle: "El 7oma",
+      communityIntro: "Chouf el alertes el jdad mte3 el scams men el 7oma. 3omrhom ma fihom donnees personnelles.",
+      communityExamplesBadge: "Exemple",
+      communityLoadFailed: "Ma njemnach nchargiw el alertes mte3 el 7oma. 3awed jarreb.",
+      communityNoAlerts: "Mazel ma fammach alertes.",
+      communityReportTitle: "Reporti type mte3 scam",
+      communityReportLabel: "Type mte3 scam",
+      communityReportSubmit: "Reporti type mte3 scam",
+      communityReportSuccess: "Chokran. El type mte3 scam tsajel bla hatta donnee personnelle.",
+      communityReportFailed: "Ma njemnach nsifto el rapport. 3awed jarreb.",
+      communityDateLabel: "Date",
+      typeBankPhishing: "Phishing mte3 bank",
+      typeDeliveryScam: "Scam livraison",
+      typePrizeScam: "Scam mte3 prix",
+      typeFamilyImpersonation: "Y3amel rou7ou 3ayla",
+      typeGiftCardScam: "Scam carte cadeau",
+      typeGovernmentImpersonation: "Y3amel rou7ou dawla",
+      typeInvestmentScam: "Scam investissement",
+      typeJobScam: "Scam khedma",
+      typeTechSupportScam: "Fake support informatique",
+      typeMarketplaceScam: "Scam entre particuliers",
+      typeOther: "Scam akher"
     }
   };
 
@@ -304,7 +433,37 @@
     photoObjectUrl: null,
     deviceId: null,
     familyStatus: null,
-    familyResult: null
+    familyResult: null,
+    trainingExample: null,
+    trainingFeedback: null,
+    trainingProgress: null,
+    communityAlerts: null,
+    reportSent: false
+  };
+
+  var SCAM_TYPE_KEYS = {
+    bank_phishing: "typeBankPhishing",
+    delivery_scam: "typeDeliveryScam",
+    prize_scam: "typePrizeScam",
+    family_impersonation: "typeFamilyImpersonation",
+    gift_card_scam: "typeGiftCardScam",
+    government_impersonation: "typeGovernmentImpersonation",
+    investment_scam: "typeInvestmentScam",
+    job_scam: "typeJobScam",
+    tech_support_scam: "typeTechSupportScam",
+    marketplace_scam: "typeMarketplaceScam",
+    other: "typeOther"
+  };
+
+  var NAV_BY_SCREEN = {
+    "screen-home": "nav-home",
+    "screen-learn": "nav-learn",
+    "screen-community": "nav-community",
+    "screen-family": "nav-family",
+    "screen-family-setup": "nav-family",
+    "screen-family-success": "nav-family",
+    "screen-family-verify": "nav-family",
+    "screen-family-result": "nav-family"
   };
 
   function byId(id) {
@@ -406,11 +565,24 @@
     });
   }
 
+  function setNavActive(screenId) {
+    var activeId = NAV_BY_SCREEN[screenId] || "";
+    var buttons = document.querySelectorAll(".nav-btn");
+    for (var i = 0; i < buttons.length; i += 1) {
+      if (buttons[i].id === activeId) {
+        buttons[i].setAttribute("aria-current", "page");
+      } else {
+        buttons[i].removeAttribute("aria-current");
+      }
+    }
+  }
+
   function showScreen(id) {
     var screens = document.querySelectorAll(".screen");
     for (var i = 0; i < screens.length; i += 1) {
       screens[i].hidden = screens[i].id !== id;
     }
+    setNavActive(id);
     if (id !== "screen-verdict") {
       window.scrollTo(0, 0);
     }
@@ -469,6 +641,9 @@
 
     renderFormLabels();
     renderEmergencySteps();
+    renderTraining();
+    renderCommunityAlerts();
+    renderReportStatus();
 
     if (state.lastResult) {
       renderVerdict(state.lastResult);
@@ -1069,6 +1244,257 @@
     speakText(parts.join(". "));
   }
 
+  function answerLabel(answer) {
+    var pack = VERDICT_WORDS[state.lang] || VERDICT_WORDS.en;
+    return pack[answer] || String(answer || "");
+  }
+
+  function renderTrainingStats() {
+    var progress = state.trainingProgress || { total_answered: 0, correct_count: 0, score: 0 };
+    var scoreEl = byId("training-score");
+    var progressEl = byId("training-progress");
+    if (scoreEl) {
+      scoreEl.textContent = t("statScore") + ": " + (progress.score || 0);
+    }
+    if (progressEl) {
+      progressEl.textContent =
+        t("statAnswered") + ": " + (progress.total_answered || 0) +
+        " · " + t("statCorrect") + ": " + (progress.correct_count || 0);
+    }
+  }
+
+  function renderTraining() {
+    var textEl = byId("training-text");
+    if (!textEl) {
+      return;
+    }
+    textEl.textContent = state.trainingExample
+      ? state.trainingExample.text
+      : t("trainingLoading");
+    renderTrainingStats();
+
+    var feedbackEl = byId("training-feedback");
+    var feedback = state.trainingFeedback;
+    if (feedbackEl) {
+      feedbackEl.hidden = !feedback;
+      feedbackEl.classList.remove("training-good", "training-bad");
+      if (feedback) {
+        feedbackEl.classList.add(feedback.correct ? "training-good" : "training-bad");
+        byId("training-result").textContent = feedback.correct
+          ? t("trainingCorrectLabel")
+          : t("trainingWrongLabel");
+        var explanations = feedback.explanations || {};
+        byId("training-explanation").textContent =
+          explanations[state.lang] || feedback.explanation || "";
+        byId("training-correct-answer").textContent =
+          t("trainingAnswerIs") + " " + answerLabel(feedback.correct_answer);
+      }
+    }
+
+    var busy = !!(state.trainingLoading || !state.trainingExample || feedback);
+    ["btn-train-scam", "btn-train-safe"].forEach(function (id) {
+      var button = byId(id);
+      if (button) {
+        button.disabled = busy;
+      }
+    });
+  }
+
+  function loadTrainingProgress() {
+    getJson("/training/progress?device_id=" + encodeURIComponent(getDeviceId()))
+      .then(function (data) {
+        state.trainingProgress = data;
+        renderTrainingStats();
+      })
+      .catch(function () {
+        setWarning(byId("training-warning"), "trainingProgressFailed");
+      });
+  }
+
+  function loadNextTrainingExample() {
+    var warning = byId("training-warning");
+    setWarning(warning, null);
+    state.trainingFeedback = null;
+    state.trainingLoading = true;
+    renderTraining();
+
+    getJson("/training/next?device_id=" + encodeURIComponent(getDeviceId()))
+      .then(function (data) {
+        state.trainingExample = data;
+        state.trainingLoading = false;
+        renderTraining();
+      })
+      .catch(function () {
+        state.trainingExample = null;
+        state.trainingLoading = false;
+        setWarning(warning, "trainingLoadFailed");
+        renderTraining();
+      });
+  }
+
+  function answerTraining(answer) {
+    if (!state.trainingExample || state.trainingFeedback || state.trainingLoading) {
+      return;
+    }
+    var warning = byId("training-warning");
+    setWarning(warning, null);
+    state.trainingLoading = true;
+    renderTraining();
+
+    postJson("/training/answer", {
+      example_id: state.trainingExample.example_id,
+      answer: answer,
+      device_id: getDeviceId(),
+      language: state.lang
+    })
+      .then(function (data) {
+        state.trainingFeedback = data;
+        state.trainingProgress = {
+          score: data.score,
+          total_answered: data.total_answered,
+          correct_count: data.correct_count,
+          streak: data.streak
+        };
+        state.trainingLoading = false;
+        renderTraining();
+      })
+      .catch(function () {
+        state.trainingLoading = false;
+        setWarning(warning, "trainingAnswerFailed");
+        renderTraining();
+      });
+  }
+
+  function openLearn() {
+    stopSpeaking();
+    clearWarnings();
+    state.trainingExample = null;
+    state.trainingFeedback = null;
+    state.trainingLoading = true;
+    showScreen("screen-learn");
+    renderTraining();
+    loadTrainingProgress();
+    loadNextTrainingExample();
+  }
+
+  function renderReportStatus() {
+    var statusEl = byId("community-report-status");
+    if (!statusEl) {
+      return;
+    }
+    statusEl.hidden = !state.reportSent;
+    statusEl.textContent = state.reportSent ? t("communityReportSuccess") : "";
+  }
+
+  function renderCommunityAlerts() {
+    var grid = byId("community-alerts");
+    if (!grid) {
+      return;
+    }
+    grid.textContent = "";
+    if (!Array.isArray(state.communityAlerts)) {
+      return;
+    }
+    if (state.communityAlerts.length === 0) {
+      var empty = document.createElement("p");
+      empty.className = "community-empty";
+      empty.textContent = t("communityNoAlerts");
+      grid.appendChild(empty);
+      return;
+    }
+    state.communityAlerts.forEach(function (alert) {
+      if (!alert || typeof alert !== "object") {
+        return;
+      }
+      var card = document.createElement("article");
+      card.className = "alert-card";
+
+      if (alert.is_example) {
+        var badge = document.createElement("span");
+        badge.className = "alert-badge";
+        badge.textContent = t("communityExamplesBadge");
+        card.appendChild(badge);
+      }
+
+      var warningText = document.createElement("p");
+      warningText.className = "alert-warning";
+      var warnings = alert.warning || {};
+      warningText.textContent = warnings[state.lang] || warnings.en || "";
+      card.appendChild(warningText);
+
+      var typeText = document.createElement("p");
+      typeText.className = "alert-type";
+      typeText.textContent = t(SCAM_TYPE_KEYS[alert.scam_type] || "typeOther");
+      card.appendChild(typeText);
+
+      var dateText = document.createElement("p");
+      dateText.className = "alert-date";
+      dateText.textContent = t("communityDateLabel") + ": " + String(alert.date || "").slice(0, 10);
+      card.appendChild(dateText);
+
+      grid.appendChild(card);
+    });
+  }
+
+  function loadCommunityAlerts() {
+    var warning = byId("community-warning");
+    setWarning(warning, null);
+    getJson("/community/alerts")
+      .then(function (data) {
+        state.communityAlerts = data && Array.isArray(data.alerts) ? data.alerts : [];
+        renderCommunityAlerts();
+      })
+      .catch(function () {
+        setWarning(warning, "communityLoadFailed");
+      });
+  }
+
+  function openCommunity() {
+    stopSpeaking();
+    clearWarnings();
+    state.reportSent = false;
+    renderReportStatus();
+    showScreen("screen-community");
+    loadCommunityAlerts();
+  }
+
+  function submitCommunityReport(event) {
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    var select = byId("community-scam-type");
+    var warning = byId("community-report-warning");
+    setWarning(warning, null);
+    state.reportSent = false;
+    renderReportStatus();
+    if (!select || !select.value) {
+      setWarning(warning, "communityReportFailed");
+      return;
+    }
+
+    var button = byId("btn-report-submit");
+    if (button) {
+      button.disabled = true;
+    }
+    postJson("/community/report", {
+      scam_type: select.value,
+      language: state.lang
+    })
+      .then(function () {
+        state.reportSent = true;
+        renderReportStatus();
+        loadCommunityAlerts();
+      })
+      .catch(function () {
+        setWarning(warning, "communityReportFailed");
+      })
+      .then(function () {
+        if (button) {
+          button.disabled = false;
+        }
+      });
+  }
+
   function bindEvents() {
     document.querySelectorAll(".lang-btn").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -1139,6 +1565,19 @@
     byId("btn-listen").addEventListener("click", speakVerdict);
     byId("btn-emergency-listen").addEventListener("click", speakEmergency);
     byId("btn-another").addEventListener("click", goHome);
+
+    byId("nav-home").addEventListener("click", goHome);
+    byId("nav-learn").addEventListener("click", openLearn);
+    byId("nav-community").addEventListener("click", openCommunity);
+    byId("nav-family").addEventListener("click", openFamilyHub);
+    byId("btn-train-scam").addEventListener("click", function () {
+      answerTraining("SCAM");
+    });
+    byId("btn-train-safe").addEventListener("click", function () {
+      answerTraining("LOOKS_SAFE");
+    });
+    byId("btn-training-next").addEventListener("click", loadNextTrainingExample);
+    byId("community-report-form").addEventListener("submit", submitCommunityReport);
   }
 
   function handleSharedText() {

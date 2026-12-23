@@ -80,7 +80,8 @@ CREATE TABLE IF NOT EXISTS scam_patterns (
     example_redacted TEXT,
     signals_json TEXT,
     first_seen TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    reports INTEGER NOT NULL DEFAULT 0
+    reports INTEGER NOT NULL DEFAULT 0,
+    is_example INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS training_progress (
@@ -150,6 +151,9 @@ def init_db(db_path: DBPath = None) -> None:
         connection.executescript(SCHEMA)
         connection.execute(ALERTS_TABLE_SQL)
         _ensure_column(connection, "users", "device_id", "TEXT")
+        _ensure_column(
+            connection, "scam_patterns", "is_example", "INTEGER NOT NULL DEFAULT 0"
+        )
         connection.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_device_id ON users(device_id)"
         )

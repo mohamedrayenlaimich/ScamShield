@@ -11,6 +11,13 @@
 </head>
 <body>
   <div id="app-shell">
+    <nav class="app-nav" aria-label="Main">
+      <button id="nav-home" class="nav-btn" type="button" aria-current="page" data-i18n="navHome">Home</button>
+      <button id="nav-learn" class="nav-btn" type="button" data-i18n="navLearn">Learn</button>
+      <button id="nav-community" class="nav-btn" type="button" data-i18n="navCommunity">Community</button>
+      <button id="nav-family" class="nav-btn" type="button" data-i18n="navFamily">Family</button>
+    </nav>
+
     <header class="topbar">
       <h1 class="brand">ScamShield</h1>
       <p class="tagline" data-i18n="tagline">Before you click, ask the Shield.</p>
@@ -261,6 +268,79 @@
         <button id="btn-family-result-back" class="huge-btn primary" type="button" data-i18n="btnFamilyResultBack">
           Back to my family
         </button>
+      </section>
+
+      <section id="screen-learn" class="screen" hidden aria-labelledby="learn-title">
+        <h2 id="learn-title" data-i18n="learnTitle">Learn</h2>
+        <p class="learn-intro" data-i18n="learnIntro">
+          Practice spotting scams with simple examples. You will see the answer after you choose.
+        </p>
+
+        <div class="training-stats">
+          <p id="training-score" class="training-stat"></p>
+          <p id="training-progress" class="training-stat"></p>
+        </div>
+
+        <div class="training-card">
+          <p class="training-message-label" data-i18n="trainingMessageLabel">Is this a scam?</p>
+          <p id="training-text" class="training-message"></p>
+        </div>
+
+        <p id="training-warning" class="form-warning" role="alert" hidden></p>
+
+        <div class="training-answers">
+          <button id="btn-train-scam" class="huge-btn danger" type="button" data-i18n="btnTrainScam">
+            SCAM
+          </button>
+          <button id="btn-train-safe" class="huge-btn primary" type="button" data-i18n="btnTrainSafe">
+            LOOKS SAFE
+          </button>
+        </div>
+
+        <div id="training-feedback" class="training-feedback" hidden>
+          <p id="training-result" class="training-result"></p>
+          <p id="training-explanation" class="training-explanation"></p>
+          <p id="training-correct-answer" class="training-correct-answer"></p>
+          <button id="btn-training-next" class="huge-btn secondary" type="button" data-i18n="trainingNext">
+            Next
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-community" class="screen" hidden aria-labelledby="community-title">
+        <h2 id="community-title" data-i18n="communityTitle">Community</h2>
+        <p class="community-intro" data-i18n="communityIntro">
+          See recent scam warnings from the community. They never contain personal data.
+        </p>
+
+        <p id="community-warning" class="form-warning" role="alert" hidden></p>
+
+        <div id="community-alerts" class="alerts-grid"></div>
+
+        <form id="community-report-form" class="report-form" novalidate>
+          <h3 data-i18n="communityReportTitle">Report a scam type</h3>
+          <label for="community-scam-type" data-i18n="communityReportLabel">Scam type</label>
+          <select id="community-scam-type">
+            <option value="bank_phishing" data-i18n="typeBankPhishing">Bank phishing</option>
+            <option value="delivery_scam" data-i18n="typeDeliveryScam">Delivery scam</option>
+            <option value="prize_scam" data-i18n="typePrizeScam">Prize scam</option>
+            <option value="family_impersonation" data-i18n="typeFamilyImpersonation">Family impersonation</option>
+            <option value="gift_card_scam" data-i18n="typeGiftCardScam">Gift card scam</option>
+            <option value="government_impersonation" data-i18n="typeGovernmentImpersonation">Government impersonation</option>
+            <option value="investment_scam" data-i18n="typeInvestmentScam">Investment scam</option>
+            <option value="job_scam" data-i18n="typeJobScam">Job scam</option>
+            <option value="tech_support_scam" data-i18n="typeTechSupportScam">Tech support scam</option>
+            <option value="marketplace_scam" data-i18n="typeMarketplaceScam">Marketplace scam</option>
+            <option value="other" data-i18n="typeOther">Other scam</option>
+          </select>
+
+          <p id="community-report-warning" class="form-warning" role="alert" hidden></p>
+          <p id="community-report-status" class="report-status" role="status" hidden></p>
+
+          <button id="btn-report-submit" class="huge-btn primary" type="submit" data-i18n="communityReportSubmit">
+            Report scam type
+          </button>
+        </form>
       </section>
     </main>
   </div>
