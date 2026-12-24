@@ -5,6 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from backend.agents import reputation
 from backend.agents.link_guard import analyze_link
 from backend.agents.pattern_engine import analyze_text
 
@@ -21,6 +22,13 @@ SCAM_LINKS = [
     "https://amaz0n-delivery.top/track",
     "https://paypa1-secure.com/login",
     "https://secure.bankofamerica.com.evil-host.com/login",
+    "https://walletedinar.com/",
+    "https://walletedinar.org/",
+    "https://walletedinar.net/",
+    "https://walletedinar.com.tn/",
+    "https://d17-activation.xyz/login",
+    "https://biat-secure-login.com/verify",
+    "https://ooredoo-promo-win.top/claim",
 ]
 
 SAFE_MESSAGES = [
@@ -32,6 +40,8 @@ SAFE_LINKS = [
     "https://en.wikipedia.org/wiki/Scam",
     "https://www.sesame.com.tn",
     "https://www.google.com",
+    "https://d17.tn",
+    "https://poste.tn",
 ]
 
 
@@ -53,3 +63,60 @@ def test_live_audit_safe_messages(text):
 @pytest.mark.parametrize("url", SAFE_LINKS)
 def test_live_audit_safe_links(url):
     assert analyze_link(url)["verdict"] == "LOOKS_SAFE"
+
+
+def mock_link_layers(monkeypatch, sources=None, age_days=3650):
+    result = {"malicious": bool(sources), "sources": list(sources or [])}
+    monkeypatch.setattr(
+        reputation,
+        "check_reputation",
+        lambda url, domain: dict(result),
+    )
+    monkeypatch.setattr(
+        reputation,
+        "get_domain_age_days",
+        lambda domain: age_days,
+    )
+
+
+def test_live_audit_mocked_safe_browsing_hit_is_scam(monkeypatch):
+    mock_link_layers(monkeypatch, sources=["safe_browsing"])
+    result = analyze_link("https://normal-example.com/")
+    assert result["verdict"] == "SCAM"
+    assert "reputation_safe_browsing" in result["signals"]
+
+
+def test_live_audit_mocked_openphish_hit_is_scam(monkeypatch):
+    mock_link_layers(monkeypatch, sources=["openphish"])
+    result = analyze_link("https://normal-example.com/")
+    assert result["verdict"] == "SCAM"
+    assert "reputation_openphish" in result["signals"]
+
+
+def test_live_audit_mocked_three_day_old_domain_with_login_lure_is_scam(monkeypatch):
+    mock_link_layers(monkeypatch, age_days=3)
+    result = analyze_link("https://new-login.com/")
+    assert result["verdict"] == "SCAM"
+    assert "new_domain" in result["signals"]
+
+
+def test_live_audit_mocked_old_domain_with_clean_reputation_is_looks_safe(monkeypatch):
+    mock_link_layers(monkeypatch, age_days=3650)
+    result = analyze_link("https://old-example-site.com/")
+    assert result["verdict"] == "LOOKS_SAFE"
+    assert result["signals"] == []
+
+
+def test_live_audit_mocked_timeout_errors_never_crash_or_upgrade_to_safe(monkeypatch):
+    def timeout_check(url, domain):
+        raise TimeoutError("timed out")
+
+    def timeout_age(domain):
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(reputation, "check_reputation", timeout_check)
+    monkeypatch.setattr(reputation, "get_domain_age_days", timeout_age)
+
+    assert analyze_link("https://paypal-secure.example.xyz/login")["verdict"] == "SCAM"
+    assert analyze_link("https://paypal-secure.example.com/")["verdict"] == "SUSPICIOUS"
+    assert analyze_link("https://www.google.com")["verdict"] == "LOOKS_SAFE"

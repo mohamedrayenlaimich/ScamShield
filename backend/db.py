@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import time
 from contextlib import closing
 from pathlib import Path
 from typing import Union
@@ -17,6 +18,7 @@ EXPECTED_TABLES = (
     "scam_patterns",
     "training_progress",
     "ai_usage",
+    "domain_intel",
 )
 
 ALERTS_TABLE_SQL = """
@@ -99,6 +101,14 @@ CREATE TABLE IF NOT EXISTS ai_usage (
     tokens INTEGER NOT NULL DEFAULT 0,
     cost REAL NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS domain_intel (
+    domain TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    fetched_at REAL NOT NULL,
+    PRIMARY KEY (domain, kind)
 );
 """
 
@@ -345,3 +355,55 @@ def save_ai_usage(
         )
         connection.commit()
         return cursor.lastrowid
+
+
+def get_domain_intel(
+    domain: str,
+    kind: str,
+    max_age_seconds: float,
+    db_path: DBPath = None,
+):
+    try:
+        with closing(get_connection(db_path)) as connection:
+            row = connection.execute(
+                """
+                SELECT result_json, fetched_at FROM domain_intel
+                WHERE domain = ? AND kind = ?
+                """,
+                (domain, kind),
+            ).fetchone()
+    except Exception:
+        return None
+    if not row:
+        return None
+    try:
+        fetched_at = float(row["fetched_at"])
+        if time.time() - fetched_at > max_age_seconds:
+            return None
+        return json.loads(row["result_json"])
+    except Exception:
+        return None
+
+
+def save_domain_intel(
+    domain: str,
+    kind: str,
+    result,
+    db_path: DBPath = None,
+    fetched_at: float = None,
+) -> None:
+    timestamp = time.time() if fetched_at is None else float(fetched_at)
+    payload = json.dumps(result)
+    init_db(db_path)
+    with closing(get_connection(db_path)) as connection:
+        connection.execute(
+            """
+            INSERT INTO domain_intel (domain, kind, result_json, fetched_at)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT (domain, kind) DO UPDATE SET
+                result_json = ?,
+                fetched_at = ?
+            """,
+            (domain, kind, payload, timestamp, payload, timestamp),
+        )
+        connection.commit()

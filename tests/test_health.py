@@ -36,5 +36,5 @@ def test_init_db_creates_all_tables(tmp_path):
         ).fetchall()
 
     tables = {row[0] for row in rows} - {"sqlite_sequence"}
-    assert len(EXPECTED_TABLES) == 8
+    assert len(EXPECTED_TABLES) == 9
     assert tables == set(EXPECTED_TABLES)

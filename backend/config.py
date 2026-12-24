@@ -12,6 +12,8 @@ class Settings:
     gemini_api_key: str = field(default="", repr=False)
     groq_api_key: str = field(default="", repr=False)
     openrouter_api_key: str = field(default="", repr=False)
+    google_safe_browsing_api_key: str = field(default="", repr=False)
+    urlhaus_api_key: str = field(default="", repr=False)
 
 
 def _load_port() -> int:
@@ -35,6 +37,8 @@ def load_settings() -> Settings:
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         groq_api_key=os.getenv("GROQ_API_KEY", ""),
         openrouter_api_key=os.getenv("OPENROUTER_API_KEY", ""),
+        google_safe_browsing_api_key=os.getenv("GOOGLE_SAFE_BROWSING_API_KEY", ""),
+        urlhaus_api_key=os.getenv("URLHAUS_API_KEY", ""),
     )
 
 

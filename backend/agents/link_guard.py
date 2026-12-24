@@ -1,6 +1,7 @@
 import re
 from urllib.parse import urlsplit
 
+from . import reputation
 from .verdict import resolve_language
 
 MAX_URL_LENGTH = 2000
@@ -9,6 +10,13 @@ SUSPICIOUS_THRESHOLD = 35
 
 SIGNAL_ORDER = (
     "invalid_link",
+    "blocklist_d17",
+    "tunisian_brand_lookalike",
+    "reputation_safe_browsing",
+    "reputation_urlhaus",
+    "reputation_openphish",
+    "reputation_known_scam",
+    "new_domain",
     "ip_address_host",
     "at_sign_trick",
     "punycode",
@@ -27,13 +35,21 @@ SIGNAL_ORDER = (
 )
 
 # Points per signal (capped at 100).
-# invalid_link 35, ip_address_host 50, at_sign_trick 40, punycode 40,
-# url_shortener 45, suspicious_tld 40, brand_typo 75, brand_lookalike 40,
-# brand_in_subdomain 45, lure_in_subdomain 75, many_hyphens_or_numbers 25,
-# very_long_domain 20, many_subdomains 25, http_not_https 25,
-# login_words_in_path 35, encoded_characters 20.
+# invalid_link 35, blocklist_d17 100, tunisian_brand_lookalike 100,
+# reputation_* 100, new_domain 35, ip_address_host 50, at_sign_trick 40,
+# punycode 40, url_shortener 45, suspicious_tld 40, brand_typo 75,
+# brand_lookalike 40, brand_in_subdomain 45, lure_in_subdomain 75,
+# many_hyphens_or_numbers 25, very_long_domain 20, many_subdomains 25,
+# http_not_https 25, login_words_in_path 35, encoded_characters 20.
 SIGNAL_WEIGHTS = {
     "invalid_link": 35,
+    "blocklist_d17": 100,
+    "tunisian_brand_lookalike": 100,
+    "reputation_safe_browsing": 100,
+    "reputation_urlhaus": 100,
+    "reputation_openphish": 100,
+    "reputation_known_scam": 100,
+    "new_domain": 35,
     "ip_address_host": 50,
     "at_sign_trick": 40,
     "punycode": 40,
@@ -126,12 +142,165 @@ BRAND_DOMAINS = {
     "societegenerale": "societegenerale.com",
     "bnpparibas": "bnpparibas.com",
     "banque": None,
-    "poste": None,
+    "poste": "poste.tn",
     "dhl": "dhl.com",
     "fedex": "fedex.com",
 }
 
 LURE_SUBDOMAIN_WORDS = frozenset({"secure", "login", "verify"})
+
+CONFIRMED_SCAM_DOMAINS = frozenset(
+    {
+        "walletedinar.com",
+        "walletedinar.org",
+        "walletedinar.net",
+        "walletedinar.com.tn",
+    }
+)
+
+TN_LURE_WORDS = frozenset(
+    {"login", "verify", "secure", "wallet", "pay", "compte", "activation"}
+)
+AGE_LURE_WORDS = TN_LURE_WORDS | frozenset(
+    {"claim", "free", "winner", "update", "confirm", "password"}
+)
+
+TN_BRANDS = (
+    {
+        "name": "d17",
+        "keywords": ("d17",),
+        "phrases": (),
+        "official": ("d17.tn",),
+        "short": False,
+    },
+    {
+        "name": "edinar",
+        "keywords": ("edinar",),
+        "phrases": (("e", "dinar"),),
+        "official": ("edinar.tn", "edinar.com.tn"),
+        "short": False,
+    },
+    {
+        "name": "poste tunisienne",
+        "keywords": ("poste",),
+        "phrases": (("poste", "tunisienne"),),
+        "official": ("poste.tn",),
+        "short": False,
+    },
+    {
+        "name": "biat",
+        "keywords": ("biat",),
+        "phrases": (),
+        "official": ("biat.com.tn", "biat.tn"),
+        "short": False,
+    },
+    {
+        "name": "attijari",
+        "keywords": ("attijari",),
+        "phrases": (),
+        "official": ("attijaribank.com.tn", "attijaribank.tn", "attijari.tn"),
+        "short": False,
+    },
+    {
+        "name": "bna",
+        "keywords": ("bna",),
+        "phrases": (),
+        "official": ("bna.com.tn", "bna.tn"),
+        "short": True,
+    },
+    {
+        "name": "stb",
+        "keywords": ("stb",),
+        "phrases": (),
+        "official": ("stb.com.tn", "stb.tn"),
+        "short": True,
+    },
+    {
+        "name": "bh",
+        "keywords": ("bh",),
+        "phrases": (),
+        "official": ("bh.com.tn", "bh.tn"),
+        "short": True,
+    },
+    {
+        "name": "amen bank",
+        "keywords": ("amenbank",),
+        "phrases": (("amen", "bank"),),
+        "official": ("amenbank.com.tn", "amenbank.tn"),
+        "short": False,
+    },
+    {
+        "name": "ooredoo",
+        "keywords": ("ooredoo",),
+        "phrases": (),
+        "official": ("ooredoo.tn", "ooredoo.com.tn", "ooredoo.com"),
+        "short": False,
+    },
+    {
+        "name": "orange",
+        "keywords": ("orange",),
+        "phrases": (),
+        "official": ("orange.tn", "orange.com", "orange.fr"),
+        "short": False,
+    },
+    {
+        "name": "tunisie telecom",
+        "keywords": ("tunisietelecom",),
+        "phrases": (("tunisie", "telecom"),),
+        "official": ("tunisietelecom.tn", "tt.com.tn"),
+        "short": False,
+    },
+    {
+        "name": "tt",
+        "keywords": ("tt",),
+        "phrases": (),
+        "official": ("tunisietelecom.tn", "tt.com.tn"),
+        "short": True,
+    },
+    {
+        "name": "steg",
+        "keywords": ("steg",),
+        "phrases": (),
+        "official": ("steg.com.tn", "steg.tn"),
+        "short": False,
+    },
+    {
+        "name": "sonede",
+        "keywords": ("sonede",),
+        "phrases": (),
+        "official": ("sonede.com.tn", "sonede.tn"),
+        "short": False,
+    },
+    {
+        "name": "cnam",
+        "keywords": ("cnam",),
+        "phrases": (),
+        "official": ("cnam.nat.tn", "cnam.tn"),
+        "short": False,
+    },
+    {
+        "name": "cnss",
+        "keywords": ("cnss",),
+        "phrases": (),
+        "official": ("cnss.tn", "cnss.nat.tn"),
+        "short": False,
+    },
+)
+
+REPUTATION_SIGNALS = {
+    "safe_browsing": "reputation_safe_browsing",
+    "urlhaus": "reputation_urlhaus",
+    "openphish": "reputation_openphish",
+}
+
+BRAND_PRESENCE_SIGNALS = frozenset(
+    {
+        "brand_typo",
+        "brand_lookalike",
+        "brand_in_subdomain",
+        "tunisian_brand_lookalike",
+    }
+)
 
 TWO_LEVEL_SUFFIXES = frozenset(
     {
@@ -164,6 +333,8 @@ TWO_LEVEL_SUFFIXES = frozenset(
 
 LEET_TO_LETTER = str.maketrans("01345@", "oleasa")
 LEET_TO_I = str.maketrans("01345@", "oieasa")
+TN_LEET_TO_I = str.maketrans("013457@", "oieasta")
+TN_LEET_TO_L = str.maketrans("013457@", "oleasta")
 
 LOGIN_PATH_WORDS = (
     "login",
@@ -186,6 +357,13 @@ SCHEME_LIKE_RE = re.compile(r"^(javascript|data|file|ftp|mailto|tel):", re.IGNOR
 LINK_SIGNAL_REASONS = {
     "en": {
         "invalid_link": "This does not look like a normal web link, so we cannot trust it.",
+        "blocklist_d17": "This is a fake D17 / La Poste website. The official site is d17.tn.",
+        "tunisian_brand_lookalike": "This website copies a Tunisian bank, telecom, or public company name, but it is not the official website.",
+        "reputation_safe_browsing": "This is a known scam site reported worldwide by Google Safe Browsing.",
+        "reputation_urlhaus": "This is a known scam site reported worldwide by the URLhaus abuse database.",
+        "reputation_openphish": "This is a known phishing site reported worldwide by the OpenPhish list.",
+        "reputation_known_scam": "This is a known scam site reported worldwide by safety databases.",
+        "new_domain": "This website was created a few days ago, real banks and companies are years old.",
         "ip_address_host": "This link uses numbers instead of a real website name.",
         "at_sign_trick": "The @ sign hides the real website this link goes to.",
         "punycode": "This link uses lookalike letters to fake a website name.",
@@ -204,6 +382,13 @@ LINK_SIGNAL_REASONS = {
     },
     "fr": {
         "invalid_link": "Ce lien ne ressemble pas à un lien normal, donc nous ne pouvons pas lui faire confiance.",
+        "blocklist_d17": "C'est un faux site D17 / La Poste. Le site officiel est d17.tn.",
+        "tunisian_brand_lookalike": "Ce site copie le nom d'une banque, d'un opérateur ou d'une entreprise publique tunisienne, mais ce n'est pas le site officiel.",
+        "reputation_safe_browsing": "C'est un site d'arnaque connu signalé dans le monde entier par Google Safe Browsing.",
+        "reputation_urlhaus": "C'est un site d'arnaque connu signalé dans le monde entier par la base d'abus URLhaus.",
+        "reputation_openphish": "C'est un site d'hameçonnage connu signalé dans le monde entier par la liste OpenPhish.",
+        "reputation_known_scam": "C'est un site d'arnaque connu signalé dans le monde entier par les bases de sécurité.",
+        "new_domain": "Ce site a été créé il y a quelques jours, les vraies banques et entreprises existent depuis des années.",
         "ip_address_host": "Ce lien utilise des chiffres au lieu d'un vrai nom de site.",
         "at_sign_trick": "Le signe @ cache le vrai site vers lequel ce lien va.",
         "punycode": "Ce lien utilise des lettres qui se ressemblent pour imiter un nom de site.",
@@ -222,6 +407,13 @@ LINK_SIGNAL_REASONS = {
     },
     "derja": {
         "invalid_link": "El lien hadha ma ychabbahch lien normal, donc ma najemch nti9 bih.",
+        "blocklist_d17": "Hedha site mzayef mte3 D17 / La Poste. El site officiel howa d17.tn.",
+        "tunisian_brand_lookalike": "El site hadha y9alled ism banka wala telecom wala societe publique tounsia, ama mouch el site officiel.",
+        "reputation_safe_browsing": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men Google Safe Browsing.",
+        "reputation_urlhaus": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men el base URLhaus.",
+        "reputation_openphish": "Hedha site phishing ma3rouf w mreporti 3lih fi el 3alam el kol fi liste OpenPhish.",
+        "reputation_known_scam": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men el bases de securite.",
+        "new_domain": "El site hadha t3amel men chwaya ayam, el banques w el societes 7a9i9in 3andhom snin.",
         "ip_address_host": "El lien hadha yesta3mel ar9am fi blas ism site 7a9i9i.",
         "at_sign_trick": "El signe @ ykhabbi el site 7a9i9i elli el lien hadha yemchi lel.",
         "punycode": "El lien hadha yesta3mel 7rouf ychabbhou bech y9alled ism site.",
@@ -513,12 +705,127 @@ def _has_lure_in_subdomain(sub_labels: list) -> bool:
     return any(label in embedded_tlds for label in sub_labels)
 
 
+def _host_tokens(host: str) -> list:
+    return [token for token in re.split(r"[.\-_]+", (host or "").lower()) if token]
+
+
+def _path_tokens(path: str) -> list:
+    return [token for token in re.split(r"[^a-z0-9]+", (path or "").lower()) if token]
+
+
+def _tn_leet_variants(value: str) -> set:
+    token = (value or "").lower()
+    return {token, token.translate(TN_LEET_TO_I), token.translate(TN_LEET_TO_L)}
+
+
+def _token_matches_any_lure(token: str, lure_words) -> bool:
+    return bool(_tn_leet_variants(token) & set(lure_words))
+
+
+def _has_lure_word(parsed: dict, lure_words) -> bool:
+    tokens = _host_tokens(parsed["host"]) + _path_tokens(parsed["path"])
+    return any(_token_matches_any_lure(token, lure_words) for token in tokens)
+
+
+def _keyword_in_token(token: str, keyword: str, short: bool) -> bool:
+    token_variants = _tn_leet_variants(token)
+    keyword_variants = _tn_leet_variants(keyword)
+    if short:
+        return bool(token_variants & keyword_variants)
+    if keyword in token.lower():
+        return True
+    if token_variants & keyword_variants:
+        return True
+    for normalized_keyword in keyword_variants:
+        if len(normalized_keyword) < 4:
+            continue
+        if any(normalized_keyword in variant for variant in token_variants):
+            return True
+    return False
+
+
+def _phrase_in_tokens(tokens: list, phrase: tuple) -> bool:
+    if not phrase or len(tokens) < len(phrase):
+        return False
+    for start in range(len(tokens) - len(phrase) + 1):
+        matched = True
+        for offset, phrase_token in enumerate(phrase):
+            if not (
+                _tn_leet_variants(tokens[start + offset])
+                & _tn_leet_variants(phrase_token)
+            ):
+                matched = False
+                break
+        if matched:
+            return True
+    return False
+
+
+def _host_is_official(host: str, official_domains) -> bool:
+    return any(
+        host == official or host.endswith("." + official)
+        for official in official_domains
+    )
+
+
+def _blocklist_signal(host: str):
+    for domain in CONFIRMED_SCAM_DOMAINS:
+        if host == domain or host.endswith("." + domain):
+            return "blocklist_d17"
+    return None
+
+
+def _tn_brand_match(parsed: dict) -> bool:
+    host = parsed["host"]
+    tokens = _host_tokens(host)
+    has_lure = _has_lure_word(parsed, TN_LURE_WORDS)
+    for brand in TN_BRANDS:
+        if _host_is_official(host, brand["official"]):
+            continue
+        matched = any(
+            _keyword_in_token(token, keyword, brand["short"])
+            for token in tokens
+            for keyword in brand["keywords"]
+        )
+        if not matched:
+            for phrase in brand.get("phrases", ()):
+                if _phrase_in_tokens(tokens, phrase):
+                    matched = True
+                    break
+        if not matched:
+            continue
+        if brand["short"] and not has_lure:
+            continue
+        return True
+    return False
+
+
+def _has_brand_or_lure(parsed: dict, signals) -> bool:
+    if set(signals) & BRAND_PRESENCE_SIGNALS:
+        return True
+    if _blocklist_signal(parsed["host"]):
+        return True
+    if _tn_brand_match(parsed):
+        return True
+    tokens = _host_tokens(parsed["host"])
+    for brand in BRAND_DOMAINS:
+        if any(brand in _leet_variants(token) for token in tokens):
+            return True
+    return _has_lure_word(parsed, AGE_LURE_WORDS)
+
+
 def _detect_signals(parsed: dict) -> list:
     host = parsed["host"]
     labels = host.split(".")
     path_lower = parsed["path"].lower()
     full_url = parsed["url"]
     found = set()
+
+    blocklist_signal = _blocklist_signal(host)
+    if blocklist_signal:
+        found.add(blocklist_signal)
+    if _tn_brand_match(parsed):
+        found.add("tunisian_brand_lookalike")
 
     if _is_ip_host(host):
         found.add("ip_address_host")
@@ -624,12 +931,69 @@ def analyze_link(url) -> dict:
         verdict = "LOOKS_SAFE"
         score = 0
 
+    registered_domain = _domain_info(parsed["host"])[0]
+
+    try:
+        reputation_result = reputation.check_reputation(
+            parsed["url"], registered_domain
+        )
+    except Exception:
+        reputation_result = {"malicious": False, "sources": []}
+
+    if isinstance(reputation_result, dict) and reputation_result.get("malicious"):
+        rep_signals = []
+        for source in reputation_result.get("sources") or []:
+            signal = REPUTATION_SIGNALS.get(source)
+            if signal and signal not in rep_signals:
+                rep_signals.append(signal)
+        if not rep_signals:
+            rep_signals.append("reputation_known_scam")
+        for signal in rep_signals:
+            if signal not in signals:
+                signals.append(signal)
+        verdict = "SCAM"
+        score = max(score, SCAM_THRESHOLD)
+
+    try:
+        age_days = reputation.get_domain_age_days(registered_domain)
+    except Exception:
+        age_days = None
+
+    if isinstance(age_days, int):
+        brand_or_lure = _has_brand_or_lure(parsed, signals)
+        if age_days < 7 and brand_or_lure:
+            if "new_domain" not in signals:
+                signals.append("new_domain")
+            verdict = "SCAM"
+            score = max(score, SCAM_THRESHOLD)
+        elif age_days < 30 and (signals or brand_or_lure):
+            if "new_domain" not in signals:
+                signals.append("new_domain")
+            if verdict == "LOOKS_SAFE":
+                verdict = "SUSPICIOUS"
+            elif verdict == "SUSPICIOUS":
+                verdict = "SCAM"
+            if verdict == "SCAM":
+                score = max(score, SCAM_THRESHOLD)
+            else:
+                score = max(score, SUSPICIOUS_THRESHOLD)
+
+    if verdict == "SCAM":
+        score = min(100, max(score, SCAM_THRESHOLD))
+    elif verdict == "SUSPICIOUS":
+        score = min(69, max(score, SUSPICIOUS_THRESHOLD))
+    else:
+        score = 0
+
+    signal_set = set(signals)
+    ordered_signals = [signal for signal in SIGNAL_ORDER if signal in signal_set]
+
     result = {
         "url": parsed["url"],
         "domain": parsed["host"],
         "risk_score": int(score),
         "verdict": verdict,
-        "signals": signals,
+        "signals": ordered_signals,
     }
     result["reasons"] = compose_link_result(result, "en")["reasons"]
     return result
