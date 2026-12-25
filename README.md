@@ -26,7 +26,7 @@ Phases 0-11 are ready:
 - Phase 10 — Strong link protection: D17 blocklist, Tunisian brand checks, reputation databases, and domain age intelligence
 - Phase 11 — Design polish: upgraded landing hero, tappable demo examples, verdict screen polish, micro-interactions, dark mode, toast notifications, inline empty-state illustrations, footer, and PWA install prompt
 
-260 tests are passing.
+269 tests are passing.
 
 ## Run locally
 

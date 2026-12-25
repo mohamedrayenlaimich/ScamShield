@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#14532D">
-  <meta name="description" content="ScamShield Family - before you click, ask the Shield.">
+  <meta name="description" content="ScamShield Family - before you click, ask the Shield." data-i18n-content="metaDescription">
   <title>ScamShield</title>
   <link rel="manifest" href="/app/manifest.webmanifest">
   <script>
@@ -108,6 +108,11 @@
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 6l12 12M18 6 6 18"/>
     </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <circle cx="5" cy="12" r="1.8"/>
+      <circle cx="12" cy="12" r="1.8"/>
+      <circle cx="19" cy="12" r="1.8"/>
+    </symbol>
   </svg>
 
   <div id="app-shell">
@@ -118,13 +123,13 @@
         </span>
         <span class="brand-copy">
           <span class="brand-name">ScamShield</span>
-          <span class="brand-sub">Family</span>
+          <span class="brand-sub" data-i18n="brandFamily">Family</span>
         </span>
       </div>
 
       <p class="sidebar-tagline" data-i18n="tagline">Before you click, ask the Shield.</p>
 
-      <nav class="app-nav" aria-label="Main">
+      <nav class="app-nav" aria-label="Main" data-i18n-aria-label="navMainLabel">
         <button id="nav-home" class="nav-btn nav-primary" type="button" aria-current="page">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg>
           <span data-i18n="navHome">Home</span>
@@ -153,6 +158,11 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
           <span data-i18n="navPrivacy">Privacy</span>
         </button>
+        <button id="nav-more" class="nav-btn nav-more-btn" type="button" aria-haspopup="dialog"
+          aria-controls="more-sheet" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"></use></svg>
+          <span data-i18n="moreTitle">More</span>
+        </button>
       </nav>
 
       <div class="sidebar-tools">
@@ -169,10 +179,10 @@
         </button>
       </div>
 
-      <nav class="language-bar desktop-language" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
-        <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false">Derja</button>
+      <nav class="language-bar desktop-language" aria-label="Language" data-i18n-aria-label="languageLabel">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" data-i18n="langEnglish">English</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" data-i18n="langFrench">Français</button>
+        <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false" data-i18n="langDerja">Derja</button>
       </nav>
 
       <p class="sidebar-note">
@@ -200,10 +210,10 @@
             <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"></use></svg>
           </button>
         </div>
-        <nav class="language-bar mobile-language" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
-          <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false">Derja</button>
+        <nav class="language-bar mobile-language" aria-label="Language" data-i18n-aria-label="languageLabel">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" data-i18n="langEnglish">English</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" data-i18n="langFrench">Français</button>
+          <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false" data-i18n="langDerja">Derja</button>
         </nav>
       </header>
 
@@ -939,6 +949,51 @@
         <p class="footer-line" data-i18n="footerMade">Made to protect families.</p>
         <button id="btn-footer-privacy" class="footer-link" type="button" data-i18n="footerPrivacy">Privacy</button>
       </footer>
+    </div>
+  </div>
+
+  <div id="more-sheet" class="more-sheet" hidden>
+    <div class="more-sheet-backdrop" data-more-close></div>
+    <div id="more-sheet-panel" class="more-sheet-panel" role="dialog" aria-modal="true"
+      aria-labelledby="more-sheet-title">
+      <div class="more-sheet-head">
+        <h2 id="more-sheet-title" data-i18n="moreTitle">More</h2>
+        <button id="btn-more-close" class="theme-toggle sheet-close" type="button" aria-label="Close"
+          data-i18n-aria-label="moreClose" data-more-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <nav class="more-sheet-nav" aria-label="More navigation" data-i18n-aria-label="moreNavLabel">
+        <button id="more-community" class="more-nav-btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-community"></use></svg>
+          <span data-i18n="navCommunity">Community</span>
+        </button>
+        <button id="more-emergency" class="more-nav-btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-emergency"></use></svg>
+          <span data-i18n="navEmergency">Emergency</span>
+        </button>
+        <button id="more-privacy" class="more-nav-btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+          <span data-i18n="navPrivacy">Privacy</span>
+        </button>
+      </nav>
+      <div class="more-sheet-tools">
+        <p class="more-sheet-label" data-i18n="languageLabel">Language</p>
+        <nav class="language-bar more-language" aria-label="Language" data-i18n-aria-label="languageLabel">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true"
+            data-i18n="langEnglish">English</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false"
+            data-i18n="langFrench">Français</button>
+          <button type="button" class="lang-btn" data-lang="derja" aria-pressed="false"
+            data-i18n="langDerja">Derja</button>
+        </nav>
+        <button class="theme-toggle sheet-theme js-theme-toggle" type="button" aria-pressed="false"
+          aria-label="Dark mode" data-i18n-aria-label="themeToggle">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <span data-i18n="themeToggle">Dark mode</span>
+        </button>
+      </div>
     </div>
   </div>
 

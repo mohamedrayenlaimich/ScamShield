@@ -1,5 +1,8 @@
 SIGNAL_PRIORITY = (
     "code_request",
+    "qr_money_request",
+    "investment_scam",
+    "job_task_scam",
     "payment_request",
     "gift_card_crypto",
     "impersonation_bank",
@@ -82,6 +85,9 @@ SAFE_REASONS = {
 SIGNAL_REASONS = {
     "en": {
         "code_request": "Someone is asking for a code or password. Real banks never ask for this.",
+        "qr_money_request": "The message asks you to scan a QR code and send money. That is a strong scam sign.",
+        "investment_scam": "The message promises fast guaranteed profit. Real investments never guarantee profit.",
+        "job_task_scam": "The message offers easy money for tasks or a job but asks you to pay first. Real jobs never ask you to pay first.",
         "payment_request": "Someone is asking you to pay or send money.",
         "gift_card_crypto": "Someone wants payment by gift card or crypto. Scammers love this.",
         "impersonation_bank": "Someone pretends to be your bank or a security team.",
@@ -96,6 +102,9 @@ SIGNAL_REASONS = {
     },
     "fr": {
         "code_request": "Quelqu'un demande un code ou un mot de passe. Une vraie banque ne demande jamais ça.",
+        "qr_money_request": "Le message vous demande de scanner un code QR et d'envoyer de l'argent. C'est un signe d'arnaque fort.",
+        "investment_scam": "Le message promet un gain rapide garanti. Un vrai investissement ne garantit jamais le gain.",
+        "job_task_scam": "Le message propose de l'argent facile pour des tâches ou un emploi mais demande de payer d'abord. Un vrai travail ne demande jamais de payer d'abord.",
         "payment_request": "Quelqu'un vous demande de payer ou d'envoyer de l'argent.",
         "gift_card_crypto": "Quelqu'un veut un paiement par carte cadeau ou crypto. Les arnaqueurs adorent ça.",
         "impersonation_bank": "Quelqu'un se fait passer pour votre banque ou pour la sécurité.",
@@ -110,6 +119,9 @@ SIGNAL_REASONS = {
     },
     "derja": {
         "code_request": "7ad yatlob menek code wala mot de passe. El bank el 7a9i9i 3omrou ma yatlob hadha.",
+        "qr_money_request": "El message yatlob menek tscan code QR w tsifet flous. Hadha signe 9wi mte3 scam.",
+        "investment_scam": "El message y9oul profit rapide w garanti. El investissement el 7a9i9i 3omrou ma yadhmen profit.",
+        "job_task_scam": "El message y9oul flous sAhla b khedma wala taches ama yatlob menek tkhalles 9bal. El khedma el 7a9i9ia 3omrou ma tatlob khlas 9bal.",
         "payment_request": "7ad yatlob menek tkhalles wala tsifet flous.",
         "gift_card_crypto": "7ad yheb khlas b'carte cadeau wala crypto. El scammers y7ebbou hadha.",
         "impersonation_bank": "7ad y3amel rou7ou bank mte3ek wala equipe securite.",

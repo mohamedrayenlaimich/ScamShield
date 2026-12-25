@@ -27,16 +27,16 @@
     derja: "ar-TN"
   };
 
-  var VERDICT_WORDS = {
-    en: { SCAM: "SCAM", SUSPICIOUS: "BE CAREFUL", LOOKS_SAFE: "NO OBVIOUS SIGNS" },
-    fr: { SCAM: "ARNAQUE", SUSPICIOUS: "ATTENTION", LOOKS_SAFE: "AUCUN SIGNE ÉVIDENT" },
-    derja: { SCAM: "SCAM", SUSPICIOUS: "RAD BALAK", LOOKS_SAFE: "MA TBAYNCH 3ALAMA" }
+  var VERDICT_WORD_KEYS = {
+    SCAM: "verdictWordScam",
+    SUSPICIOUS: "verdictWordSuspicious",
+    LOOKS_SAFE: "verdictWordSafe"
   };
 
-  var LINK_VERDICT_WORDS = {
-    en: { SCAM: "Danger", SUSPICIOUS: "Be careful", LOOKS_SAFE: "No obvious signs" },
-    fr: { SCAM: "Dangereux", SUSPICIOUS: "Attention", LOOKS_SAFE: "Aucun signe évident" },
-    derja: { SCAM: "Khatar", SUSPICIOUS: "Rad balak", LOOKS_SAFE: "Ma tbanch 3alama" }
+  var LINK_VERDICT_WORD_KEYS = {
+    SCAM: "linkVerdictScam",
+    SUSPICIOUS: "linkVerdictSuspicious",
+    LOOKS_SAFE: "linkVerdictSafe"
   };
 
   var TRANSLATIONS = {
@@ -251,7 +251,23 @@
       toastClose: "Close",
       toastFamilyAlert: "Family alert opened. Call them on a number you know.",
       toastReportSent: "Thank you. Your report was sent with no personal data.",
-      toastInstalled: "ScamShield is installed."
+      toastInstalled: "ScamShield is installed.",
+      brandFamily: "Family",
+      metaDescription: "ScamShield Family - before you click, ask the Shield.",
+      navMainLabel: "Main navigation",
+      languageLabel: "Language",
+      langEnglish: "English",
+      langFrench: "Français",
+      langDerja: "Derja",
+      moreTitle: "More",
+      moreClose: "Close",
+      moreNavLabel: "More navigation",
+      verdictWordScam: "SCAM",
+      verdictWordSuspicious: "BE CAREFUL",
+      verdictWordSafe: "NO OBVIOUS SIGNS",
+      linkVerdictScam: "Danger",
+      linkVerdictSuspicious: "Be careful",
+      linkVerdictSafe: "No obvious signs"
     },
     fr: {
       tagline: "Avant de cliquer, demandez au Bouclier.",
@@ -464,7 +480,23 @@
       toastClose: "Fermer",
       toastFamilyAlert: "Alerte familiale ouverte. Appelez votre proche sur un numéro que vous connaissez.",
       toastReportSent: "Merci. Votre signalement a été envoyé sans donnée personnelle.",
-      toastInstalled: "ScamShield est installé."
+      toastInstalled: "ScamShield est installé.",
+      brandFamily: "Famille",
+      metaDescription: "ScamShield Family - avant de cliquer, demandez au Bouclier.",
+      navMainLabel: "Navigation principale",
+      languageLabel: "Langue",
+      langEnglish: "English",
+      langFrench: "Français",
+      langDerja: "Derja",
+      moreTitle: "Plus",
+      moreClose: "Fermer",
+      moreNavLabel: "Plus de navigation",
+      verdictWordScam: "ARNAQUE",
+      verdictWordSuspicious: "ATTENTION",
+      verdictWordSafe: "AUCUN SIGNE ÉVIDENT",
+      linkVerdictScam: "Dangereux",
+      linkVerdictSuspicious: "Attention",
+      linkVerdictSafe: "Aucun signe évident"
     },
     derja: {
       tagline: "9bal ma tnzel, se2el el Shield.",
@@ -677,7 +709,23 @@
       toastClose: "Sekker",
       toastFamilyAlert: "L'alerte mte3 3ayltik t7allet. 3ayet lihom 3al numero enti ta3rfou.",
       toastReportSent: "Chokran. El rapport tsifet bla hatta donnee personnelle.",
-      toastInstalled: "ScamShield tsajel."
+      toastInstalled: "ScamShield tsajel.",
+      brandFamily: "3ayla",
+      metaDescription: "ScamShield Family - 9bal ma tnzel, se2el el Shield.",
+      navMainLabel: "El menu el ra2issi",
+      languageLabel: "Lougha",
+      langEnglish: "English",
+      langFrench: "Français",
+      langDerja: "Derja",
+      moreTitle: "Aktar",
+      moreClose: "Sekker",
+      moreNavLabel: "Navigation aktar",
+      verdictWordScam: "SCAM",
+      verdictWordSuspicious: "RAD BALAK",
+      verdictWordSafe: "MA TBAYNCH 3ALAMA",
+      linkVerdictScam: "Khatar",
+      linkVerdictSuspicious: "Rad balak",
+      linkVerdictSafe: "Ma tbanch 3alama"
     }
   };
 
@@ -685,6 +733,9 @@
     lang: "en",
     theme: "light",
     lastResult: null,
+    lastResultLang: null,
+    lastCheck: null,
+    languageRefreshId: 0,
     photoObjectUrl: null,
     deviceId: null,
     familyStatus: null,
@@ -744,6 +795,16 @@
       return pack[key];
     }
     return TRANSLATIONS.en[key] || key;
+  }
+
+  function verdictWordFor(verdict) {
+    var key = VERDICT_WORD_KEYS[verdict];
+    return key ? t(key) : String(verdict || "");
+  }
+
+  function linkVerdictWordFor(verdict) {
+    var key = LINK_VERDICT_WORD_KEYS[verdict];
+    return key ? t(key) : String(verdict || "");
   }
 
   function loadSavedLanguage() {
@@ -980,6 +1041,14 @@
     });
   }
 
+  var MORE_NAV_BY_SCREEN = {
+    "screen-community": "more-community",
+    "screen-emergency": "more-emergency",
+    "screen-privacy": "more-privacy"
+  };
+
+  var lastFocusedBeforeSheet = null;
+
   function setNavActive(screenId) {
     var activeId = NAV_BY_SCREEN[screenId] || "";
     var buttons = document.querySelectorAll(".nav-btn");
@@ -990,6 +1059,136 @@
         buttons[i].removeAttribute("aria-current");
       }
     }
+    var moreActiveId = MORE_NAV_BY_SCREEN[screenId] || "";
+    var moreButtons = document.querySelectorAll(".more-nav-btn");
+    for (var j = 0; j < moreButtons.length; j += 1) {
+      if (moreButtons[j].id === moreActiveId) {
+        moreButtons[j].setAttribute("aria-current", "page");
+      } else {
+        moreButtons[j].removeAttribute("aria-current");
+      }
+    }
+    var moreToggle = byId("nav-more");
+    if (moreToggle) {
+      moreToggle.classList.toggle("has-active", !!moreActiveId);
+    }
+  }
+
+  function openMoreSheet() {
+    var sheet = byId("more-sheet");
+    var moreButton = byId("nav-more");
+    if (!sheet || !moreButton) {
+      return;
+    }
+    lastFocusedBeforeSheet = document.activeElement;
+    sheet.hidden = false;
+    moreButton.setAttribute("aria-expanded", "true");
+    document.body.classList.add("sheet-open");
+    var first = sheet.querySelector(".more-nav-btn") || sheet.querySelector(".sheet-close");
+    if (first && typeof first.focus === "function") {
+      first.focus();
+    }
+  }
+
+  function closeMoreSheet(restoreFocus) {
+    var sheet = byId("more-sheet");
+    var moreButton = byId("nav-more");
+    if (!sheet || sheet.hidden) {
+      return;
+    }
+    sheet.hidden = true;
+    if (moreButton) {
+      moreButton.setAttribute("aria-expanded", "false");
+    }
+    document.body.classList.remove("sheet-open");
+    var target = restoreFocus ? lastFocusedBeforeSheet : null;
+    lastFocusedBeforeSheet = null;
+    if (target && typeof target.focus === "function") {
+      target.focus();
+    } else if (restoreFocus && moreButton && typeof moreButton.focus === "function") {
+      moreButton.focus();
+    }
+  }
+
+  function handleMoreSheetKeydown(event) {
+    var sheet = byId("more-sheet");
+    if (!sheet || sheet.hidden) {
+      return;
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMoreSheet(true);
+      return;
+    }
+    if (event.key !== "Tab") {
+      return;
+    }
+    var panel = byId("more-sheet-panel");
+    if (!panel) {
+      return;
+    }
+    var focusable = panel.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function bindMoreSheet() {
+    var moreButton = byId("nav-more");
+    var sheet = byId("more-sheet");
+    if (!moreButton || !sheet) {
+      return;
+    }
+    moreButton.addEventListener("click", function () {
+      if (sheet.hidden) {
+        openMoreSheet();
+      } else {
+        closeMoreSheet(true);
+      }
+    });
+    sheet.querySelectorAll("[data-more-close]").forEach(function (node) {
+      node.addEventListener("click", function () {
+        closeMoreSheet(true);
+      });
+    });
+    var moreCommunity = byId("more-community");
+    if (moreCommunity) {
+      moreCommunity.addEventListener("click", function () {
+        closeMoreSheet(false);
+        openCommunity();
+      });
+    }
+    var moreEmergency = byId("more-emergency");
+    if (moreEmergency) {
+      moreEmergency.addEventListener("click", function () {
+        closeMoreSheet(false);
+        openEmergency();
+      });
+    }
+    var morePrivacy = byId("more-privacy");
+    if (morePrivacy) {
+      morePrivacy.addEventListener("click", function () {
+        closeMoreSheet(false);
+        openPrivacy();
+      });
+    }
+    sheet.addEventListener("keydown", handleMoreSheetKeydown);
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 768 && !sheet.hidden) {
+        closeMoreSheet(false);
+      }
+    });
   }
 
   function showScreen(id) {
@@ -1038,6 +1237,11 @@
       ariaNodes[a].setAttribute("aria-label", t(ariaNodes[a].dataset.i18nAriaLabel));
     }
 
+    var contentNodes = document.querySelectorAll("[data-i18n-content]");
+    for (var c = 0; c < contentNodes.length; c += 1) {
+      contentNodes[c].setAttribute("content", t(contentNodes[c].dataset.i18nContent));
+    }
+
     var warnings = document.querySelectorAll(".form-warning");
     for (var k = 0; k < warnings.length; k += 1) {
       if (!warnings[k].hidden && warnings[k].dataset.warningKey) {
@@ -1065,6 +1269,9 @@
 
     if (state.lastResult) {
       renderVerdict(state.lastResult, true);
+      if (state.lastResultLang && state.lastResultLang !== state.lang) {
+        refreshVerdictLanguage();
+      }
     }
     if (state.familyResult) {
       renderFamilyResult();
@@ -1111,6 +1318,9 @@
   function goHome() {
     stopSpeaking();
     state.lastResult = null;
+    state.lastResultLang = null;
+    state.lastCheck = null;
+    state.languageRefreshId += 1;
     clearWarnings();
     var verdict = byId("screen-verdict");
     VERDICT_CLASSES.forEach(function (name) {
@@ -1215,8 +1425,7 @@
       screen.classList.add("verdict-safe");
     }
 
-    var wordPack = VERDICT_WORDS[state.lang] || VERDICT_WORDS.en;
-    byId("verdict-word").textContent = wordPack[data.verdict] || data.verdict;
+    byId("verdict-word").textContent = verdictWordFor(data.verdict);
     byId("verdict-headline").textContent = data.headline;
 
     var iconUse = byId("verdict-banner-icon-use");
@@ -1261,14 +1470,13 @@
     linksList.textContent = "";
     var links = Array.isArray(data.links_checked) ? data.links_checked : [];
     if (links.length > 0) {
-      var linkLabels = LINK_VERDICT_WORDS[state.lang] || LINK_VERDICT_WORDS.en;
       links.forEach(function (item) {
         if (!item || typeof item !== "object") {
           return;
         }
         var li = document.createElement("li");
         var name = item.domain || item.url || "";
-        var label = linkLabels[item.verdict] || String(item.verdict || "");
+        var label = linkVerdictWordFor(item.verdict);
         li.textContent = name + " — " + label;
         linksList.appendChild(li);
       });
@@ -1290,20 +1498,90 @@
     }
   }
 
-  function showVerdict(data) {
+  function showVerdict(data, resultLang) {
     if (!isValidResult(data)) {
       showError();
       return;
     }
     state.lastResult = data;
+    state.lastResultLang = resultLang || state.lang;
     state.checkedSteps = [];
     renderVerdict(data);
+    if (state.lastResultLang !== state.lang) {
+      refreshVerdictLanguage();
+    }
   }
 
   function showError() {
     stopSpeaking();
     state.lastResult = null;
+    state.lastResultLang = null;
+    state.lastCheck = null;
+    state.languageRefreshId += 1;
     showScreen("screen-error");
+  }
+
+  function parseJsonResponse(response) {
+    if (!response.ok) {
+      var error = new Error(String(response.status));
+      error.status = response.status;
+      throw error;
+    }
+    return response.json();
+  }
+
+  function requestForCheck(check, lang) {
+    if (!check) {
+      return null;
+    }
+    if (check.kind === "text") {
+      return postJson("/check/text", {
+        text: check.text,
+        sender: check.sender,
+        language: lang
+      });
+    }
+    if (check.kind === "link") {
+      return postJson("/check/link", { url: check.url, language: lang });
+    }
+    if (check.kind === "image" && check.file) {
+      var formData = new FormData();
+      formData.append("file", check.file);
+      formData.append("language", lang);
+      return window.fetch("/check/image", { method: "POST", body: formData }).then(parseJsonResponse);
+    }
+    return null;
+  }
+
+  function refreshVerdictLanguage() {
+    if (!state.lastResult || !state.lastCheck) {
+      return;
+    }
+    if (state.lastResultLang === state.lang) {
+      return;
+    }
+    var targetLang = state.lang;
+    var token = state.languageRefreshId + 1;
+    state.languageRefreshId = token;
+    var request = requestForCheck(state.lastCheck, targetLang);
+    if (!request) {
+      return;
+    }
+    request
+      .then(function (data) {
+        if (token !== state.languageRefreshId || state.lang !== targetLang) {
+          return;
+        }
+        if (!isValidResult(data)) {
+          return;
+        }
+        state.lastResult = data;
+        state.lastResultLang = targetLang;
+        renderVerdict(data, true);
+      })
+      .catch(function () {
+        /* keep the previous verdict if the language refresh fails */
+      });
   }
 
   function setBusy(busy) {
@@ -1326,25 +1604,11 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       })
-      .then(function (response) {
-        if (!response.ok) {
-          var error = new Error("Request failed");
-          error.status = response.status;
-          throw error;
-        }
-        return response.json();
-      });
+      .then(parseJsonResponse);
   }
 
   function getJson(url) {
-    return window.fetch(url).then(function (response) {
-      if (!response.ok) {
-        var error = new Error("Request failed");
-        error.status = response.status;
-        throw error;
-      }
-      return response.json();
-    });
+    return window.fetch(url).then(parseJsonResponse);
   }
 
   function setFamilyBusy(busy) {
@@ -1589,15 +1853,21 @@
       return;
     }
 
+    var lang = state.lang;
+    state.lastCheck = {
+      kind: "text",
+      text: text,
+      sender: sender && sender.trim() ? sender.trim() : null
+    };
     setBusy(true);
     showLoading();
     postJson("/check/text", {
       text: text,
-      sender: sender && sender.trim() ? sender.trim() : null,
-      language: state.lang
+      sender: state.lastCheck.sender,
+      language: lang
     })
       .then(function (data) {
-        showVerdict(data);
+        showVerdict(data, lang);
       })
       .catch(function (error) {
         if (error && error.status === 429) {
@@ -1624,11 +1894,13 @@
       return;
     }
 
+    var lang = state.lang;
+    state.lastCheck = { kind: "link", url: url };
     setBusy(true);
     showLoading();
-    postJson("/check/link", { url: url, language: state.lang })
+    postJson("/check/link", { url: url, language: lang })
       .then(function (data) {
-        showVerdict(data);
+        showVerdict(data, lang);
       })
       .catch(function (error) {
         if (error && error.status === 429) {
@@ -1718,24 +1990,19 @@
       return;
     }
 
+    var lang = state.lang;
+    state.lastCheck = { kind: "image", file: file };
     var formData = new FormData();
     formData.append("file", file);
-    formData.append("language", state.lang);
+    formData.append("language", lang);
 
     setBusy(true);
     showLoading();
     window
       .fetch("/check/image", { method: "POST", body: formData })
-      .then(function (response) {
-        if (!response.ok) {
-          var error = new Error("Request failed");
-          error.status = response.status;
-          throw error;
-        }
-        return response.json();
-      })
+      .then(parseJsonResponse)
       .then(function (data) {
-        showVerdict(data);
+        showVerdict(data, lang);
       })
       .catch(function (error) {
         if (error && error.status === 429) {
@@ -1778,8 +2045,7 @@
   }
 
   function answerLabel(answer) {
-    var pack = VERDICT_WORDS[state.lang] || VERDICT_WORDS.en;
-    return pack[answer] || String(answer || "");
+    return verdictWordFor(answer);
   }
 
   function renderTrainingStats() {
@@ -2221,6 +2487,8 @@
     document.querySelectorAll(".js-theme-toggle").forEach(function (button) {
       button.addEventListener("click", toggleTheme);
     });
+
+    bindMoreSheet();
 
     document.querySelectorAll("[data-demo]").forEach(function (button) {
       button.addEventListener("click", function () {
