@@ -3,10 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#14532D">
   <meta name="description" content="ScamShield Family - before you click, ask the Shield.">
   <title>ScamShield</title>
   <link rel="manifest" href="/app/manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("scamshield_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="/app/style.css">
 </head>
 <body>
@@ -81,6 +94,20 @@
       <circle cx="12" cy="12" r="9"/>
       <path d="m6 6 12 12"/>
     </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+    </symbol>
+    <symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/>
+      <path d="M4 17v3h16v-3"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
   </svg>
 
   <div id="app-shell">
@@ -128,6 +155,20 @@
         </button>
       </nav>
 
+      <div class="sidebar-tools">
+        <button class="theme-toggle sidebar-toggle js-theme-toggle" type="button" aria-pressed="false"
+          aria-label="Dark mode" data-i18n-aria-label="themeToggle">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <span data-i18n="themeToggle">Dark mode</span>
+        </button>
+        <button class="theme-toggle sidebar-toggle js-install" type="button" aria-label="Install app"
+          data-i18n-aria-label="btnInstall" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-install"></use></svg>
+          <span data-i18n="btnInstall">Install app</span>
+        </button>
+      </div>
+
       <nav class="language-bar desktop-language" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
         <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
@@ -148,6 +189,17 @@
           </span>
           <span class="brand-name">ScamShield</span>
         </div>
+        <div class="topbar-tools">
+          <button class="theme-toggle js-install" type="button" aria-label="Install app"
+            data-i18n-aria-label="btnInstall" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-install"></use></svg>
+          </button>
+          <button class="theme-toggle js-theme-toggle" type="button" aria-pressed="false"
+            aria-label="Dark mode" data-i18n-aria-label="themeToggle">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+        </div>
         <nav class="language-bar mobile-language" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">Français</button>
@@ -160,23 +212,93 @@
           <div class="hero-panel">
             <div class="hero-content">
               <p class="eyebrow hero-eyebrow" data-i18n="homeEyebrow">FREE FAMILY SCAM CHECKER</p>
-              <h1 class="tagline hero-heading" data-i18n="tagline">Before you click, ask the Shield.</h1>
-              <h2 id="home-title" class="hero-title" data-i18n="homeTitle">What do you want to check?</h2>
-              <p class="home-note hero-note" data-i18n="homeNote">Free and private. No account needed.</p>
+              <h1 class="hero-heading hero-title-main" data-i18n="heroHeadline">Check before you click.</h1>
+              <h2 id="home-title" class="visually-hidden" data-i18n="homeTitle">What do you want to check?</h2>
+              <p class="hero-subline" data-i18n="heroSubline">Paste a message, link, or screenshot and see clearly if it looks like a scam — in seconds.</p>
               <button id="btn-check-message" class="huge-btn hero-cta" type="button">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"></use></svg>
-                <span data-i18n="btnMessage">Check a message</span>
+                <span data-i18n="heroCta">Check a message now</span>
               </button>
+              <ul class="hero-trust" aria-label="Trust" data-i18n-aria-label="trustLabel">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span data-i18n="trustFree">Free</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+                  <span data-i18n="trustNoAccount">No account</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"></use></svg>
+                  <span data-i18n="trustNoScreenshots">Screenshots never stored</span>
+                </li>
+              </ul>
             </div>
             <div class="hero-art" aria-hidden="true">
+              <div class="hero-art-glow"></div>
               <svg class="hero-shield" viewBox="0 0 180 200" role="img">
-                <circle cx="90" cy="100" r="82" fill="rgba(255,255,255,0.10)"/>
-                <circle cx="90" cy="100" r="64" fill="rgba(255,255,255,0.10)"/>
-                <path d="M90 28 L146 50 V104 C146 141 123 168 90 180 C57 168 34 141 34 104 V50 Z" fill="#FAF6EE"/>
+                <defs>
+                  <linearGradient id="hero-shield-fill" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#E2F2E6"/>
+                  </linearGradient>
+                  <linearGradient id="hero-shield-halo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="90" cy="100" r="84" fill="url(#hero-shield-halo)"/>
+                <circle cx="90" cy="100" r="64" fill="url(#hero-shield-halo)"/>
+                <path d="M90 28 L146 50 V104 C146 141 123 168 90 180 C57 168 34 141 34 104 V50 Z" fill="url(#hero-shield-fill)"/>
                 <path d="M64 100 L82 118 L118 78" fill="none" stroke="#166534" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
           </div>
+
+          <section class="demo-section" aria-labelledby="demo-title">
+            <div class="section-heading">
+              <h2 id="demo-title" class="section-title" data-i18n="demoTitle">Try an example</h2>
+              <p class="section-sub" data-i18n="demoIntro">Tap one to see a verdict in 5 seconds. These examples are invented.</p>
+            </div>
+            <div class="demo-grid">
+              <button class="demo-card demo-scam" type="button" data-demo="bank">
+                <span class="demo-badge" data-i18n="demoBadgeScam">SCAM</span>
+                <span class="demo-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"></use></svg>
+                </span>
+                <span class="demo-title" data-i18n="demoBankTitle">Bank code scam</span>
+                <span class="demo-preview" data-i18n="demoBankPreview">“Send us the SMS code to unlock your account.”</span>
+                <span class="demo-run">
+                  <span data-i18n="demoRunHint">Tap to check</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </span>
+              </button>
+              <button class="demo-card demo-scam" type="button" data-demo="family">
+                <span class="demo-badge" data-i18n="demoBadgeScam">SCAM</span>
+                <span class="demo-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-family"></use></svg>
+                </span>
+                <span class="demo-title" data-i18n="demoFamilyTitle">Family money scam</span>
+                <span class="demo-preview" data-i18n="demoFamilyPreview">“Mom, new number, send money for the hospital.”</span>
+                <span class="demo-run">
+                  <span data-i18n="demoRunHint">Tap to check</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </span>
+              </button>
+              <button class="demo-card demo-safe" type="button" data-demo="safe">
+                <span class="demo-badge demo-badge-safe" data-i18n="demoBadgeSafe">LOOKS SAFE</span>
+                <span class="demo-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-check"></use></svg>
+                </span>
+                <span class="demo-title" data-i18n="demoSafeTitle">Safe family message</span>
+                <span class="demo-preview" data-i18n="demoSafePreview">“Bonjour, c'est ta fille. Je suis bien arrivée.”</span>
+                <span class="demo-run">
+                  <span data-i18n="demoRunHint">Tap to check</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </span>
+              </button>
+            </div>
+          </section>
 
           <div class="quick-section">
             <h2 class="section-title" data-i18n="quickActionsTitle">Choose how to check</h2>
@@ -377,6 +499,11 @@
           <p id="wakeup-note" class="loading-note" data-i18n="wakeupNote">
             One moment... if the app is waking up, this can take up to a minute. Please wait.
           </p>
+          <div class="loading-skeleton" aria-hidden="true">
+            <span class="skeleton-bar"></span>
+            <span class="skeleton-bar skeleton-short"></span>
+            <span class="skeleton-bar"></span>
+          </div>
           <ol class="loading-steps">
             <li><span class="loading-dot" aria-hidden="true"></span><span data-i18n="loadingStep1">Reading the message...</span></li>
             <li><span class="loading-dot" aria-hidden="true"></span><span data-i18n="loadingStep2">Checking the link...</span></li>
@@ -400,10 +527,21 @@
         <section id="screen-verdict" class="screen verdict-screen" hidden aria-live="polite">
           <div class="verdict-banner">
             <span class="verdict-banner-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+              <svg class="icon" viewBox="0 0 24 24"><use id="verdict-banner-icon-use" href="#i-shield"></use></svg>
             </span>
             <p id="verdict-word" class="verdict-word"></p>
             <p id="verdict-headline" class="verdict-headline"></p>
+            <div class="severity-meter">
+              <div class="severity-head">
+                <span class="severity-label" data-i18n="riskLabel">Risk level</span>
+                <span id="verdict-level" class="severity-value"></span>
+              </div>
+              <div id="verdict-severity-track" class="severity-track" role="progressbar"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                aria-label="Risk level" data-i18n-aria-label="riskLabel">
+                <div id="verdict-severity-fill" class="severity-fill"></div>
+              </div>
+            </div>
           </div>
 
           <div class="verdict-grid">
@@ -552,8 +690,15 @@
           </div>
 
           <div id="family-not-configured" class="family-block panel empty-family" hidden>
-            <span class="family-avatar" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><use href="#i-family"></use></svg>
+            <span class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 180 120" role="img">
+                <circle class="empty-art-bg" cx="90" cy="60" r="52"/>
+                <circle class="empty-art-line" cx="70" cy="48" r="13"/>
+                <path class="empty-art-line" d="M48 88c0-12 10-22 22-22s22 10 22 22"/>
+                <circle class="empty-art-line" cx="112" cy="52" r="11"/>
+                <path class="empty-art-line" d="M94 88c0-10 8-18 18-18s18 8 18 18"/>
+                <path class="empty-art-accent" d="M128 24l4 8 9 1-6.5 6 1.5 9-8-4-8 4 1.5-9-6.5-6 9-1z"/>
+              </svg>
             </span>
             <p data-i18n="familyNotSet">No family member saved yet. Set up your trusted person now.</p>
             <button id="btn-family-start" class="huge-btn primary" type="button">
@@ -695,6 +840,11 @@
           </div>
 
           <div id="training-feedback" class="panel training-feedback" hidden>
+            <span class="training-result-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="check-path" d="m6 12.5 4 4L18 8"/>
+              </svg>
+            </span>
             <p id="training-result" class="training-result"></p>
             <p id="training-correct-answer" class="training-correct-answer"></p>
             <p id="training-explanation" class="training-explanation"></p>
@@ -784,8 +934,15 @@
           </div>
         </section>
       </main>
+
+      <footer class="app-footer">
+        <p class="footer-line" data-i18n="footerMade">Made to protect families.</p>
+        <button id="btn-footer-privacy" class="footer-link" type="button" data-i18n="footerPrivacy">Privacy</button>
+      </footer>
     </div>
   </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <script src="/app/app.js" defer></script>
 </body>

@@ -533,9 +533,10 @@ def test_frontend_family_js_contract():
     assert "tel:" in js
     assert "sms:?body=" in js
     assert "family-code" in js
-    assert js.count("localStorage.setItem") == 2
+    assert js.count("localStorage.setItem") == 3
     assert "localStorage.setItem(DEVICE_STORAGE_KEY" in js
     assert "localStorage.setItem(STORAGE_KEY" in js
+    assert "localStorage.setItem(THEME_STORAGE_KEY" in js
 
     # Alert button only appears for SCAM or SUSPICIOUS.
     assert 'FAMILY_VERDICTS = ["SCAM", "SUSPICIOUS"]' in js

@@ -11,7 +11,7 @@ voice. It never guarantees a message is safe: uncertainty means
 
 ## Status
 
-Phases 0-10 are ready:
+Phases 0-11 are ready:
 
 - Phase 0 — Foundations: FastAPI app, environment config, SQLite schema, health check
 - Phase 1 — Pattern Engine: deterministic scam rules and signals
@@ -24,6 +24,7 @@ Phases 0-10 are ready:
 - Phase 8 — Free deploy preparation: Neon Postgres support through `DATABASE_URL` (SQLite stays local), `render.yaml`, rate limiting, privacy page, and a wake-up loading screen (prepared, not deployed yet)
 - Phase 9 — Figma design system and responsive cream/green UI
 - Phase 10 — Strong link protection: D17 blocklist, Tunisian brand checks, reputation databases, and domain age intelligence
+- Phase 11 — Design polish: upgraded landing hero, tappable demo examples, verdict screen polish, micro-interactions, dark mode, toast notifications, inline empty-state illustrations, footer, and PWA install prompt
 
 260 tests are passing.
 

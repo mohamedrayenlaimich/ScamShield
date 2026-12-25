@@ -3,6 +3,14 @@
 
   var STORAGE_KEY = "scamshield_lang";
   var DEVICE_STORAGE_KEY = "scamshield_device_id";
+  var THEME_STORAGE_KEY = "scamshield_theme";
+  var EMPTY_ALERTS_SVG =
+    '<svg class="empty-art" viewBox="0 0 160 110" aria-hidden="true">' +
+    '<circle class="empty-art-bg" cx="80" cy="55" r="46"/>' +
+    '<rect class="empty-art-line" x="50" y="34" width="60" height="44" rx="9"/>' +
+    '<path class="empty-art-line" d="M60 50h40M60 62h26"/>' +
+    '<path class="empty-art-accent" d="M116 24l3.5 7 7.5 1-5.5 5 1.5 7.5-7-3.5-7 3.5 1.5-7.5-5.5-5 7.5-1z"/>' +
+    "</svg>";
   var DEVICE_ID_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
   var FAMILY_VERDICTS = ["SCAM", "SUSPICIOUS"];
   var MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -207,7 +215,43 @@
       emergencyBlockCard: "Block card",
       emergencyActionNote: "Use the phone number on the back of your bank card. Never call a number from the suspicious message.",
       learnProgressLabel: "Practice progress",
-      rateLimitMessage: "Too many checks in a short time. Please wait one minute and try again."
+      rateLimitMessage: "Too many checks in a short time. Please wait one minute and try again.",
+      heroHeadline: "Check before you click.",
+      heroSubline: "Paste a message, link, or screenshot and see clearly if it looks like a scam — in seconds.",
+      heroCta: "Check a message now",
+      trustLabel: "Good to know",
+      trustFree: "Free",
+      trustNoAccount: "No account",
+      trustNoScreenshots: "Screenshots never stored",
+      demoTitle: "Try an example",
+      demoIntro: "Tap one to see a verdict in 5 seconds. These examples are invented.",
+      demoBadgeScam: "SCAM",
+      demoBadgeSafe: "LOOKS SAFE",
+      demoBankTitle: "Bank code scam",
+      demoBankPreview: "“Send us the SMS code to unlock your account.”",
+      demoFamilyTitle: "Family money scam",
+      demoFamilyPreview: "“Mom, new number, send money for the hospital.”",
+      demoSafeTitle: "Safe family message",
+      demoSafePreview: "“Hi, this is your daughter. I am home safely.”",
+      demoRunHint: "Tap to check",
+      demoBankText: "URGENT: Your bank account is blocked. Send us the 6-digit code you received by SMS to unlock it now.",
+      demoBankSender: "Bank Security",
+      demoFamilyText: "Mom, it's me. I lost my phone, this is my new number. I need 300 DT urgently for the hospital. Don't tell Dad.",
+      demoFamilySender: "Unknown number",
+      demoSafeText: "Hi, this is your daughter. I arrived home safely. We will eat dinner at 7 like usual. See you soon!",
+      demoSafeSender: "Family",
+      riskLabel: "Risk level",
+      riskHigh: "High",
+      riskMedium: "Medium",
+      riskLow: "Low",
+      themeToggle: "Dark mode",
+      btnInstall: "Install app",
+      footerMade: "Made to protect families.",
+      footerPrivacy: "Privacy",
+      toastClose: "Close",
+      toastFamilyAlert: "Family alert opened. Call them on a number you know.",
+      toastReportSent: "Thank you. Your report was sent with no personal data.",
+      toastInstalled: "ScamShield is installed."
     },
     fr: {
       tagline: "Avant de cliquer, demandez au Bouclier.",
@@ -384,7 +428,43 @@
       emergencyBlockCard: "Bloquer la carte",
       emergencyActionNote: "Utilisez le numéro au dos de votre carte bancaire. N'appelez jamais un numéro écrit dans le message suspect.",
       learnProgressLabel: "Progression de l'entraînement",
-      rateLimitMessage: "Trop de vérifications en peu de temps. Attendez une minute puis réessayez."
+      rateLimitMessage: "Trop de vérifications en peu de temps. Attendez une minute puis réessayez.",
+      heroHeadline: "Vérifiez avant de cliquer.",
+      heroSubline: "Collez un message, un lien ou une capture d'écran et voyez clairement si cela ressemble à une arnaque — en quelques secondes.",
+      heroCta: "Vérifier un message maintenant",
+      trustLabel: "Bon à savoir",
+      trustFree: "Gratuit",
+      trustNoAccount: "Aucun compte",
+      trustNoScreenshots: "Captures jamais enregistrées",
+      demoTitle: "Essayez un exemple",
+      demoIntro: "Touchez-en un pour voir un verdict en 5 secondes. Ces exemples sont inventés.",
+      demoBadgeScam: "ARNAQUE",
+      demoBadgeSafe: "SEMBLE SÛR",
+      demoBankTitle: "Arnaque au code bancaire",
+      demoBankPreview: "« Envoyez-nous le code SMS pour débloquer votre compte. »",
+      demoFamilyTitle: "Arnaque à l'argent de la famille",
+      demoFamilyPreview: "« Maman, nouveau numéro, envoie de l'argent pour l'hôpital. »",
+      demoSafeTitle: "Message familial sûr",
+      demoSafePreview: "« Bonjour, c'est ta fille. Je suis bien arrivée. »",
+      demoRunHint: "Touchez pour vérifier",
+      demoBankText: "URGENT : Votre compte bancaire est bloqué. Envoyez-nous le code à 6 chiffres reçu par SMS pour le débloquer maintenant.",
+      demoBankSender: "Sécurité banque",
+      demoFamilyText: "Maman, c'est moi. J'ai perdu mon téléphone, c'est mon nouveau numéro. J'ai besoin de 300 DT tout de suite pour l'hôpital. Ne dis rien à Papa.",
+      demoFamilySender: "Numéro inconnu",
+      demoSafeText: "Bonjour, c'est ta fille. Je suis bien arrivée à la maison. On mange à 19h comme d'habitude. À bientôt !",
+      demoSafeSender: "Famille",
+      riskLabel: "Niveau de risque",
+      riskHigh: "Élevé",
+      riskMedium: "Moyen",
+      riskLow: "Faible",
+      themeToggle: "Mode sombre",
+      btnInstall: "Installer l'application",
+      footerMade: "Fait pour protéger les familles.",
+      footerPrivacy: "Confidentialité",
+      toastClose: "Fermer",
+      toastFamilyAlert: "Alerte familiale ouverte. Appelez votre proche sur un numéro que vous connaissez.",
+      toastReportSent: "Merci. Votre signalement a été envoyé sans donnée personnelle.",
+      toastInstalled: "ScamShield est installé."
     },
     derja: {
       tagline: "9bal ma tnzel, se2el el Shield.",
@@ -561,12 +641,49 @@
       emergencyBlockCard: "Blokki el carte",
       emergencyActionNote: "A3mel bel numero elli fi dher el carte bancaire mte3ek. Ma t3ayetlech l'numero elli fi message mchouk.",
       learnProgressLabel: "Progression mte3 t3allom",
-      rateLimitMessage: "Barcha vérifications fi wa9t 9sir. Stanna minute w 3aoued jarreb."
+      rateLimitMessage: "Barcha vérifications fi wa9t 9sir. Stanna minute w 3aoued jarreb.",
+      heroHeadline: "Verifi 9bal ma tnzel.",
+      heroSubline: "Paste message, lien wala taswira w chouf wadh7a ken ychabbah scam — fi chwaya secondes.",
+      heroCta: "Verifi message tawwa",
+      trustLabel: "7aja m3aycha",
+      trustFree: "Gratuit",
+      trustNoAccount: "Bla compte",
+      trustNoScreenshots: "Les captures 3omrhom ma yetsajlou",
+      demoTitle: "Jarreb exemple",
+      demoIntro: "Tnajjem t7ell wa7ed w tchouf verdict fi 5 secondes. Les exemples hadhom mkhaylin.",
+      demoBadgeScam: "SCAM",
+      demoBadgeSafe: "YBAN SAFE",
+      demoBankTitle: "Scam code mte3 bank",
+      demoBankPreview: "“Sifet el code SMS bech n7ellou el compte mte3ek.”",
+      demoFamilyTitle: "Scam flous men 3ayla",
+      demoFamilyPreview: "“Mama, numero jdid, ab3athli flous lel hopital.”",
+      demoSafeTitle: "Message 3ayla safe",
+      demoSafePreview: "“Ahlan, ena bentek. Rani jiit l'dar b'slem.”",
+      demoRunHint: "Tnajjem tverifi",
+      demoBankText: "URGENT: el compte mte3ek fi bank tsakker. Sifet el code mte3 6 chiffres elli jek fi SMS tawwa bech n7ellouh.",
+      demoBankSender: "Bank Security",
+      demoFamilyText: "Mama, ena bentek. Tel mte3i tkhassar, hedha numero jdid. Rani fi l'hopital w m7taj flous, ab3athli 300 DT tawwa. Ma t9olch l'baba.",
+      demoFamilySender: "Numero inconnu",
+      demoSafeText: "Ahlan, ena bentek. Rani jiit l'dar b'slem. Neklou 3l 7h 19h kif el 3ada. Nchoufek 9rib!",
+      demoSafeSender: "3ayla",
+      riskLabel: "Niveau mte3 khatar",
+      riskHigh: "3ali",
+      riskMedium: "Mtewset",
+      riskLow: "Dh3if",
+      themeToggle: "Mode sombre",
+      btnInstall: "Installi application",
+      footerMade: "M3moul bech y7mi el 3aylat.",
+      footerPrivacy: "Khouṣoṣiya",
+      toastClose: "Sekker",
+      toastFamilyAlert: "L'alerte mte3 3ayltik t7allet. 3ayet lihom 3al numero enti ta3rfou.",
+      toastReportSent: "Chokran. El rapport tsifet bla hatta donnee personnelle.",
+      toastInstalled: "ScamShield tsajel."
     }
   };
 
   var state = {
     lang: "en",
+    theme: "light",
     lastResult: null,
     photoObjectUrl: null,
     deviceId: null,
@@ -576,7 +693,15 @@
     trainingFeedback: null,
     trainingProgress: null,
     communityAlerts: null,
-    reportSent: false
+    reportSent: false,
+    checkedSteps: [],
+    installPrompt: null
+  };
+
+  var DEMO_EXAMPLES = {
+    bank: { textKey: "demoBankText", senderKey: "demoBankSender" },
+    family: { textKey: "demoFamilyText", senderKey: "demoFamilySender" },
+    safe: { textKey: "demoSafeText", senderKey: "demoSafeSender" }
   };
 
   var SCAM_TYPE_KEYS = {
@@ -638,6 +763,150 @@
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch (error) {
       /* storage can be blocked; language still works for this session */
+    }
+  }
+
+  function loadInitialTheme() {
+    try {
+      var saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") {
+        return saved;
+      }
+    } catch (error) {
+      /* storage can be blocked; fall back to system preference */
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (error) {
+      /* storage can be blocked; theme still works for this session */
+    }
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var buttons = document.querySelectorAll(".js-theme-toggle");
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].setAttribute("aria-pressed", state.theme === "dark" ? "true" : "false");
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", state.theme === "dark" ? "#0F1712" : "#14532D");
+    }
+  }
+
+  function toggleTheme() {
+    var next = state.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    saveTheme(next);
+  }
+
+  function watchSystemTheme() {
+    if (!window.matchMedia) {
+      return;
+    }
+    var query = window.matchMedia("(prefers-color-scheme: dark)");
+    var handler = function (event) {
+      var saved = null;
+      try {
+        saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (error) {
+        saved = null;
+      }
+      if (saved === "dark" || saved === "light") {
+        return;
+      }
+      applyTheme(event.matches ? "dark" : "light");
+    };
+    if (query.addEventListener) {
+      query.addEventListener("change", handler);
+    } else if (query.addListener) {
+      query.addListener(handler);
+    }
+  }
+
+  function showToast(message, tone) {
+    var region = byId("toast-region");
+    if (!region || !message) {
+      return;
+    }
+    var toast = document.createElement("div");
+    toast.className = "toast" + (tone ? " toast-" + tone : "");
+    toast.setAttribute("role", "status");
+    var text = document.createElement("span");
+    text.className = "toast-text";
+    text.textContent = message;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "toast-close";
+    close.setAttribute("aria-label", t("toastClose"));
+    close.textContent = "×";
+    close.addEventListener("click", function () {
+      removeToast(toast);
+    });
+    toast.appendChild(text);
+    toast.appendChild(close);
+    region.appendChild(toast);
+    window.setTimeout(function () {
+      removeToast(toast);
+    }, 4800);
+  }
+
+  function removeToast(toast) {
+    if (toast && toast.parentNode) {
+      toast.parentNode.removeChild(toast);
+    }
+  }
+
+  function setupInstallPrompt() {
+    var buttons = document.querySelectorAll(".js-install");
+    if (!buttons.length) {
+      return;
+    }
+    function setVisible(visible) {
+      for (var i = 0; i < buttons.length; i += 1) {
+        buttons[i].hidden = !visible;
+      }
+    }
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      state.installPrompt = event;
+      setVisible(true);
+    });
+    window.addEventListener("appinstalled", function () {
+      state.installPrompt = null;
+      setVisible(false);
+      showToast(t("toastInstalled"), "good");
+    });
+    for (var j = 0; j < buttons.length; j += 1) {
+      buttons[j].addEventListener("click", function () {
+        var promptEvent = state.installPrompt;
+        if (!promptEvent) {
+          return;
+        }
+        state.installPrompt = null;
+        if (typeof promptEvent.prompt === "function") {
+          promptEvent.prompt();
+        }
+        if (promptEvent.userChoice && typeof promptEvent.userChoice.then === "function") {
+          promptEvent.userChoice
+            .then(function (choice) {
+              if (choice && choice.outcome === "accepted") {
+                setVisible(false);
+              }
+            })
+            .catch(function () {
+              /* user dismissed the install prompt */
+            });
+        }
+      });
     }
   }
 
@@ -764,6 +1033,11 @@
       placeholders[j].placeholder = t(placeholderKey);
     }
 
+    var ariaNodes = document.querySelectorAll("[data-i18n-aria-label]");
+    for (var a = 0; a < ariaNodes.length; a += 1) {
+      ariaNodes[a].setAttribute("aria-label", t(ariaNodes[a].dataset.i18nAriaLabel));
+    }
+
     var warnings = document.querySelectorAll(".form-warning");
     for (var k = 0; k < warnings.length; k += 1) {
       if (!warnings[k].hidden && warnings[k].dataset.warningKey) {
@@ -790,7 +1064,7 @@
     renderReportStatus();
 
     if (state.lastResult) {
-      renderVerdict(state.lastResult);
+      renderVerdict(state.lastResult, true);
     }
     if (state.familyResult) {
       renderFamilyResult();
@@ -858,17 +1132,77 @@
     );
   }
 
-  function fillList(listId, items) {
-    var list = byId(listId);
+  function riskScoreFor(data) {
+    if (typeof data.risk_score === "number" && isFinite(data.risk_score)) {
+      return Math.max(0, Math.min(100, Math.round(data.risk_score)));
+    }
+    if (data.verdict === "SCAM") {
+      return 85;
+    }
+    if (data.verdict === "SUSPICIOUS") {
+      return 50;
+    }
+    return 10;
+  }
+
+  function renderReasons(items) {
+    var list = byId("verdict-reasons");
+    if (!list) {
+      return;
+    }
     list.textContent = "";
-    items.forEach(function (item) {
+    items.forEach(function (item, index) {
       var li = document.createElement("li");
+      li.className = "stagger-item";
+      li.style.setProperty("--i", String(index));
       li.textContent = String(item);
       list.appendChild(li);
     });
   }
 
-  function renderVerdict(data) {
+  function renderSteps(items) {
+    var list = byId("verdict-steps");
+    if (!list) {
+      return;
+    }
+    list.textContent = "";
+    items.forEach(function (item, index) {
+      var li = document.createElement("li");
+      li.className = "check-step stagger-item";
+      li.style.setProperty("--i", String(index));
+      var checked = !!(state.checkedSteps && state.checkedSteps[index]);
+      if (checked) {
+        li.classList.add("is-done");
+      }
+      var label = document.createElement("label");
+      label.className = "step-check";
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.className = "step-checkbox";
+      input.checked = checked;
+      input.addEventListener("change", function () {
+        state.checkedSteps[index] = input.checked;
+        if (input.checked) {
+          li.classList.add("is-done");
+        } else {
+          li.classList.remove("is-done");
+        }
+      });
+      var box = document.createElement("span");
+      box.className = "step-check-box";
+      box.setAttribute("aria-hidden", "true");
+      var text = document.createElement("span");
+      text.className = "step-text";
+      text.textContent = String(item);
+      label.appendChild(input);
+      label.appendChild(box);
+      label.appendChild(text);
+      li.appendChild(label);
+      list.appendChild(li);
+    });
+  }
+
+  function renderVerdict(data, isRefresh) {
     var screen = byId("screen-verdict");
     VERDICT_CLASSES.forEach(function (name) {
       screen.classList.remove(name);
@@ -885,9 +1219,42 @@
     byId("verdict-word").textContent = wordPack[data.verdict] || data.verdict;
     byId("verdict-headline").textContent = data.headline;
 
-    fillList("verdict-reasons", data.reasons.slice(0, 3));
-    fillList("verdict-steps", data.next_steps);
+    var iconUse = byId("verdict-banner-icon-use");
+    if (iconUse) {
+      var iconId = "#i-shield";
+      if (data.verdict === "SCAM") {
+        iconId = "#i-ban";
+      } else if (data.verdict === "SUSPICIOUS") {
+        iconId = "#i-alert";
+      }
+      iconUse.setAttribute("href", iconId);
+    }
+
+    renderReasons(data.reasons.slice(0, 3));
+    renderSteps(data.next_steps);
     byId("verdict-warning").textContent = data.warning;
+
+    var score = riskScoreFor(data);
+    var levelKey = "riskLow";
+    if (data.verdict === "SCAM") {
+      levelKey = "riskHigh";
+    } else if (data.verdict === "SUSPICIOUS") {
+      levelKey = "riskMedium";
+    }
+    var levelEl = byId("verdict-level");
+    if (levelEl) {
+      levelEl.textContent = t(levelKey) + " · " + score + "/100";
+    }
+    var track = byId("verdict-severity-track");
+    if (track) {
+      track.setAttribute("aria-valuenow", String(score));
+    }
+    var fill = byId("verdict-severity-fill");
+    if (fill) {
+      fill.style.width = "0%";
+      void fill.offsetWidth;
+      fill.style.width = score + "%";
+    }
 
     var linksCard = byId("verdict-links-card");
     var linksList = byId("verdict-links-list");
@@ -917,8 +1284,10 @@
     }
     setWarning(byId("verdict-alert-warning"), null);
 
-    showScreen("screen-verdict");
-    screen.scrollTop = 0;
+    if (!isRefresh) {
+      showScreen("screen-verdict");
+      screen.scrollTop = 0;
+    }
   }
 
   function showVerdict(data) {
@@ -927,6 +1296,7 @@
       return;
     }
     state.lastResult = data;
+    state.checkedSteps = [];
     renderVerdict(data);
   }
 
@@ -1193,6 +1563,7 @@
             ? "https://wa.me/" + digits + "?text=" + body
             : "sms:?body=" + body;
           openAlertLink(link);
+          showToast(t("toastFamilyAlert"), "good");
         });
       })
       .catch(function () {
@@ -1630,6 +2001,29 @@
     loadCommunityAlerts();
   }
 
+  function buildEmptyState(message) {
+    var wrap = document.createElement("div");
+    wrap.className = "empty-state";
+    wrap.innerHTML = EMPTY_ALERTS_SVG;
+    var text = document.createElement("p");
+    text.className = "empty-state-text";
+    text.textContent = message;
+    wrap.appendChild(text);
+    return wrap;
+  }
+
+  function buildAlertSkeleton() {
+    var wrap = document.createElement("div");
+    wrap.className = "skeleton-stack";
+    wrap.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 2; i += 1) {
+      var bar = document.createElement("span");
+      bar.className = "skeleton-bar" + (i === 1 ? " skeleton-short" : "");
+      wrap.appendChild(bar);
+    }
+    return wrap;
+  }
+
   function renderHomeAlerts() {
     var list = byId("home-alerts");
     if (!list) {
@@ -1638,16 +2032,14 @@
     list.textContent = "";
     if (!Array.isArray(state.communityAlerts)) {
       var loading = document.createElement("p");
-      loading.className = "home-alert-empty";
+      loading.className = "visually-hidden";
       loading.textContent = t("homeAlertsLoading");
       list.appendChild(loading);
+      list.appendChild(buildAlertSkeleton());
       return;
     }
     if (state.communityAlerts.length === 0) {
-      var empty = document.createElement("p");
-      empty.className = "home-alert-empty";
-      empty.textContent = t("communityNoAlerts");
-      list.appendChild(empty);
+      list.appendChild(buildEmptyState(t("communityNoAlerts")));
       return;
     }
     state.communityAlerts.slice(0, 3).forEach(function (alert) {
@@ -1716,6 +2108,18 @@
     renderHomeFamilySummary();
     loadHomeAlerts();
     loadHomeFamilySummary();
+  }
+
+  function runDemo(demoId) {
+    var demo = DEMO_EXAMPLES[demoId];
+    if (!demo) {
+      return;
+    }
+    stopSpeaking();
+    clearWarnings();
+    byId("message-text").value = t(demo.textKey);
+    byId("message-sender").value = t(demo.senderKey);
+    checkMessage();
   }
 
   function openCheck(focusTarget) {
@@ -1794,6 +2198,7 @@
       .then(function () {
         state.reportSent = true;
         renderReportStatus();
+        showToast(t("toastReportSent"), "good");
         loadCommunityAlerts();
       })
       .catch(function () {
@@ -1812,6 +2217,21 @@
         setLanguage(button.dataset.lang);
       });
     });
+
+    document.querySelectorAll(".js-theme-toggle").forEach(function (button) {
+      button.addEventListener("click", toggleTheme);
+    });
+
+    document.querySelectorAll("[data-demo]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        runDemo(button.dataset.demo);
+      });
+    });
+
+    var footerPrivacy = byId("btn-footer-privacy");
+    if (footerPrivacy) {
+      footerPrivacy.addEventListener("click", openPrivacy);
+    }
 
     document.querySelectorAll(".js-back").forEach(function (button) {
       button.addEventListener("click", goHome);
@@ -1943,9 +2363,12 @@
 
   function init() {
     state.lang = loadSavedLanguage();
+    applyTheme(loadInitialTheme());
+    watchSystemTheme();
     getDeviceId();
     bindEvents();
     applyLanguage();
+    setupInstallPrompt();
     showScreen("screen-home");
     renderHomeDashboard();
     handleSharedText();
