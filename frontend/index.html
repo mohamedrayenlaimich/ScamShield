@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#14532D">
   <meta name="description" content="ScamShield Family - before you click, ask the Shield." data-i18n-content="metaDescription">
   <title>ScamShield</title>
-  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="manifest" href="/app/manifest.webmanifest?v=6">
   <script>
     (function () {
       try {
@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/app/style.css">
+  <link rel="stylesheet" href="/app/style.css?v=6">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
@@ -964,22 +964,22 @@
         </button>
       </div>
       <nav class="more-sheet-nav" aria-label="More navigation" data-i18n-aria-label="moreNavLabel">
-        <button id="more-community" class="more-nav-btn" type="button">
+        <button id="more-community" class="more-nav-btn" type="button" data-more-entry="community">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-community"></use></svg>
           <span data-i18n="navCommunity">Community</span>
         </button>
-        <button id="more-emergency" class="more-nav-btn" type="button">
+        <button id="more-emergency" class="more-nav-btn" type="button" data-more-entry="emergency">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-emergency"></use></svg>
           <span data-i18n="navEmergency">Emergency</span>
         </button>
-        <button id="more-privacy" class="more-nav-btn" type="button">
+        <button id="more-privacy" class="more-nav-btn" type="button" data-more-entry="privacy">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
           <span data-i18n="navPrivacy">Privacy</span>
         </button>
       </nav>
       <div class="more-sheet-tools">
         <p class="more-sheet-label" data-i18n="languageLabel">Language</p>
-        <nav class="language-bar more-language" aria-label="Language" data-i18n-aria-label="languageLabel">
+        <nav class="language-bar more-language" aria-label="Language" data-i18n-aria-label="languageLabel" data-more-entry="language">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true"
             data-i18n="langEnglish">English</button>
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false"
@@ -988,6 +988,7 @@
             data-i18n="langDerja">Derja</button>
         </nav>
         <button class="theme-toggle sheet-theme js-theme-toggle" type="button" aria-pressed="false"
+          data-more-entry="theme"
           aria-label="Dark mode" data-i18n-aria-label="themeToggle">
           <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"></use></svg>
@@ -999,6 +1000,6 @@
 
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="/app/app.js" defer></script>
+  <script src="/app/app.js?v=6" defer></script>
 </body>
 </html>

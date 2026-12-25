@@ -34,7 +34,7 @@ EXAMPLES = [
         "explanations": {
             "en": "You cannot win a prize you never entered for, and real prizes never ask for a fee.",
             "fr": "On ne gagne pas un prix sans avoir joué, et un vrai prix ne demande jamais de frais.",
-            "derja": "Ma tarba7ch prix enti ma charektch fih, w el prix el 7a9i9i 3omrou ma yatlob flous.",
+            "derja": "Ma tarba7ch jawayez enti ma charektch fihom, w el jawayez el 7a9i9iya 3omrou ma yatlobou flous.",
         },
     },
     {
@@ -48,7 +48,7 @@ EXAMPLES = [
         "explanations": {
             "en": "Unexpected delivery fees with a rush link are a common trap.",
             "fr": "Des frais de livraison inattendus avec un lien urgent sont un piège classique.",
-            "derja": "Frais livraison ma taw9a3homch m3a lien musta3jel hadha fak 3adi.",
+            "derja": "Khlas wasl ma taw9a3homch m3a lien musta3jel hadha fak 3adi.",
         },
     },
     {
@@ -76,7 +76,7 @@ EXAMPLES = [
         "explanations": {
             "en": "Gift card codes paid by message are almost always a scam, even if it looks like your boss.",
             "fr": "Les codes de cartes cadeaux envoyés par message sont presque toujours une arnaque, même si cela ressemble à votre patron.",
-            "derja": "Codes mte3 cartes cadeaux bel message barcha marrat scam, hatta ken ybane patron mte3ek.",
+            "derja": "Codes mte3 krat hadiya bel message barcha marrat scam, hatta ken ybane chef mte3ek.",
         },
     },
     {
@@ -90,7 +90,7 @@ EXAMPLES = [
         "explanations": {
             "en": "Threats and a payment link in the same message are a scam warning sign.",
             "fr": "Des menaces et un lien de paiement dans le même message sont un signe d'arnaque.",
-            "derja": "Threats w lien mte3 khlas fi nafs el message hadha signe mte3 scam.",
+            "derja": "Threats w lien mte3 khlas fi nafs el message hadha 3alama mte3 scam.",
         },
     },
     {
@@ -104,7 +104,7 @@ EXAMPLES = [
         "explanations": {
             "en": "Guaranteed double money in one day does not exist. This is a trap.",
             "fr": "Doubler son argent en un jour n'existe pas. C'est un piège.",
-            "derja": "Falous ytda3fou fi nhar ma fammach. Hadha fak.",
+            "derja": "Flous ytda3fou fi nhar ma fammach. Hadha fak.",
         },
     },
     {
@@ -118,7 +118,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A scary deadline and a login link are trying to steal your password.",
             "fr": "Une date limite effrayante et un lien de connexion servent à voler votre mot de passe.",
-            "derja": "Deadline mkhawfa w lien mte3 login yheb yisra9 mot de passe mte3ek.",
+            "derja": "Moudda mkhawfa w lien mte3 login yheb yisra9 kelmet es-serr mte3ek.",
         },
     },
     {
@@ -146,7 +146,7 @@ EXAMPLES = [
         "explanations": {
             "en": "Unexpected computer warnings that ask for money are fake support scams.",
             "fr": "Les alertes informatiques inattendues qui demandent de l'argent sont de fausses arnaques au support.",
-            "derja": "Avertissements ordinateur ma taw9a3homch w yatlbou flous hadhom fake support scams.",
+            "derja": "Tanbihat PC ma taw9a3homch w yatlbou flous hadhom fake support scams.",
         },
     },
     {
@@ -160,7 +160,7 @@ EXAMPLES = [
         "explanations": {
             "en": "Never share your card number or a confirmation code with a buyer.",
             "fr": "Ne partagez jamais votre numéro de carte ni un code de confirmation avec un acheteur.",
-            "derja": "3omrek ma ta3ti numero mte3 carte wala code mte3 confirmation l'acheteur.",
+            "derja": "3omrek ma ta3ti numero mte3 kart wala code ta2kid lel chraya.",
         },
     },
     {
@@ -174,7 +174,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A gift that needs your money first plus secrecy is a scam.",
             "fr": "Un cadeau qui demande d'abord votre argent, avec du secret, est une arnaque.",
-            "derja": "Cadeau yatlob flous menek 9bal m3a sirri a7dhra hadha scam.",
+            "derja": "Hadiya tatlob flous menek 9bal m3a sirri a7dhra hadha scam.",
         },
     },
     {
@@ -188,7 +188,7 @@ EXAMPLES = [
         "explanations": {
             "en": "This is a normal appointment reminder. It asks for no money, code, or link.",
             "fr": "C'est un rappel de rendez-vous normal. Il ne demande ni argent, ni code, ni lien.",
-            "derja": "Hadha rappel rendez-vous 3adi. Ma yatlobch flous, code, wala lien.",
+            "derja": "Hadha rappel maw3id 3adi. Ma yatlobch flous, code, wala lien.",
         },
     },
     {
@@ -202,7 +202,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A simple delivery confirmation with no payment or link is normal.",
             "fr": "Une simple confirmation de livraison sans paiement ni lien est normale.",
-            "derja": "Confirmation livraison 3adia bla khlas wala lien, kol chay mrigel.",
+            "derja": "Ta2kid wasl 3adi bla khlas wala lien, kol chay mrigel.",
         },
     },
     {
@@ -216,7 +216,7 @@ EXAMPLES = [
         "explanations": {
             "en": "It points to the official app, asks for nothing, and warns you about codes.",
             "fr": "Il renvoie vers l'application officielle, ne demande rien et vous prévient sur les codes.",
-            "derja": "Yhedik lel app officielle, ma yatlobch chay, w y7adherek men el codes.",
+            "derja": "Yhedik lel app er-rasmiya, ma yatlobch chay, w y7adherek men el codes.",
         },
     },
     {
@@ -244,7 +244,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A calm bill reminder with usual payment channels is normal.",
             "fr": "Un rappel de facture calme avec les canaux de paiement habituels est normal.",
-            "derja": "Rappel facture hédi m3a les canaux de paiement el 3adiin, hadha 3adi.",
+            "derja": "Rappel fatoura hédi m3a tari9at khlas el 3adiya, hadha 3adi.",
         },
     },
     {
@@ -258,7 +258,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A plain pickup notice with opening hours has no scam signs.",
             "fr": "Un simple avis de retrait avec les horaires n'a aucun signe d'arnaque.",
-            "derja": "Avis 3adi mte3 retrait m3a horaires, ma fih hatta signe mte3 scam.",
+            "derja": "Tanbih 3adi mte3 istilam m3a aw9at, ma fih hatta 3alama mte3 scam.",
         },
     },
     {
@@ -272,7 +272,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A normal school announcement asking for nothing.",
             "fr": "Une annonce scolaire normale qui ne demande rien.",
-            "derja": "Annonce 3adia mte3 el school ma tatlobch chay.",
+            "derja": "I3lan 3adi mte3 el medrassa ma yatlobch chay.",
         },
     },
     {
@@ -286,7 +286,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A normal pharmacy pickup message with no payment link or code.",
             "fr": "Un message normal de pharmacie sans lien de paiement ni code.",
-            "derja": "Message 3adi mte3 pharmacie bla lien mte3 khlas wala code.",
+            "derja": "Message 3adi mte3 saydaliya bla lien mte3 khlas wala code.",
         },
     },
     {
@@ -300,7 +300,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A public weather warning with no money, code, or link.",
             "fr": "Une alerte météo publique sans argent, code ni lien.",
-            "derja": "Alerte météo 3adia bla flous, code, wala lien.",
+            "derja": "Tanbih ta9s 3adi bla flous, code, wala lien.",
         },
     },
     {
@@ -314,7 +314,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A simple receipt notice. Nothing is requested from you.",
             "fr": "Un simple avis de reçu. Rien ne vous est demandé.",
-            "derja": "Avis 3adi mte3 reçu. Ma tatlobch menek chay.",
+            "derja": "Tanbih 3adi mte3 istilam. Ma yatlobch menek chay.",
         },
     },
     {
@@ -327,7 +327,7 @@ EXAMPLES = [
         "explanations": {
             "en": "A friendly plan with a friend. No money, code, or link.",
             "fr": "Un plan sympa avec un ami. Ni argent, ni code, ni lien.",
-            "derja": "Plan 3adi m3a sa7bek. La flous, la code, wala lien.",
+            "derja": "Tartib 3adi m3a sa7bek. La flous, la code, wala lien.",
         },
     },
     {
@@ -341,7 +341,7 @@ EXAMPLES = [
         "explanations": {
             "en": "This is a simple information message with a plain example link, no pressure or payment.",
             "fr": "C'est un simple message d'information avec un lien d'exemple, sans pression ni paiement.",
-            "derja": "Message 3adi m3a lien exemple, bla pression wala khlas.",
+            "derja": "Message 3adi m3a lien methal, bla dhaght wala khlas.",
         },
     },
 ]

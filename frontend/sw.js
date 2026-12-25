@@ -1,13 +1,66 @@
-var CACHE_NAME = "scamshield-shell-v5";
+var CACHE_NAME = "scamshield-shell-v6";
 var APP_SHELL = [
   "/app/",
   "/app/index.html",
-  "/app/style.css",
-  "/app/app.js",
-  "/app/manifest.webmanifest",
+  "/app/style.css?v=6",
+  "/app/app.js?v=6",
+  "/app/manifest.webmanifest?v=6",
   "/app/icons/icon-192.svg",
   "/app/icons/icon-512.svg"
 ];
+
+function cachePut(request, response) {
+  if (!response || !response.ok) {
+    return;
+  }
+  var copy = response.clone();
+  caches.open(CACHE_NAME).then(function (cache) {
+    cache.put(request, copy);
+  });
+}
+
+function cacheFirst(request) {
+  return caches
+    .match(request)
+    .then(function (cached) {
+      if (cached) {
+        return cached;
+      }
+      return fetch(request).then(function (response) {
+        cachePut(request, response);
+        return response;
+      });
+    })
+    .catch(function () {
+      return caches.match(request).then(function (cached) {
+        return cached || Response.error();
+      });
+    });
+}
+
+function networkFirst(request, fallbackUrl) {
+  return fetch(request)
+    .then(function (response) {
+      cachePut(request, response);
+      return response;
+    })
+    .catch(function () {
+      return caches
+        .match(request)
+        .then(function (cached) {
+          if (cached) {
+            return cached;
+          }
+          if (fallbackUrl) {
+            return caches.match(fallbackUrl);
+          }
+          return caches.match(request, { ignoreSearch: true });
+        })
+        .then(function (cached) {
+          return cached || Response.error();
+        });
+    });
+}
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
@@ -61,20 +114,14 @@ self.addEventListener("fetch", function (event) {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(function () {
-        return caches.match("/app/index.html");
-      })
-    );
+    event.respondWith(networkFirst(request, "/app/index.html"));
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then(function (cached) {
-      if (cached) {
-        return cached;
-      }
-      return fetch(request);
-    })
-  );
+  if (url.pathname.indexOf("/app/icons/") === 0) {
+    event.respondWith(cacheFirst(request));
+    return;
+  }
+
+  event.respondWith(networkFirst(request));
 });

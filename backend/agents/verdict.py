@@ -42,7 +42,7 @@ HEADLINES = {
     "LOOKS_SAFE": {
         "en": "LOOKS SAFE — but stay careful.",
         "fr": "SEMBLE SÛR — mais restez prudent.",
-        "derja": "YBAN SAFE — ama 3ad koun 7adher.",
+        "derja": "YBAN SALIM — ama 3ad koun 7adher.",
     },
 }
 
@@ -50,12 +50,12 @@ WARNINGS = {
     "SCAM": {
         "en": "Do not pay, do not share codes or personal information, and do not click any links.",
         "fr": "Ne payez pas, ne partagez aucun code ni information personnelle, et ne cliquez sur aucun lien.",
-        "derja": "Ma tkhalles, ma ta3ti hatta code wala ma3louma personnelle, w ma t7allch hatta lien.",
+        "derja": "Ma tkhalles, ma ta3ti hatta code wala ma3louma khousousiya, w ma t7allch hatta lien.",
     },
     "SUSPICIOUS": {
         "en": "Be careful: do not pay, do not share codes or personal information, and do not click links until you check with someone you trust.",
         "fr": "Attention : ne payez pas, ne partagez aucun code ni information personnelle, et ne cliquez sur aucun lien avant de vérifier avec une personne de confiance.",
-        "derja": "Rad balak: ma tkhalles, ma ta3ti hatta code wala ma3louma personnelle, w ma t7allch liens 9bal ma tverifi m3a 7ad tsi9 bih.",
+        "derja": "Rad balak: ma tkhalles, ma ta3ti hatta code wala ma3louma khousousiya, w ma t7allch liens 9bal ma tverifi m3a 7ad tsi9 bih.",
     },
     "LOOKS_SAFE": {
         "en": "No scam signs found. Still never share codes.",
@@ -77,7 +77,7 @@ SAFE_REASONS = {
     ],
     "derja": [
         "Ma famma hatta 3alama mte3 scam fi el message hadha.",
-        "7ad ma yatlob flous, code, mot de passe wala 7aja mosta3jla.",
+        "7ad ma yatlob flous, code, kelmet es-serr wala 7aja mosta3jla.",
         "3ad koun 7adher: 3omrek ma ta3ti el codes l7ad.",
     ],
 }
@@ -118,21 +118,21 @@ SIGNAL_REASONS = {
         "urgency": "Quelqu'un vous presse d'agir vite. C'est un signe d'alerte.",
     },
     "derja": {
-        "code_request": "7ad yatlob menek code wala mot de passe. El bank el 7a9i9i 3omrou ma yatlob hadha.",
-        "qr_money_request": "El message yatlob menek tscan code QR w tsifet flous. Hadha signe 9wi mte3 scam.",
-        "investment_scam": "El message y9oul profit rapide w garanti. El investissement el 7a9i9i 3omrou ma yadhmen profit.",
-        "job_task_scam": "El message y9oul flous sAhla b khedma wala taches ama yatlob menek tkhalles 9bal. El khedma el 7a9i9ia 3omrou ma tatlob khlas 9bal.",
+        "code_request": "7ad yatlob menek code wala kelmet es-serr. El bank el 7a9i9i 3omrou ma yatlob hadha.",
+        "qr_money_request": "El message yatlob menek tscan code QR w tsifet flous. Hadha 3alama 9wiya mte3 scam.",
+        "investment_scam": "El message y9oul profit fissa w madhmoun. El istithmar el 7a9i9i 3omrou ma yadhmen profit.",
+        "job_task_scam": "El message y9oul flous sAhla b mham wala khedma ama yatlob menek tkhalles 9bal. El khedma el 7a9i9ia 3omrou ma tatlob khlas 9bal.",
         "payment_request": "7ad yatlob menek tkhalles wala tsifet flous.",
-        "gift_card_crypto": "7ad yheb khlas b'carte cadeau wala crypto. El scammers y7ebbou hadha.",
-        "impersonation_bank": "7ad y3amel rou7ou bank mte3ek wala equipe securite.",
-        "impersonation_delivery": "7ad y9oul famma mochkla fi colis wala livraison.",
-        "impersonation_government": "7ad y3amel rou7ou el dawla wala el police wala el impots.",
+        "gift_card_crypto": "7ad yheb khlas b'kart hadiya wala crypto. El scammers y7ebbou hadha.",
+        "impersonation_bank": "7ad y3amel rou7ou bank mte3ek wala faric el aman.",
+        "impersonation_delivery": "7ad y9oul famma mochkla fi wasl wala tawsila.",
+        "impersonation_government": "7ad y3amel rou7ou el dawla wala el bolis wala el dariba.",
         "family_emergency": "7ad y3amel rou7ou men 3ayltik fi mochkla wala 3andou numero jdid.",
         "secrecy": "7ad yatlob menek tkhabbi el 7aja wala ma t9olhach lel 3ayla.",
-        "threat": "7ad yhaddedek wala y9oul el compte mte3ek bech yetsakker.",
-        "prize": "7ad y9oul rbeht prix. Hadha barcha marrat fakh.",
+        "threat": "7ad yhaddedek wala y9oul el 7sab mte3ek bech yetsakker.",
+        "prize": "7ad y9oul rbeht jawayez. Hadha barcha marrat fakh.",
         "suspicious_link": "El message fih lien ychabbah khatar. Ma t7allouch.",
-        "urgency": "7ad y9oullek a3mel 7aja fissa. Hadha signe mte3 khatar.",
+        "urgency": "7ad y9oullek a3mel 7aja fissa. Hadha 3alama mte3 khatar.",
     },
 }
 
@@ -161,7 +161,7 @@ FILLER_REASONS = {
             "Montrez ce message à un proche de confiance.",
         ],
         "derja": [
-            "Ken mouch sure, ma tjawebch, ma tkhallesch, w ma t7allch lien.",
+            "Ken mouch mout2akked, ma tjawebch, ma tkhallesch, w ma t7allch lien.",
             "Warri el message hadha l7ad men 3ayltik tsi9 bih.",
         ],
     },
@@ -183,7 +183,7 @@ NEXT_STEPS = {
         ],
         "derja": [
             "Ma t7allch hatta lien w ma ta3yetch l7ad men el numero elli fi el message.",
-            "Ma tkhalles hatta flous w ma ta3ti hatta code, mot de passe wala numero mte3 el carte.",
+            "Ma tkhalles hatta flous w ma ta3ti hatta code, kelmet es-serr wala numero mte3 el kart.",
             "3ayet lel bank el 7a9i9i wala l7ad men 3ayltik men numero enti ta3rfou deja.",
             "Bloqui el sender w 9oll 7ad men 3ayltik tsi9 bik tawa.",
         ],
@@ -203,7 +203,7 @@ NEXT_STEPS = {
         ],
         "derja": [
             "Ma t7allch hatta lien w ma tkhallesch hatta flous tawa.",
-            "Ma ta3ti hatta code, mot de passe wala numero mte3 el carte.",
+            "Ma ta3ti hatta code, kelmet es-serr wala numero mte3 el kart.",
             "3ayet lel bank el 7a9i9i wala l7ad men 3ayltik men numero enti ta3rfou deja bech tverifi.",
             "Ken ma tnajemch tverifi, amsa7 el message w ma tjawebch.",
         ],
@@ -221,8 +221,8 @@ NEXT_STEPS = {
         ],
         "derja": [
             "Tnajem terta7, ama 3ad koun 7adher m3a el flous w el codes.",
-            "3omrek ma ta3ti code, mot de passe wala numero mte3 el carte l7ad.",
-            "Ken 7asset 7aja mch normal, 3ayet lel bank el 7a9i9i wala l7ad men 3ayltik men numero enti ta3rfou deja.",
+            "3omrek ma ta3ti code, kelmet es-serr wala numero mte3 el kart l7ad.",
+            "Ken 7asset 7aja mch 3adiya, 3ayet lel bank el 7a9i9i wala l7ad men 3ayltik men numero enti ta3rfou deja.",
         ],
     },
 }

@@ -30,6 +30,7 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-7: 32px;
+  --mobile-nav-clearance: 116px;
 }
 
 * {
@@ -181,6 +182,7 @@ select:focus-visible,
   top: 0;
   z-index: 35;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
@@ -276,7 +278,7 @@ main {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 22px 16px 116px;
+  padding: 22px 16px calc(var(--mobile-nav-clearance) + env(safe-area-inset-bottom));
 }
 
 .screen {
@@ -1813,18 +1815,23 @@ select:focus {
   border-bottom: 0;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 767px) {
   .topbar {
-    flex-wrap: wrap;
     gap: 7px;
     padding: 9px 12px;
   }
 
   .topbar-brand {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
+  }
+
+  .topbar-tools {
+    order: 2;
   }
 
   .mobile-language {
+    order: 3;
+    flex: 1 1 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
@@ -1833,7 +1840,9 @@ select:focus {
 
   .mobile-language .lang-btn {
     width: 100%;
-    padding: 4px 6px;
+    min-width: 0;
+    padding: 4px 4px;
+    font-size: clamp(0.82rem, 3.6vw, 1rem);
   }
 }
 
@@ -1852,7 +1861,7 @@ select:focus {
   }
 
   main {
-    padding: 30px 26px 124px;
+    padding: 30px 26px calc(var(--mobile-nav-clearance) + env(safe-area-inset-bottom));
   }
 
   .screen-heading {
@@ -2843,7 +2852,7 @@ body {
   gap: 4px 18px;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 8px 16px 108px;
+  padding: 8px 16px calc(var(--mobile-nav-clearance) + env(safe-area-inset-bottom));
   color: var(--muted);
   font-size: 1rem;
   font-weight: 600;
@@ -2855,7 +2864,7 @@ body {
 }
 
 .footer-link {
-  min-height: 44px;
+  min-height: 52px;
   padding: 0 6px;
   color: var(--green);
   background: transparent;
@@ -2867,24 +2876,9 @@ body {
   cursor: pointer;
 }
 
-@media (max-width: 480px) {
-  .topbar-brand {
-    flex: 1 1 auto;
-  }
-
-  .topbar-tools {
-    order: 2;
-  }
-
-  .mobile-language {
-    order: 3;
-    flex: 1 1 100%;
-  }
-}
-
 @media (min-width: 768px) {
   .app-footer {
-    padding: 12px 26px 32px;
+    padding: 12px 26px calc(var(--mobile-nav-clearance) + env(safe-area-inset-bottom));
   }
 }
 
@@ -3219,8 +3213,10 @@ body {
 
 .more-language .lang-btn {
   width: 100%;
+  min-width: 0;
   min-height: 52px;
-  padding: 4px 6px;
+  padding: 4px 4px;
+  font-size: clamp(0.82rem, 3.6vw, 1rem);
 }
 
 .sheet-theme {

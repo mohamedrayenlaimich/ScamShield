@@ -328,3 +328,288 @@ def test_check_text_returns_verdict_text_in_selected_language(language):
     assert safe["headline"] == verdict.HEADLINES["LOOKS_SAFE"][language]
     assert safe["warning"] == verdict.WARNINGS["LOOKS_SAFE"][language]
     assert safe["reasons"] == verdict.SAFE_REASONS[language]
+
+
+def test_translation_fallback_logs_and_never_returns_raw_key():
+    js = read_frontend("app.js")
+    assert "return TRANSLATIONS.en[key] || key" not in js
+    assert "function warnMissingTranslation(key)" in js
+    assert "window.console.warn" in js
+    assert "missingTranslationWarnings" in js
+    t_block = js.split("function t(key) {", 1)[1].split("\n  }", 1)[0]
+    assert "warnMissingTranslation(key)" in t_block
+    assert 'return "";' in t_block
+    assert "hasTranslationValue(pack, key)" in t_block
+    assert "hasTranslationValue(TRANSLATIONS.en, key)" in t_block
+
+
+def test_mobile_more_sheet_has_five_visible_entries_and_handlers():
+    html = read_frontend("index.html")
+    js = read_frontend("app.js")
+    entries = re.findall(r'data-more-entry="([^"]+)"', html)
+    assert entries == ["community", "emergency", "privacy", "language", "theme"]
+    for element_id in ("more-community", "more-emergency", "more-privacy"):
+        assert f'id="{element_id}"' in html
+    assert 'data-more-entry="language"' in html
+    assert 'data-more-entry="theme"' in html
+    assert "function openMoreSheet(" in js
+    assert "function bindMoreSheet(" in js
+    assert 'byId("more-community")' in js
+    assert 'byId("more-emergency")' in js
+    assert 'byId("more-privacy")' in js
+    assert 'document.querySelectorAll(".lang-btn")' in js
+    assert 'document.querySelectorAll(".js-theme-toggle")' in js
+    sheet_css = read_frontend("style.css").split(".more-sheet-panel {", 1)[1].split("}", 1)[0]
+    assert "overflow-y: auto" in sheet_css
+
+
+def test_footer_clearance_and_mobile_language_layout_are_explicit():
+    css = read_frontend("style.css")
+    assert "--mobile-nav-clearance: 116px;" in css
+    footer_block = css.split(".app-footer {", 1)[1].split("}", 1)[0]
+    assert "calc(var(--mobile-nav-clearance) + env(safe-area-inset-bottom))" in footer_block
+    assert "padding: 12px 26px 32px" not in css
+    footer_link_block = css.split(".footer-link {", 1)[1].split("}", 1)[0]
+    assert "min-height: 52px" in footer_link_block
+    topbar_block = css.split(".topbar {", 1)[1].split("}", 1)[0]
+    assert "flex-wrap: wrap" in topbar_block
+    mobile_block = css.split("@media (max-width: 767px) {", 1)[1].split("@media (min-width: 768px)", 1)[0]
+    assert "grid-template-columns: repeat(3, minmax(0, 1fr))" in mobile_block
+    assert "flex: 1 1 100%" in mobile_block
+    assert "font-size: clamp(0.82rem, 3.6vw, 1rem)" in mobile_block
+    lang_block = css.split(".lang-btn {", 1)[1].split("}", 1)[0]
+    assert "white-space: nowrap" in lang_block
+    assert "overflow: hidden" not in lang_block
+
+
+def test_derja_privacy_and_ui_do_not_mix_french_words():
+    js = read_frontend("app.js")
+    packs = extract_translation_packs(js)
+    derja = packs["derja"]
+    privacy_keys = (
+        "btnPrivacy",
+        "privacyTitle",
+        "privacyScreenshots",
+        "privacyKept",
+        "privacyNoSell",
+        "privacyCodes",
+        "privacyHelp",
+        "navPrivacy",
+        "footerPrivacy",
+    )
+    for key in privacy_keys:
+        values = re.findall(r'"((?:[^"\\]|\\.)*)"', derja[key])
+        text = " ".join(values)
+        assert len(text) > 5, key
+        assert all(ord(char) < 128 for char in text), f"non-ASCII Derja privacy text for {key}: {text!r}"
+    forbidden_french = (
+        "d?j?",
+        "gratuit",
+        "priv?",
+        "les",
+        "des",
+        "donn?es",
+        "progression",
+        "exemple",
+        "alerte",
+        "configur",
+        "caract?re",
+        "maximum",
+        "essai",
+        "date",
+        "type",
+        "niveau",
+        "sombre",
+        "application",
+        "urgence",
+        "inconnu",
+        "hopital",
+        "livraison",
+        "investiss",
+        "informatique",
+        "particulier",
+        "aper?u",
+        "v?rification",
+        "seconde",
+        "langue",
+        "rapport",
+        "texte",
+        "famille",
+        "optionnel",
+        "capture",
+        "?cran",
+        "sous",
+        "avant",
+        "stockage",
+        "garantie",
+        "compte",
+        "chiffre",
+        "photo",
+        "mode",
+        "safe",
+        "score",
+    )
+    for key, raw in derja.items():
+        if key == "langFrench":
+            continue
+        text = " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', raw))
+        for word in forbidden_french:
+            assert not re.search(
+                r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])",
+                text,
+                re.I,
+            ), f"French word {word!r} left in Derja key {key}: {text!r}"
+
+
+def test_language_switch_refreshes_visible_verdict_without_resubmit():
+    js = read_frontend("app.js")
+    apply_block = js.split("function applyLanguage() {", 1)[1].split("\n  }", 1)[0]
+    assert "renderVerdict(state.lastResult, true)" in apply_block
+    assert "verdictScreen && !verdictScreen.hidden" in apply_block
+    assert "state.lastResultLang !== state.lang" in apply_block
+    assert "refreshVerdictLanguage()" in apply_block
+    refresh_block = js.split("function refreshVerdictLanguage() {", 1)[1].split("\n  }", 1)[0]
+    assert "requestForCheck(state.lastCheck, targetLang)" in refresh_block
+    assert "renderVerdict(data, true)" in refresh_block
+    assert 'setAttribute("aria-busy", "true")' in refresh_block
+    assert 'removeAttribute("aria-busy")' in refresh_block
+
+
+def test_cache_busting_and_network_first_asset_strategy():
+    sw = read_frontend("sw.js")
+    html = read_frontend("index.html")
+    version_match = re.search(r'var CACHE_NAME = "scamshield-shell-v(\d+)";', sw)
+    assert version_match, "cache name must include a version"
+    version = version_match.group(1)
+    assert version == "6"
+    for asset in ("style.css", "app.js", "manifest.webmanifest"):
+        assert f'/app/{asset}?v={version}' in html, asset
+        assert f'/app/{asset}?v={version}' in sw, asset
+    assert "function networkFirst(request, fallbackUrl)" in sw
+    assert "function cacheFirst(request)" in sw
+    assert 'event.respondWith(networkFirst(request, "/app/index.html"))' in sw
+    assert 'url.pathname.indexOf("/app/icons/") === 0' in sw
+    assert "event.respondWith(cacheFirst(request))" in sw
+    assert "event.respondWith(networkFirst(request))" in sw
+    fetch_block = sw.split('self.addEventListener("fetch", function (event) {', 1)[1]
+    assert fetch_block.index('request.mode === "navigate"') < fetch_block.index('"/app/icons/"') < fetch_block.index("cacheFirst(request)")
+    assert 'if (url.pathname.indexOf("/app/") !== 0)' in sw
+
+
+def test_backend_derja_user_text_avoids_french_words():
+    import ast
+
+    forbidden = (
+        "d?j?",
+        "gratuit",
+        "priv?",
+        "donn?es",
+        "progression",
+        "exemple",
+        "alerte",
+        "configur",
+        "caract?re",
+        "maximum",
+        "essai",
+        "type",
+        "niveau",
+        "sombre",
+        "application",
+        "urgence",
+        "inconnu",
+        "hopital",
+        "h?pital",
+        "livraison",
+        "investiss",
+        "informatique",
+        "particulier",
+        "aper?u",
+        "v?rification",
+        "seconde",
+        "langue",
+        "rapport",
+        "texte",
+        "famille",
+        "optionnel",
+        "capture",
+        "?cran",
+        "stockage",
+        "garantie",
+        "compte",
+        "chiffre",
+        "photo",
+        "mode",
+        "score",
+        "donc",
+        "normal",
+        "officiel",
+        "societe",
+        "soci?t?",
+        "pression",
+        "horaires",
+        "retrait",
+        "re?u",
+        "annonce",
+        "cadeau",
+        "pharmacie",
+        "m?t?o",
+        "facture",
+        "paiement",
+        "tirets",
+        "securite",
+        "s?curit?",
+        "equipe",
+        "?quipe",
+        "mot de passe",
+        "mots de passe",
+        "deadline",
+        "cartes",
+        "colis",
+        "frais",
+        "patron",
+        "taches",
+        "t?ches",
+        "investissement",
+        "rapide",
+        "garanti",
+        "signe",
+        "prix",
+        "acc?s",
+        "avertissements",
+        "acheteurs",
+        "confirmation",
+        "rendez-vous",
+    )
+    findings = []
+    for path in sorted((FRONTEND_DIR.parent / "backend" / "agents").glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+
+        def walk(node, path_keys):
+            if isinstance(node, ast.Dict):
+                for key, value in zip(node.keys, node.values):
+                    next_path = path_keys
+                    if isinstance(key, ast.Constant) and isinstance(key.value, str):
+                        next_path = path_keys + [key.value]
+                    walk(value, next_path)
+            elif isinstance(node, ast.List):
+                for item in node.elts:
+                    walk(item, path_keys)
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+                if "derja" not in path_keys:
+                    return
+                text = node.value
+                if text.startswith(("http://", "https://")):
+                    return
+                for word in forbidden:
+                    if re.search(
+                        r"(?<![A-Za-z?-?])" + re.escape(word) + r"(?![A-Za-z?-?])",
+                        text,
+                        re.I,
+                    ):
+                        findings.append((path.name, node.lineno, word, text))
+            else:
+                for child in ast.iter_child_nodes(node):
+                    walk(child, path_keys)
+
+        walk(tree, [])
+    assert findings == [], findings

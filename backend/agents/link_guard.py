@@ -406,27 +406,27 @@ LINK_SIGNAL_REASONS = {
         "encoded_characters": "Ce lien est écrit d'une façon cachée que les arnaqueurs utilisent souvent.",
     },
     "derja": {
-        "invalid_link": "El lien hadha ma ychabbahch lien normal, donc ma najemch nti9 bih.",
-        "blocklist_d17": "Hedha site mzayef mte3 D17 / La Poste. El site officiel howa d17.tn.",
-        "tunisian_brand_lookalike": "El site hadha y9alled ism banka wala telecom wala societe publique tounsia, ama mouch el site officiel.",
+        "invalid_link": "El lien hadha ma ychabbahch lien 3adi, 3al 7aja hadhi ma najemch nti9 bih.",
+        "blocklist_d17": "Hedha site mzayef mte3 D17 / La Poste. El site er-rasmi howa d17.tn.",
+        "tunisian_brand_lookalike": "El site hadha y9alled ism bank wala telecom wala charika 3omomiya tounsia, ama mouch el site er-rasmi.",
         "reputation_safe_browsing": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men Google Safe Browsing.",
-        "reputation_urlhaus": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men el base URLhaus.",
-        "reputation_openphish": "Hedha site phishing ma3rouf w mreporti 3lih fi el 3alam el kol fi liste OpenPhish.",
-        "reputation_known_scam": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men el bases de securite.",
-        "new_domain": "El site hadha t3amel men chwaya ayam, el banques w el societes 7a9i9in 3andhom snin.",
+        "reputation_urlhaus": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men URLhaus.",
+        "reputation_openphish": "Hedha site phishing ma3rouf w mreporti 3lih fi el 3alam el kol fi lista OpenPhish.",
+        "reputation_known_scam": "Hedha site scam ma3rouf w mreporti 3lih fi el 3alam el kol men el maw9e3 el aman.",
+        "new_domain": "El site hadha t3amel men chwaya ayam, el bank w el charikat el 7a9i9iya 3andhom snin.",
         "ip_address_host": "El lien hadha yesta3mel ar9am fi blas ism site 7a9i9i.",
-        "at_sign_trick": "El signe @ ykhabbi el site 7a9i9i elli el lien hadha yemchi lel.",
+        "at_sign_trick": "El 3alama @ ykhabbi el site 7a9i9i elli el lien hadha yemchi lel.",
         "punycode": "El lien hadha yesta3mel 7rouf ychabbhou bech y9alled ism site.",
-        "url_shortener": "Hedha lien 9sir ykhabbi lel yemchi 7a9 7a9i9i.",
+        "url_shortener": "Hedha lien 9sir ykhabbi lel yemchi b'7a9 7a9i9i.",
         "suspicious_tld": "El nihaya mte3 el site hadha barcha marrat yesta3melha el scammers.",
-        "brand_typo": "El lien hadha ybeddel 7rouf wala ar9am fi ism societe ma3roufa bech y9alledha.",
-        "brand_lookalike": "El lien hadha y3amel rou7ou societe kbira, ama mouch el site 7a9i9i.",
-        "brand_in_subdomain": "El lien hadha 7at ism societe kbira fi blas ghalta bech y7ayrek.",
-        "lure_in_subdomain": "El lien hadha ykhabbi kelmet securite wala login ta7t ism site akher bech y7ayrek.",
-        "many_hyphens_or_numbers": "Ism el site hadha fih barcha tirets wala ar9am. El scammers y3amlou haka.",
-        "very_long_domain": "Ism el site hadha twil barcha. Hadha signe mte3 khatar.",
-        "many_subdomains": "El lien hadha fih barcha 7keyet fi ism el site. Hadha signe mte3 khatar.",
-        "http_not_https": "El lien hadha mouch securise. Ma todkholch w ma tkhallesch 3lih.",
+        "brand_typo": "El lien hadha ybeddel 7rouf wala ar9am fi ism charika ma3roufa bech y9alledha.",
+        "brand_lookalike": "El lien hadha y3amel rou7ou charika kbira, ama mouch el site 7a9i9i.",
+        "brand_in_subdomain": "El lien hadha 7at ism charika kbira fi blas ghalta bech y7ayrek.",
+        "lure_in_subdomain": "El lien hadha ykhabbi kelmet aman wala login ta7t ism site akher bech y7ayrek.",
+        "many_hyphens_or_numbers": "Ism el site hadha fih barcha khattat wala ar9am. El scammers y3amlou haka.",
+        "very_long_domain": "Ism el site hadha twil barcha. Hadha 3alama mte3 khatar.",
+        "many_subdomains": "El lien hadha fih barcha 7keyet fi ism el site. Hadha 3alama mte3 khatar.",
+        "http_not_https": "El lien hadha mouch aman. Ma todkholch w ma tkhallesch 3lih.",
         "login_words_in_path": "El lien hadha yatlob menek todkhol wala tverifi wala ta5ou 7aja. El scammers yesta3mlou el 7ila hadha.",
         "encoded_characters": "El lien hadha mektoub b'tari9a mkhabyia elli el scammers yesta3mlouha barcha.",
     },
@@ -445,8 +445,8 @@ SAFE_REASONS = {
     ],
     "derja": [
         "Ma famma hatta 3alama mte3 scam fi el lien hadha.",
-        "Ism el site ybane normal w el lien yesta3mel https.",
-        "3ad koun 7adher: 3omrek ma ta3ti el codes wala numero mte3 el carte.",
+        "Ism el site ybane 3adi w el lien yesta3mel https.",
+        "3ad koun 7adher: 3omrek ma ta3ti el codes wala numero mte3 el kart.",
     ],
 }
 
@@ -469,7 +469,7 @@ HEADLINES = {
     "SCAM": {
         "en": "SCAM LINK — do not click this link.",
         "fr": "LIEN D'ARNAQUE — ne cliquez pas sur ce lien.",
-        "derja": "LIEN SCAM — ma t7allch el lien hadha.",
+        "derja": "LINK SCAM — ma t7allch el lien hadha.",
     },
     "SUSPICIOUS": {
         "en": "BE CAREFUL — this link looks suspicious.",
@@ -479,7 +479,7 @@ HEADLINES = {
     "LOOKS_SAFE": {
         "en": "LOOKS SAFE — but stay careful.",
         "fr": "SEMBLE SÛR — mais restez prudent.",
-        "derja": "YBAN SAFE — ama 3ad koun 7adher.",
+        "derja": "YBAN SALIM — ama 3ad koun 7adher.",
     },
 }
 
@@ -487,12 +487,12 @@ WARNINGS = {
     "SCAM": {
         "en": "Do not click this link, do not enter codes or card numbers, and go to the official app or website yourself.",
         "fr": "Ne cliquez pas sur ce lien, ne saisissez aucun code ni numéro de carte, et allez vous-même sur l'application ou le site officiel.",
-        "derja": "Ma t7allch el lien hadha, ma tektebch code wala numero mte3 el carte, w o93od lel application wala site officiel rouhek.",
+        "derja": "Ma t7allch el lien hadha, ma tektebch code wala numero mte3 el kart, w o93od lel app wala site rasmi rouhek.",
     },
     "SUSPICIOUS": {
         "en": "Be careful with this link: do not click it, do not enter codes or card numbers, and go to the official app or website yourself.",
         "fr": "Attention avec ce lien : ne cliquez pas dessus, ne saisissez aucun code ni numéro de carte, et allez vous-même sur l'application ou le site officiel.",
-        "derja": "Rad balak m3a el lien hadha: ma t7allouch, ma tektebch code wala numero mte3 el carte, w o93od lel application wala site officiel rouhek.",
+        "derja": "Rad balak m3a el lien hadha: ma t7allouch, ma tektebch code wala numero mte3 el kart, w o93od lel app wala site rasmi rouhek.",
     },
     "LOOKS_SAFE": {
         "en": "No scam signs found. Still never share codes.",
@@ -517,8 +517,8 @@ NEXT_STEPS = {
         ],
         "derja": [
             "Ma t7allch el lien hadha.",
-            "O93od lel application wala site officiel rouhek, b'ism enti ta3rfou.",
-            "3omrek ma tekteb code wala numero mte3 el carte men lien b3athouhlek 7ad.",
+            "O93od lel app wala site rasmi rouhek, b'ism enti ta3rfou.",
+            "3omrek ma tekteb code wala numero mte3 el kart men lien b3athouhlek 7ad.",
             "Amsa7 el message w 9oll 7ad men 3ayltik tsi9 bik.",
         ],
     },
@@ -537,8 +537,8 @@ NEXT_STEPS = {
         ],
         "derja": [
             "Ma t7allch el lien hadha.",
-            "O93od lel application wala site officiel rouhek, b'ism enti ta3rfou.",
-            "3omrek ma tekteb code wala numero mte3 el carte men lien b3athouhlek 7ad.",
+            "O93od lel app wala site rasmi rouhek, b'ism enti ta3rfou.",
+            "3omrek ma tekteb code wala numero mte3 el kart men lien b3athouhlek 7ad.",
             "Ken ma tnajemch tverifi, amsa7 el message w ma tjawebch.",
         ],
     },
@@ -554,9 +554,9 @@ NEXT_STEPS = {
             "Si quelque chose vous semble bizarre, allez vous-même sur l'application ou le site officiel.",
         ],
         "derja": [
-            "Tnajem terta7, ama 3ad koun 7adher m3a el liens.",
-            "3omrek ma tekteb code wala numero mte3 el carte men lien b3athouhlek 7ad.",
-            "Ken 7asset 7aja mch normal, o93ed lel application wala site officiel rouhek.",
+            "Tnajem terta7, ama 3ad koun 7adher m3a el links.",
+            "3omrek ma tekteb code wala numero mte3 el kart men lien b3athouhlek 7ad.",
+            "Ken 7asset 7aja mch 3adiya, o93ed lel app wala site rasmi rouhek.",
         ],
     },
 }

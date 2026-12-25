@@ -29,17 +29,17 @@ WARNING_TEXTS = {
     "bank_phishing": {
         "en": "Fake bank messages ask for your SMS code or send a login link. Never share codes.",
         "fr": "De faux messages bancaires demandent votre code SMS ou envoient un lien. Ne partagez jamais vos codes.",
-        "derja": "Messages fake mte3 bank yatlbou code SMS wala lien. 3omrek ma ta3ti el codes.",
+        "derja": "Messages mzayfin mte3 bank yatlbou code SMS wala lien. 3omrek ma ta3ti el codes.",
     },
     "delivery_scam": {
         "en": "Fake parcel messages ask for a small delivery fee through a link. Do not pay it.",
         "fr": "De faux messages de colis demandent de petits frais de livraison par un lien. Ne payez pas.",
-        "derja": "Messages fake mte3 colis yatlbou frais livraison sghir bel lien. Ma tkhallesch.",
+        "derja": "Messages mzayfin mte3 wasl yatlbou khlas sghir bel lien. Ma tkhallesch.",
     },
     "prize_scam": {
         "en": "Fake prize messages say you won and ask for a fee or your details. Ignore them.",
         "fr": "De faux messages de prix disent que vous avez gagné et demandent des frais. Ignorez-les.",
-        "derja": "Messages fake y9oulou rbeht prix w yatlbou flous. Ignorihom.",
+        "derja": "Messages mzayfin y9oulou rbeht jawayez w yatlbou flous. Ignorihom.",
     },
     "family_impersonation": {
         "en": "Scammers pretend to be family with a new number and ask for urgent money. Call the old number first.",
@@ -49,32 +49,32 @@ WARNING_TEXTS = {
     "gift_card_scam": {
         "en": "Fake boss or friend messages ask for gift card codes by message. Never send card codes.",
         "fr": "De faux messages de patron ou d'ami demandent des codes de cartes cadeaux. N'envoyez jamais de codes.",
-        "derja": "Messages fake mte3 patron wala sa7eb yatlbou codes mte3 cartes cadeaux. 3omrek ma tsifet codes.",
+        "derja": "Messages mzayfin mte3 chef wala sa7eb yatlbou codes mte3 krat hadiya. 3omrek ma tsifet codes.",
     },
     "government_impersonation": {
         "en": "Fake government messages use threats and payment links. Check only at official offices.",
         "fr": "De faux messages officiels utilisent des menaces et des liens de paiement. Vérifiez seulement aux guichets officiels.",
-        "derja": "Messages fake mte3 dawla yesta3mlou threats w liens mte3 khlas. Verifi bark fi bureaux officiels.",
+        "derja": "Messages mzayfin mte3 dawla yesta3mlou threats w liens mte3 khlas. Verifi bark fi makatib rasmiya.",
     },
     "investment_scam": {
         "en": "Fake investment messages promise guaranteed fast profit. Real investments never guarantee profit.",
         "fr": "De faux messages d'investissement promettent un gain rapide garanti. Un vrai investissement ne garantit jamais le gain.",
-        "derja": "Messages fake mte3 investissement y9oulou profit garanti fi sari3. El investissement el 7a9i9i ma yadhmench profit.",
+        "derja": "Messages mzayfin mte3 istithmar y9oulou profit madhmoun fi sari3. El istithmar el 7a9i9i ma yadhmench profit.",
     },
     "job_scam": {
         "en": "Fake job messages ask for a registration fee before work. Real jobs never ask you to pay first.",
         "fr": "De fausses offres d'emploi demandent des frais d'inscription avant de travailler. Un vrai travail ne demande jamais de payer.",
-        "derja": "Offres fake mte3 khedma yatlbou frais inscription 9bal el khedma. El khedma el 7a9i9ia 3omrou ma tatlob khlas.",
+        "derja": "Offres mzayfin mte3 khedma yatlbou khlas tasjil 9bal el khedma. El khedma el 7a9i9ia 3omrou ma tatlob khlas.",
     },
     "tech_support_scam": {
         "en": "Fake computer warnings ask for money or remote access. Real companies do not do this by message.",
         "fr": "De fausses alertes informatiques demandent de l'argent ou un accès à distance. Les vraies entreprises ne font pas ça par message.",
-        "derja": "Avertissements fake mte3 ordinateur yatlbou flous wala accès à distance. Les vraies entreprises ma ya3mlouch hadha bel message.",
+        "derja": "Tanbihat mzayfin mte3 PC yatlbou flous wala yodkholou lel PC men b3id. El charikat el 7a9i9iya ma ya3mlouch hadha bel message.",
     },
     "marketplace_scam": {
         "en": "Fake buyers ask for your card number or confirmation code. Never share them.",
         "fr": "De faux acheteurs demandent votre numéro de carte ou un code de confirmation. Ne les partagez jamais.",
-        "derja": "Acheteurs fake yatlbou numero mte3 carte wala code confirmation. 3omrek ma ta3tihom.",
+        "derja": "Chraya mzayfin yatlbou numero mte3 kart wala code ta2kid. 3omrek ma ta3tihom.",
     },
     "other": {
         "en": "Be careful with unexpected messages that ask for money, codes, or fast action.",

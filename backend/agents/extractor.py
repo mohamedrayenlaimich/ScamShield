@@ -50,20 +50,20 @@ UNREADABLE_RESPONSES = {
         ),
     },
     "derja": {
-        "headline": "Ma njemnach n9raw el taswira. Ekteb wala paste el texte mte3 el message fi blastha.",
+        "headline": "Ma njemnach n9raw el taswira. Ekteb wala elsek el message fi blastha.",
         "reasons": [
-            "Ma njemnach n9raw el taswira, donc ma najemnach nverifiwha.",
-            "3omrek ma n9oulou el message safe ki ma najemch n9rah.",
+            "Ma njemnach n9raw el taswira, 3al 7aja hadhi ma najemnach nverifiwha.",
+            "3omrek ma n9oulou el message salim ki ma najemch n9rah.",
             "Ma t7allch hatta lien, ma tkhallesch flous, w ma ta3ti hatta code men el taswira.",
         ],
         "next_steps": [
-            "Ekteb wala paste el texte mte3 el message fi el text checker fi blastha.",
+            "Ekteb wala elsek el message fi el text checker fi blastha.",
             "Ma t7allch hatta lien w ma ta3yetch l7ad men numero elli fi el taswira.",
-            "Ma tkhallesch hatta flous w ma ta3ti hatta code wala ma3louma personnelle.",
+            "Ma tkhallesch hatta flous w ma ta3ti hatta code wala ma3louma khousousiya.",
             "3ayet lel bank el 7a9i9i wala l7ad men 3ayltik men numero enti ta3rfou deja ken 3andek chouk.",
         ],
         "warning": (
-            "Ma njemnach n9raw el taswira. Ekteb wala paste el texte m3a el message, "
+            "Ma njemnach n9raw el taswira. Ekteb wala elsek el message, "
             "w 3omrek ma ta3ti el codes wala ma t7allch lien."
         ),
     },

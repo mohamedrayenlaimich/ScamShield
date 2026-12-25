@@ -17,7 +17,7 @@ PAD_REASONS = {
         "En cas de doute, ne répondez pas, ne payez pas et ne cliquez pas.",
     ],
     "derja": [
-        "Koun 7adher m3a el flous, el codes w el ma3loumat personnelles.",
+        "Koun 7adher m3a el flous, el codes w el ma3loumat khousousiya.",
         "Se2el 7ad men 3ayltik tsi9 bih 9bal ma ta3mel 7aja.",
         "Ken 3andek chouk, ma tjawebch, ma tkhallesch w ma t7allch lien.",
     ],

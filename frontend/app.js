@@ -504,13 +504,13 @@
       btnMessage: "Verifi message",
       btnPhoto: "Zid taswira",
       btnLink: "Verifi lien wala numero",
-      btnEmergency: "Déjà klikit wala khallast",
-      homeNote: "Gratuit w privé. Ma testa7elch compte.",
+      btnEmergency: "Klikit wala khallast",
+      homeNote: "Bla flous w ma testa7elch tsajjel. Khousousi.",
       btnBack: "Rja3",
       messageTitle: "Verifi message wala lien",
       messageLabel: "Paste el message houni",
       messagePlaceholder: "Paste el message houni",
-      senderLabel: "Chkoun b3athou (optionnel)",
+      senderLabel: "Chkoun b3athou (ikhtiyari)",
       senderPlaceholder: "Ism wala numero",
       btnCheck: "VERIFI",
       messageEmpty: "Paste el message 9bal.",
@@ -531,15 +531,15 @@
       btnBackHome: "Rja3",
       reasonsTitle: "3lech?",
       stepsTitle: "Chnoua ta3mel",
-      linksTitle: "Les liens fi el message",
+      linksTitle: "El links fi el message",
       btnListen: "Sma3",
       btnAnother: "Verifi 7aja okhra",
-      emergencyTitle: "Déjà klikit wala khallast",
+      emergencyTitle: "Klikit wala khallast",
       emergencyIntro: "Koun hedhi. A3mel el khotouat hadhi.",
       emergencySteps: [
         "Ma tpanikich. Haja tsir l'kol chad.",
-        "3ayet lel bank tawwa w 9ollhom ybloquiw el carte.",
-        "Baddel el mots de passe, 9bal el email w el bank.",
+        "3ayet lel bank tawwa w 9ollhom ybloquiw el kart.",
+        "Baddel el code secret mte3ek, 9bal el email w el bank.",
         "Ma tjawebch el scammer 3awd.",
         "9oll 7ad men 3ayltik. Mouch wa7dek."
       ],
@@ -550,24 +550,24 @@
       btnCallFamily: "3ayet l'3aylti",
       btnFamilyCheckCode: "Verifi code word",
       btnFamilyChange: "Baddel 3ayla wala code word",
-      familyNotSet: "Mazel ma sajeltech 7ad men 3ayltik. Configure el chakhs el thi9a tawwa.",
-      btnFamilyStart: "Configure 3aylti",
+      familyNotSet: "Mazel ma sajeltech 7ad men 3ayltik. Sajjel el chakhs el thi9a tawwa.",
+      btnFamilyStart: "Sajjel 3aylti",
       familyLoadFailed: "Ma njemnach nchargiw 3ayltik. 3awed jarreb.",
-      familySetupTitle: "Configure 3ayltik",
+      familySetupTitle: "Sajjel 3ayltik",
       familyNameLabel: "Ism el chakhs el thi9a",
       familyNamePlaceholder: "Mathalan: Weldy Ahmed",
       familyPhoneLabel: "Numero telifoun mte3ou",
       familyPhonePlaceholder: "Mathalan: +216 20 123 456",
-      familyCodeLabel: "Code word sirri (3 à 40 caractères)",
+      familyCodeLabel: "Code word sirri (3 7atta 40 7arf)",
       familyCodePlaceholder: "Kelma ta3refha 3ayltik bark",
-      familySetupNote: "El code word mte3ek yetsajel mkhallat, mouch en clair. Ma tsifetouch 3omrek fi message.",
+      familySetupNote: "El code word mte3ek yetsajel mkhallat, 7atta 7ad ma y9rah. Ma tsifetouch 3omrek fi message.",
       btnFamilySave: "SAJEL",
       familyNameEmpty: "Ekteb ism el chakhs 9bal.",
-      familyNameLong: "El ism twil barcha (60 caractère maximum).",
-      familyPhoneBad: "Ekteb numero telifoun sa7i7 (6 à 20 chiffre).",
-      familyCodeBad: "El code word lezmou 3 à 40 caractère.",
+      familyNameLong: "El ism twil barcha (akthar men 60 7arf).",
+      familyPhoneBad: "Ekteb numero telifoun sa7i7 (6 7atta 20 ra9m).",
+      familyCodeBad: "El code word lezmou 3 7atta 40 7arf.",
       familySaveFailed: "Ma njemnach nsajlou. 3awed jarreb.",
-      familyNeedSetup: "Configure 3ayltik w el code word 9bal, w ba3d a3mel Alerter ma famille.",
+      familyNeedSetup: "Sajjel 3ayltik w el code word 9bal, w ba3d a3mel tanbih l'3ayltik.",
       familySuccessTitle: "El 3ayla tsajlet",
       familySuccessText: "El code word yetsajel mkhallat. 9ollou l'3ayltik bel klem bark, mouch fi message.",
       btnFamilyDone: "Rja3 l'3aylti",
@@ -578,137 +578,137 @@
       btnFamilyVerify: "VERIFI EL CODE",
       familyVerifyEmpty: "Ekteb el code word 9bal.",
       familyVerifyFailed: "Ma njemnach nverifiw tawwa. 3ayet l'3ayltik 3al numero 7a9i9i mte3hom.",
-      familyVerifyTooMany: "Barcha essais ghalta. Sta7na 10 minutes, w ba3d 3ayet l'3ayltik 3al numero 7a9i9i mte3hom.",
-      familyVerifyNotReady: "El 3ayla mazel ma tconfiguretc.",
+      familyVerifyTooMany: "Barcha jarayeb ghalta. Stanna 10 d9a2e9, w ba3d 3ayet l'3ayltik 3al numero 7a9i9i mte3hom.",
+      familyVerifyNotReady: "El 3ayla mazel ma tsajeltech.",
       familyResultCorrect: "SA7I7",
       familyResultWrong: "GHALET",
       btnFamilyResultBack: "Rja3 l'3aylti",
       btnAlertFamily: "Nebbeh 3aylti",
-      familyAlertFailed: "Ma njemnach nsifto el alerte. 3ayet l'3ayltik 3al numero 7a9i9i tawwa.",
+      familyAlertFailed: "Ma njemnach nsifto et-tanbih. 3ayet l'3ayltik 3al numero 7a9i9i tawwa.",
       navHome: "Dar",
       navLearn: "T3allem",
       navCommunity: "El 7oma",
       navFamily: "3aylti",
       learnTitle: "T3allem",
-      learnIntro: "T3allem t3ref el scams b'exemples sAhlin. El jawab ybane ba3d ma tkhtar.",
+      learnIntro: "T3allem t3ref el scams b'amthila sahlin. El jawab ybane ba3d ma tkhtar.",
       trainingMessageLabel: "Hedha scam?",
       btnTrainScam: "SCAM",
-      btnTrainSafe: "YBAN SAFE",
-      statScore: "Score",
+      btnTrainSafe: "YBAN SALIM",
+      statScore: "No9at",
       statAnswered: "Jweb",
       statCorrect: "Sa7i7",
-      trainingLoading: "Kan nchargiw exemple...",
-      trainingLoadFailed: "Ma njemnach nchargiw exemple. 3awed jarreb.",
-      trainingProgressFailed: "Ma njemnach nchargiw el progression mte3ek.",
+      trainingLoading: "Kan nchargiw methal...",
+      trainingLoadFailed: "Ma njemnach nchargiw methal. 3awed jarreb.",
+      trainingProgressFailed: "Ma njemnach nchargiw et-ta9addom mte3ek.",
       trainingCorrectLabel: "Sa7i7!",
       trainingWrongLabel: "Mouch 7a9 el jawab.",
       trainingAnswerIs: "El jawab el sa7i7:",
       trainingNext: "Li jey",
       trainingAnswerFailed: "Ma njemnach nverifiw el jawab mte3ek. 3awed jarreb.",
-      trainingNoExample: "Stanna chwaya 3al exemple 9bal.",
+      trainingNoExample: "Stanna chwaya 3al methal 9bal.",
       communityTitle: "El 7oma",
-      communityIntro: "Chouf el alertes el jdad mte3 el scams men el 7oma. 3omrhom ma fihom donnees personnelles.",
-      communityExamplesBadge: "Exemple",
-      communityLoadFailed: "Ma njemnach nchargiw el alertes mte3 el 7oma. 3awed jarreb.",
-      communityNoAlerts: "Mazel ma fammach alertes.",
-      communityReportTitle: "Reporti type mte3 scam",
-      communityReportLabel: "Type mte3 scam",
-      communityReportSubmit: "Reporti type mte3 scam",
-      communityReportSuccess: "Chokran. El type mte3 scam tsajel bla hatta donnee personnelle.",
-      communityReportFailed: "Ma njemnach nsifto el rapport. 3awed jarreb.",
-      communityDateLabel: "Date",
+      communityIntro: "Chouf et-tanbihat el jdad mte3 el scams men el 7oma. 3omrhom ma fihom ma3loumat khousousiya.",
+      communityExamplesBadge: "Methal",
+      communityLoadFailed: "Ma njemnach nchargiw et-tanbihat mte3 el 7oma. 3awed jarreb.",
+      communityNoAlerts: "Mazel ma fammach tanbihat.",
+      communityReportTitle: "Balagh 3al nou3 el scam",
+      communityReportLabel: "Nou3 el scam",
+      communityReportSubmit: "Balagh 3al nou3 el scam",
+      communityReportSuccess: "Chokran. Nou3 el scam tsajel bla hatta ma3louma khousousiya.",
+      communityReportFailed: "Ma njemnach nsifto el balagh. 3awed jarreb.",
+      communityDateLabel: "Tari5",
       typeBankPhishing: "Phishing mte3 bank",
-      typeDeliveryScam: "Scam livraison",
-      typePrizeScam: "Scam mte3 prix",
+      typeDeliveryScam: "Scam mte3 wasl",
+      typePrizeScam: "Scam mte3 jawayez",
       typeFamilyImpersonation: "Y3amel rou7ou 3ayla",
-      typeGiftCardScam: "Scam carte cadeau",
+      typeGiftCardScam: "Scam mte3 kart hadiya",
       typeGovernmentImpersonation: "Y3amel rou7ou dawla",
-      typeInvestmentScam: "Scam investissement",
+      typeInvestmentScam: "Scam mte3 istithmar",
       typeJobScam: "Scam khedma",
-      typeTechSupportScam: "Fake support informatique",
-      typeMarketplaceScam: "Scam entre particuliers",
+      typeTechSupportScam: "Support fake mte3 PC",
+      typeMarketplaceScam: "Scam bin nass",
       typeOther: "Scam akher",
-      btnPrivacy: "Khouṣoṣiya",
-      wakeupNote: "Chwaya sbr... el application tnejem tkoun base tefye9. Haja tnejem tekhdem 7atta minute. Stanna w ma tsekkarch el application.",
-      privacyTitle: "Khouṣoṣiya",
-      privacyScreenshots: "Les captures d'écran yetraitiw bech n9raw el message w 3omrhom ma yetsajlou.",
-      privacyKept: "Ma n7afdou ken donnees 9lila: dayra 3ayltik (chakhs thi9a w code word mkhammed), el verdict w type mte3 scam lel alertes, progression mte3 t3allom, w type mte3 scam elli treportih fi el 7oma.",
-      privacyNoSell: "3omrek ma nbi3ou donnees mte3ek. Les signalements fi el 7oma y7afdou ken type mte3 scam, el date, w el langue, mouch texte, numero, lien, ism, wala code.",
-      privacyCodes: "El codes secrets yetsajlou ken sous forme de hash m3a sel. Les codes w numeros mte3 carte yemchiw avant el stockage.",
-      privacyHelp: "El verdict hadha 3awn bech y7mik. Mouch garantie elli el message wala lien safe; ken mouch sure, n9oulou SUSPICIOUS (RAD BALAK).",
+      btnPrivacy: "Khousousiya",
+      wakeupNote: "Chwaya sbr... el app tnejem tkoun mazel tefye9. Haja tnejem tekhdem 7atta d9i9a. Stanna w ma tsekkarch el app.",
+      privacyTitle: "Khousousiya",
+      privacyScreenshots: "Taswirat ech-chan yetraitiw bech n9raw el message w 3omrhom ma yetsajlou.",
+      privacyKept: "Ma n7afdou ken ma3loumat 9lila: dayra 3ayltik (chakhs thi9a w kelmet es-serr mkhamma), el verdict w nou3 el scam lel tanbihat, ta9addom mte3 t3allom, w nou3 el scam elli treportih fi el 7oma.",
+      privacyNoSell: "3omrek ma nbi3ou ma3loumat mte3ek. El balaghat fi el 7oma y7afdou ken nou3 el scam, et-tari5, w el lougha, mouch el message, numero, lien, ism, wala code.",
+      privacyCodes: "El codes secrets yetsajlou ken 3al chkel hash m3a sel. El codes w numeros mte3 kart yemchiw 9bal ma yetsajlou.",
+      privacyHelp: "El verdict hadha 3awn bech y7mik. Mouch ma3nah elli el message wala lien salim; ken mouch mut2akked, n9oulou RAD BALAK (SUSPICIOUS).",
       navCheck: "Chouf",
-      navEmergency: "Urgence",
-      navPrivacy: "Khouṣoṣiya",
-      homeEyebrow: "VERIFICATEUR 3AYLI GRATUIT",
+      navEmergency: "Mosta3jel",
+      navPrivacy: "Khousousiya",
+      homeEyebrow: "MOTAH9I9 3AYLI BLA FLOUS",
       quickActionsTitle: "Khtar kifech tverifi",
-      quickPasteDesc: "Paste ay message 9baltou.",
+      quickPasteDesc: "Elsek ay message 9baltou.",
       quickLinkDesc: "Verifi lien wala numero 9bal ma t7ellou.",
       quickPhotoDesc: "Zid taswira w n9rawha.",
-      homeAlertsTitle: "Alertes jdad mte3 el 7oma",
-      homeAlertsLoading: "Kan nchargiw el alertes...",
-      homeAlertsViewAll: "Chouf kol el alertes mte3 el 7oma",
+      homeAlertsTitle: "Tanbihat jdad mte3 el 7oma",
+      homeAlertsLoading: "Kan nchargiw et-tanbihat...",
+      homeAlertsViewAll: "Chouf kol et-tanbihat mte3 el 7oma",
       homeFamilyTitle: "Dayra 3ayltik",
       homeFamilyEmpty: "Zid chakhs wa7ed thi9a w code word sirri.",
       homeFamilyReady: "El chakhs el thi9a: {name}",
       checkIntro: "Paste message, zid taswira, wala paste lien. Nchoufou 3alama mte3 scam el m3a3roufin.",
       photoDropHint: "PNG, JPG wala WEBP · 7atta 5 MB",
-      btnCheckPhoto: "Chouf el photo",
+      btnCheckPhoto: "Chouf et-taswira",
       btnCheckLink: "Chouf el lien",
       howItWorksTitle: "Kifech tekhdem",
       howStep1Title: "Paste wala zid",
       howStep1: "Zid el message, el lien, wala taswira elli theb tverifiha.",
       howStep2Title: "Nchoufou 3alama el khatar",
-      howStep2: "Nchoufou les schémas mte3 scam el m3a3roufin, les liens khatrin, w el sender mchouk.",
+      howStep2: "Nchoufou el patterns mte3 scam el m3a3roufin, el links el khatrin, w el sender mchouk.",
       howStep3Title: "Chouf chnoua ta3mel ba3d",
       howStep3: "T7esel 3la verdict wad7a, asbab sahl, w el khotouat el jeya.",
       loadingStep1: "Kan n9raw el message...",
       loadingStep2: "Kan nverifiw el lien...",
       loadingStep3: "Kan n9allbou 3al 3alama mte3 scam...",
       familyCodeCardTitle: "Code word sirri",
-      familyPreviewTitle: "Aperçu mte3 el alerte",
+      familyPreviewTitle: "Chouf 9bal mte3 et-tanbih",
       familyPreviewBadge: "SCAM",
       familyPreviewType: "Phishing mte3 bank",
-      familyPreviewNote: "Les alertes mte3 el 3ayla ywarkiw ken el verdict w type mte3 scam — 3omrhom ma ywarkiw texte, lien, wala code.",
+      familyPreviewNote: "Et-tanbihat mte3 el 3ayla ywarkiw ken el verdict w nou3 el scam — 3omrhom ma ywarkiw el message, lien, wala code.",
       emergencyCallBank: "3ayet l'bank",
-      emergencyBlockCard: "Blokki el carte",
-      emergencyActionNote: "A3mel bel numero elli fi dher el carte bancaire mte3ek. Ma t3ayetlech l'numero elli fi message mchouk.",
-      learnProgressLabel: "Progression mte3 t3allom",
-      rateLimitMessage: "Barcha vérifications fi wa9t 9sir. Stanna minute w 3aoued jarreb.",
+      emergencyBlockCard: "Blokki el kart",
+      emergencyActionNote: "A3mel bel numero elli fi dher el kart bancaire mte3ek. Ma t3ayetlech l'numero elli fi message mchouk.",
+      learnProgressLabel: "Ta9addom mte3 t3allom",
+      rateLimitMessage: "Barcha jarayeb fi wa9t 9sir. Stanna d9i9a w 3awed jarreb.",
       heroHeadline: "Verifi 9bal ma tnzel.",
-      heroSubline: "Paste message, lien wala taswira w chouf wadh7a ken ychabbah scam — fi chwaya secondes.",
+      heroSubline: "Paste message, lien wala taswira w chouf wadh7a ken ychabbah scam — fi chwaya thawani.",
       heroCta: "Verifi message tawwa",
       trustLabel: "7aja m3aycha",
-      trustFree: "Gratuit",
-      trustNoAccount: "Bla compte",
-      trustNoScreenshots: "Les captures 3omrhom ma yetsajlou",
-      demoTitle: "Jarreb exemple",
-      demoIntro: "Tnajjem t7ell wa7ed w tchouf verdict fi 5 secondes. Les exemples hadhom mkhaylin.",
+      trustFree: "Bla flous",
+      trustNoAccount: "Bla tsajjel",
+      trustNoScreenshots: "Taswirat ech-chan 3omrhom ma yetsajlou",
+      demoTitle: "Jarreb methal",
+      demoIntro: "Tnajjem t7ell wa7ed w tchouf verdict fi 5 thawani. El amthila hadhom mkhaylin.",
       demoBadgeScam: "SCAM",
-      demoBadgeSafe: "YBAN SAFE",
+      demoBadgeSafe: "YBAN SALIM",
       demoBankTitle: "Scam code mte3 bank",
-      demoBankPreview: "“Sifet el code SMS bech n7ellou el compte mte3ek.”",
+      demoBankPreview: "“Sifet el code SMS bech n7ellou el 7sab mte3ek.”",
       demoFamilyTitle: "Scam flous men 3ayla",
-      demoFamilyPreview: "“Mama, numero jdid, ab3athli flous lel hopital.”",
-      demoSafeTitle: "Message 3ayla safe",
+      demoFamilyPreview: "“Mama, numero jdid, ab3athli flous lel sbitar.”",
+      demoSafeTitle: "Message 3ayla salim",
       demoSafePreview: "“Ahlan, ena bentek. Rani jiit l'dar b'slem.”",
       demoRunHint: "Tnajjem tverifi",
-      demoBankText: "URGENT: el compte mte3ek fi bank tsakker. Sifet el code mte3 6 chiffres elli jek fi SMS tawwa bech n7ellouh.",
+      demoBankText: "URGENT: el 7sab mte3ek fi bank tsakker. Sifet el code mte3 6 ar9am elli jek fi SMS tawwa bech n7ellouh.",
       demoBankSender: "Bank Security",
-      demoFamilyText: "Mama, ena bentek. Tel mte3i tkhassar, hedha numero jdid. Rani fi l'hopital w m7taj flous, ab3athli 300 DT tawwa. Ma t9olch l'baba.",
-      demoFamilySender: "Numero inconnu",
+      demoFamilyText: "Mama, ena bentek. Tel mte3i tkhassar, hedha numero jdid. Rani fi sbitar w m7taj flous, ab3athli 300 DT tawwa. Ma t9olch l'baba.",
+      demoFamilySender: "Numero mch m3arouf",
       demoSafeText: "Ahlan, ena bentek. Rani jiit l'dar b'slem. Neklou 3l 7h 19h kif el 3ada. Nchoufek 9rib!",
       demoSafeSender: "3ayla",
-      riskLabel: "Niveau mte3 khatar",
+      riskLabel: "Darajat el khatar",
       riskHigh: "3ali",
       riskMedium: "Mtewset",
       riskLow: "Dh3if",
-      themeToggle: "Mode sombre",
-      btnInstall: "Installi application",
+      themeToggle: "Chakl dhalma",
+      btnInstall: "Installi el app",
       footerMade: "M3moul bech y7mi el 3aylat.",
-      footerPrivacy: "Khouṣoṣiya",
+      footerPrivacy: "Khousousiya",
       toastClose: "Sekker",
-      toastFamilyAlert: "L'alerte mte3 3ayltik t7allet. 3ayet lihom 3al numero enti ta3rfou.",
-      toastReportSent: "Chokran. El rapport tsifet bla hatta donnee personnelle.",
+      toastFamilyAlert: "Et-tanbih mte3 3ayltik t7allet. 3ayet lihom 3al numero enti ta3rfou.",
+      toastReportSent: "Chokran. El balagh tsifet bla hatta ma3louma khousousiya.",
       toastInstalled: "ScamShield tsajel.",
       brandFamily: "3ayla",
       metaDescription: "ScamShield Family - 9bal ma tnzel, se2el el Shield.",
@@ -719,7 +719,7 @@
       langDerja: "Derja",
       moreTitle: "Aktar",
       moreClose: "Sekker",
-      moreNavLabel: "Navigation aktar",
+      moreNavLabel: "El menu el zayed",
       verdictWordScam: "SCAM",
       verdictWordSuspicious: "RAD BALAK",
       verdictWordSafe: "MA TBAYNCH 3ALAMA",
@@ -755,6 +755,8 @@
     safe: { textKey: "demoSafeText", senderKey: "demoSafeSender" }
   };
 
+  var missingTranslationWarnings = {};
+
   var SCAM_TYPE_KEYS = {
     bank_phishing: "typeBankPhishing",
     delivery_scam: "typeDeliveryScam",
@@ -789,12 +791,41 @@
     return document.getElementById(id);
   }
 
+  function warnMissingTranslation(key) {
+    var signature = state.lang + ":" + key;
+    if (missingTranslationWarnings[signature]) {
+      return;
+    }
+    missingTranslationWarnings[signature] = true;
+    if (window.console && typeof window.console.warn === "function") {
+      window.console.warn('ScamShield: missing translation "' + key + '" for "' + state.lang + '"');
+    }
+  }
+
+  function hasTranslationValue(pack, key) {
+    if (!Object.prototype.hasOwnProperty.call(pack, key)) {
+      return false;
+    }
+    var value = pack[key];
+    if (value === null || value === undefined) {
+      return false;
+    }
+    if (typeof value === "string" && !value.trim()) {
+      return false;
+    }
+    return true;
+  }
+
   function t(key) {
     var pack = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
-    if (Object.prototype.hasOwnProperty.call(pack, key)) {
+    if (hasTranslationValue(pack, key)) {
       return pack[key];
     }
-    return TRANSLATIONS.en[key] || key;
+    warnMissingTranslation(key);
+    if (hasTranslationValue(TRANSLATIONS.en, key)) {
+      return TRANSLATIONS.en[key];
+    }
+    return "";
   }
 
   function verdictWordFor(verdict) {
@@ -1269,7 +1300,8 @@
 
     if (state.lastResult) {
       renderVerdict(state.lastResult, true);
-      if (state.lastResultLang && state.lastResultLang !== state.lang) {
+      var verdictScreen = byId("screen-verdict");
+      if (verdictScreen && !verdictScreen.hidden && state.lastResultLang !== state.lang) {
         refreshVerdictLanguage();
       }
     }
@@ -1567,6 +1599,10 @@
     if (!request) {
       return;
     }
+    var verdictScreen = byId("screen-verdict");
+    if (verdictScreen) {
+      verdictScreen.setAttribute("aria-busy", "true");
+    }
     request
       .then(function (data) {
         if (token !== state.languageRefreshId || state.lang !== targetLang) {
@@ -1581,6 +1617,11 @@
       })
       .catch(function () {
         /* keep the previous verdict if the language refresh fails */
+      })
+      .then(function () {
+        if (token === state.languageRefreshId && verdictScreen) {
+          verdictScreen.removeAttribute("aria-busy");
+        }
       });
   }
 

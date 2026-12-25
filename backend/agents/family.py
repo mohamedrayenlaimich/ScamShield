@@ -283,7 +283,7 @@ def build_alert_text(verdict: str, scam_type: str, language: str = "fr") -> str:
             "Je n'ai pas cliqué et je n'ai pas payé. Appelez-moi s'il vous plaît."
         )
     return (
-        f"Alerte ScamShield: wselni message {label} (type: {scam_type}). "
+        f"Tanbih ScamShield: wselni message {label} (nou3: {scam_type}). "
         "Ma klikitch w ma khallastch. 3ayetli y3aychek."
     )
 
