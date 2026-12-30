@@ -76,6 +76,26 @@ def test_redaction_hides_long_numbers():
     assert "987654" not in redacted
 
 
+def test_redaction_hides_grouped_numbers():
+    samples = [
+        "card 1234 5678 9012 3456",
+        "card 1234-5678-9012-3456",
+        "call +216 98 123 456",
+        "call 98.123.456",
+        "code 482 913",
+        "IBAN TN59 1000 6000 1234 5678 9012",
+    ]
+    for sample in samples:
+        redacted = redact_text(sample)
+        assert "******" in redacted, sample
+        assert not any(char.isdigit() for char in redacted), sample
+
+
+def test_redaction_keeps_short_numbers():
+    text = "Phase 11, pay 50 DT in 3 days, ref 12345."
+    assert redact_text(text) == text
+
+
 def test_never_share_code_message_is_looks_safe():
     samples = [
         "Your verification code is 482913. Never share this code with anyone, not even our staff.",
@@ -188,6 +208,34 @@ def test_check_text_saves_redacted_text(tmp_path, monkeypatch):
     assert raw_phone not in redacted_text
     assert "http://example.com/verify-account" in json.loads(links_json)
     assert isinstance(json.loads(signals_json), list)
+
+
+def test_check_text_redacts_grouped_numbers_and_sender(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        db_module,
+        "settings",
+        Settings(database_path=str(tmp_path / "grouped_redaction_test.db")),
+    )
+    client = TestClient(app)
+    response = client.post(
+        "/check/text",
+        json={
+            "text": "URGENT: pay with card 1234 5678 9012 3456 now.",
+            "sender": "+216 98 123 456",
+            "language": "en",
+        },
+    )
+    assert response.status_code == 200
+
+    with sqlite3.connect(tmp_path / "grouped_redaction_test.db") as connection:
+        redacted_text, sender = connection.execute(
+            "SELECT redacted_text, sender FROM checks ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+
+    assert sender == "******"
+    assert "1234" not in redacted_text
+    assert "5678" not in redacted_text
+    assert "******" in redacted_text
 
 
 def test_check_text_rejects_empty_and_too_long_text(tmp_path, monkeypatch):

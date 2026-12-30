@@ -640,8 +640,21 @@ def extract_links(text: str) -> list:
     return links
 
 
+_IBAN_RE = re.compile(
+    r"\b[A-Za-z]{2}\d{2}(?:[ ]?[A-Za-z0-9]{4}){2,}(?:[ ]?[A-Za-z0-9]{1,3})?\b"
+)
+_GROUPED_NUMBER_RE = re.compile(r"\+?\d+(?:[ ./-]\d+)+|\d{6,}")
+
+
+def _mask_grouped_number(match) -> str:
+    value = match.group(0)
+    digit_count = sum(1 for char in value if char.isdigit())
+    return "******" if digit_count >= 6 else value
+
+
 def redact_text(text: str) -> str:
-    return re.sub(r"\d{6,}", "******", text or "")
+    redacted = _IBAN_RE.sub("******", text or "")
+    return _GROUPED_NUMBER_RE.sub(_mask_grouped_number, redacted)
 
 
 def _matches_any(compiled_patterns, text: str) -> bool:

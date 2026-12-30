@@ -222,7 +222,7 @@ def check_text(payload: TextCheckRequest, request: Request):
     save_check(
         input_kind="text",
         redacted_text=redact_text(raw_text),
-        sender=payload.sender,
+        sender=redact_text(payload.sender) if payload.sender else None,
         links=[redact_text(link) for link in links],
         risk_score=combined["risk_score"],
         verdict=combined["verdict"],
@@ -363,7 +363,7 @@ async def check_image(
     save_check(
         input_kind="image",
         redacted_text=redacted_extracted,
-        sender=sender,
+        sender=redact_text(sender) if sender else None,
         links=[redact_text(link) for link in links],
         risk_score=combined["risk_score"],
         verdict=combined["verdict"],
